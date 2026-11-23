@@ -284,3 +284,55 @@ The complete Prisma schema is at [packages/db/prisma/schema.prisma](./packages/d
 ## License
 
 No license is currently declared. Add one before distributing or accepting external contributions.
+
+
+backend api 
+https://reserveit-api.onrender.com
+
+Test this now:
+https://reserveit-api.onrender.com/api/v1/movies
+
+
+Frontend: https://reserveit-frontend.vercel.app
+Backend: https://reserveit-api.onrender.com
+
+
+Use this order:
+Admin account → Admin dashboard
+Create/publish the movie.
+In Theatre programming → Assign a movie, choose:the theatre
+the movie
+
+Click Assign movie.
+
+Theatre partner account → Partner dashboard
+Create the theatre, if it does not exist.
+In Screen setup, select the theatre and create a screen:screen name
+total seats
+seats per row
+screen type
+
+Click Create screen & seats.
+This automatically assigns physical seats to that screen.
+
+Theatre partner account → Showtime setup
+Select the same theatre.
+Select its screen.
+Select the movie that the admin assigned.
+Choose a future date/time.
+Enter the base ticket price.
+Click Publish showtime.
+
+Customer
+Open the movie.
+Select the future showtime.
+The seat map appears with available seats and prices.
+Select seats → continue to payment.
+
+Flow:
+Admin: Movie → assign to theatre
+Partner: Theatre → screen → generate seats
+Partner: Assigned movie + screen + future time + price → showtime
+Customer: Movie → showtime → choose seats → payment
+Important: seats belong to the screen, while availability and final pricing belong to each showtime.
+

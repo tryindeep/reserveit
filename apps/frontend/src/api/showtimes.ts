@@ -6,6 +6,11 @@ export const getShowtimesByMovie = async(movieId : string) => {
     return res.data.data;
 }
 
+export const getShowtime = async (showtimeId: string) => {
+    const res = await apiClient.get<ApiResponse<Showtime>>(`/showtimes/${showtimeId}`);
+    return res.data.data;
+}
+
 export const getShowtimeSeats =  async(showtimeId : string) => {
     const res = await apiClient.get<ApiResponse<ShowtimeSeat[]>>(`/showtimes/${showtimeId}/seats`);
     return res.data.data

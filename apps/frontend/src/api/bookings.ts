@@ -1,4 +1,4 @@
-import type { ApiResponse, Booking } from "../types/types"
+import type { ApiResponse, Booking, BookingSummary } from "../types/types"
 import { apiClient } from "./client"
 
 
@@ -13,6 +13,6 @@ export const getBookingById = async(id : string) => {
 }
 
 export const getMyBookings = async () => {
-    const res = await apiClient.get<ApiResponse<any[]>>("/bookings/me");
+    const res = await apiClient.get<ApiResponse<BookingSummary[]>>("/bookings/me");
     return res.data.data;
 }

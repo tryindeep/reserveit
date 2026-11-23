@@ -28,6 +28,7 @@ export type Showtime = {
   startTime : string;
   endTime  : string;
   price : number;
+  movie?: Movie;
   screen?: {
     name: string;
     theater: { name: string; city: string; address: string };
@@ -47,7 +48,26 @@ export type Booking = {
     status :"PENDING" | "CONFIRMED" | "CANCELLED" | "EXPIRED";
     totalAmount : number;
     expiresAt: string;
+    showtime?: {
+      startTime: string;
+      movie: { name: string };
+      screen: { name: string; theater: { name: string; city: string } };
+    };
+    bookingSeats?: { seat: { row: string; number: number } }[];
 }
+
+export type BookingSummary = {
+  id: string;
+  status: Booking["status"];
+  totalAmount: number;
+  createdAt: string;
+  showtime: {
+    startTime: string;
+    movie: { name: string };
+    screen: { name: string; theater: { name: string; city: string } };
+  };
+  bookingSeats: { seat: { row: string; number: number } }[];
+};
 
 export type ApiResponse<T> = {
     success : boolean;

@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { apiClient } from "../api/client";
 import { SiteHeader } from "../components/SiteHeader";
 import { useAuthStore } from "../store/authStore";
+import { getErrorMessage } from "../utils/getErrorMessage";
+import type { ApiResponse } from "../types/types";
 type Theater = {
   id: string;
   name: string;
@@ -11,12 +13,18 @@ type Theater = {
   screens: { id: string; name: string; totalSeats: number; screenType: string }[];
 };
 type Movie = { id: string; name: string };
+type ClientProfile = { id: string; businessName: string; status: "PENDING" | "APPROVED" | "REJECTED"; user: { id: string; name: string; email: string; phone?: string | null } };
+const localDateTimeMin = () => {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().slice(0, 16);
+};
 export default function ClientDashboardPage() {
   const user = useAuthStore((s) => s.user);
-  const [profile, setProfile] = useState<any>(null);
+  const [profile, setProfile] = useState<ClientProfile | null>(null);
   const [theaters, setTheaters] = useState<Theater[]>([]);
-  const [message, setMessage] = useState("");
-  const [theaterMovies, setTheaterMovies] = useState<Movie[]>([]);
+  const [feedback, setFeedback] = useState<{ text: string; type: "success" | "error" } | null>(null);
+  const [theaterMovieData, setTheaterMovieData] = useState<{ theaterId: string; movies: Movie[] } | null>(null);
   const [screenForm, setScreenForm] = useState({
     theaterId: "",
     name: "Screen 1",
@@ -38,57 +46,52 @@ export default function ClientDashboardPage() {
     startTime: "",
     price: "250",
   });
-  const load = () =>
+  const load = useCallback(() =>
     Promise.all([
-      apiClient.get("/clients/me"),
-      apiClient.get("/clients/me/theaters"),
+      apiClient.get<ApiResponse<ClientProfile>>("/clients/me"),
+      apiClient.get<ApiResponse<Theater[]>>("/clients/me/theaters"),
     ])
       .then(([p, t]) => {
         setProfile(p.data.data);
         setTheaters(t.data.data);
-        if (!screenForm.theaterId && t.data.data.length) {
-          setScreenForm((current) => ({ ...current, theaterId: t.data.data[0].id }));
-        }
+        setScreenForm((current) => ({ ...current, theaterId: current.theaterId || t.data.data[0]?.id || "" }));
         setShowtimeForm((current) => ({
           ...current,
           theaterId: current.theaterId || t.data.data[0]?.id || "",
           screenId: current.screenId || t.data.data[0]?.screens[0]?.id || "",
         }));
       })
-      .catch((e) =>
-        setMessage(
-          e.response?.data?.message ?? "Could not load partner details",
-        ),
-      );
+      .catch((requestError: unknown) => setFeedback({ text: getErrorMessage(requestError, "Could not load partner details"), type: "error" })),
+  []);
   useEffect(() => {
     if (user?.role === "CLIENT") load();
-  }, [user?.role]);
+  }, [user?.role, load]);
   useEffect(() => {
-    if (!showtimeForm.theaterId) {
-      setTheaterMovies([]);
-      return;
-    }
-    apiClient.get(`/theaters/${showtimeForm.theaterId}/movies`)
+    if (!showtimeForm.theaterId) return;
+    let active = true;
+    apiClient.get<ApiResponse<Movie[]>>(`/theaters/${showtimeForm.theaterId}/movies`)
       .then((response) => {
-        const movies = response.data.data as Movie[];
-        setTheaterMovies(movies);
+        const movies = response.data.data;
+        if (!active) return;
+        setTheaterMovieData({ theaterId: showtimeForm.theaterId, movies });
         setShowtimeForm((current) => ({ ...current, movieId: movies.some((movie) => movie.id === current.movieId) ? current.movieId : movies[0]?.id || "" }));
       })
-      .catch((err) => setMessage(err.response?.data?.message ?? "Could not load theatre movies."));
+      .catch((requestError: unknown) => { if (active) setFeedback({ text: getErrorMessage(requestError, "Could not load theatre movies."), type: "error" }); });
+    return () => { active = false; };
   }, [showtimeForm.theaterId]);
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== "CLIENT") return <Navigate to="/movies" replace />;
+  const theaterMovies = theaterMovieData?.theaterId === showtimeForm.theaterId ? theaterMovieData.movies : [];
   const create = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFeedback(null);
     try {
       await apiClient.post("/theaters", {
         ...form,
         totalScreens: Number(form.totalScreens),
         amenities: [],
       });
-      setMessage(
-        "Theatre created. Add screens and showtimes from its management API.",
-      );
+      setFeedback({ text: "Theatre created. Next, set up a screen and generate its seats below.", type: "success" });
       setForm({
         name: "",
         city: "",
@@ -97,16 +100,13 @@ export default function ClientDashboardPage() {
         totalScreens: "1",
       });
       load();
-    } catch (err: any) {
-      setMessage(
-        err.response?.data?.message ??
-          "Could not create theatre. Your partner account may still be awaiting approval.",
-      );
+    } catch (err: unknown) {
+      setFeedback({ text: getErrorMessage(err, "Could not create theatre. Your partner account may still be awaiting approval."), type: "error" });
     }
   };
   const createScreen = async (e: React.FormEvent) => {
     e.preventDefault();
-    setMessage("");
+    setFeedback(null);
     const totalSeats = Number(screenForm.totalSeats);
     const seatsPerRow = Number(screenForm.seatsPerRow);
     const rows = Math.ceil(totalSeats / seatsPerRow);
@@ -120,16 +120,16 @@ export default function ClientDashboardPage() {
         seatsPerRow,
         seatType: "STANDARD",
       });
-      setMessage(`${screenForm.name} is ready with ${totalSeats} seats.`);
+      setFeedback({ text: `${screenForm.name} is ready with ${totalSeats} seats.`, type: "success" });
       setScreenForm((current) => ({ ...current, name: `Screen ${theaters.reduce((count, theater) => count + theater.screens.length, 0) + 2}` }));
       load();
-    } catch (err: any) {
-      setMessage(err.response?.data?.message ?? "Could not create the screen.");
+    } catch (err: unknown) {
+      setFeedback({ text: getErrorMessage(err, "Could not create the screen."), type: "error" });
     }
   };
   const createShowtime = async (event: React.FormEvent) => {
     event.preventDefault();
-    setMessage("");
+    setFeedback(null);
     try {
       await apiClient.post("/showtimes", {
         movieId: showtimeForm.movieId,
@@ -137,17 +137,17 @@ export default function ClientDashboardPage() {
         startTime: new Date(showtimeForm.startTime).toISOString(),
         price: Number(showtimeForm.price),
       });
-      setMessage("Showtime published with a seat map and ticket prices.");
+      setFeedback({ text: "Showtime published. Customers can now choose seats for this screening.", type: "success" });
       setShowtimeForm((current) => ({ ...current, startTime: "" }));
-    } catch (err: any) {
-      setMessage(err.response?.data?.message ?? "Could not publish the showtime.");
+    } catch (err: unknown) {
+      setFeedback({ text: getErrorMessage(err, "Could not publish the showtime."), type: "error" });
     }
   };
   const selectedTheater = theaters.find((theater) => theater.id === showtimeForm.theaterId);
   return (
-    <div className="app-shell">
+    <div className="app-shell partner-page">
       <SiteHeader />
-      <main className="page">
+      <main className="page partner-main">
         <span className="eyebrow">Theatre partner</span>
         <h1 className="title">
           {profile?.businessName || "Your cinema workspace"}
@@ -157,7 +157,7 @@ export default function ClientDashboardPage() {
             ? "Your account is approved. Create venues, screens, and showtimes."
             : "Your partner application is being reviewed. You’ll be able to manage venues once approved."}
         </p>
-        {message && <p className="error">{message}</p>}
+        {feedback && <p className={`dashboard-feedback ${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>{feedback.text}</p>}
         <div className="dashboard-grid">
           <section className="dashboard-card">
             <span className="eyebrow">Your venues</span>
@@ -284,7 +284,7 @@ export default function ClientDashboardPage() {
             </label>
             <label>
               Starts at
-              <input required type="datetime-local" value={showtimeForm.startTime} onChange={(e) => setShowtimeForm({ ...showtimeForm, startTime: e.target.value })} />
+              <input required type="datetime-local" min={localDateTimeMin()} value={showtimeForm.startTime} onChange={(e) => setShowtimeForm({ ...showtimeForm, startTime: e.target.value })} />
             </label>
             <label>
               Base price (₹)

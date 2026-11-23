@@ -1644,12 +1644,12 @@ body {
 }
 
 /* Typography: editorial display paired with a precise, quiet UI sans */
-:root { font-family:"DM Sans",sans-serif; }
+:root { font-family:"Manrope",sans-serif; }
 body { letter-spacing:-.012em; text-rendering:optimizeLegibility; }
-.brand { font-family:"DM Sans",sans-serif; font-weight:700; letter-spacing:-.065em; }
-.nav-links, .theme-toggle, .btn, .logout-button, .profile { font-family:"DM Sans",sans-serif; font-weight:600; letter-spacing:-.018em; }
+.brand { font-family:"Manrope",sans-serif; font-weight:700; letter-spacing:-.065em; }
+.nav-links, .theme-toggle, .btn, .logout-button, .profile { font-family:"Manrope",sans-serif; font-weight:600; letter-spacing:-.018em; }
 .eyebrow { font:500 10px/1.2 "DM Mono",monospace; letter-spacing:.16em; }
-.title, .detail-hero .title, .auth-form h1, .movie-hero h1, .section-top h2, .showtime-panel h2, .summary-card h3, .dashboard-card h2, .confirmation .title { font-family:"DM Serif Display",Georgia,serif; font-weight:400; letter-spacing:-.035em; }
+.title, .detail-hero .title, .auth-form h1, .movie-hero h1, .section-top h2, .showtime-panel h2, .summary-card h3, .dashboard-card h2, .confirmation .title { font-family:"Lora",Georgia,serif; font-weight:400; letter-spacing:-.035em; }
 .title { font-size:clamp(36px,4.3vw,58px); line-height:1.01; }
 .subtitle { max-width:640px; font-size:15px; line-height:1.7; letter-spacing:-.014em; }
 .movie-hero h1 { max-width:620px; font-size:clamp(45px,5.4vw,76px); font-weight:400; line-height:.94; letter-spacing:-.045em; }
@@ -1657,7 +1657,7 @@ body { letter-spacing:-.012em; text-rendering:optimizeLegibility; }
 .section-top h2 { font-size:clamp(31px,3.3vw,43px); line-height:1; }
 .movie-card h3 { font-size:14px; font-weight:700; letter-spacing:-.025em; }.movie-card p { font-size:11px; line-height:1.5; letter-spacing:-.015em; }
 .detail-copy { font-size:15px; line-height:1.75; letter-spacing:-.016em; }.facts,.movie-count,.time span { letter-spacing:.04em; }
-.admin-form label { font:500 10px/1.25 "DM Mono",monospace; letter-spacing:.04em; }.admin-form input,.admin-form textarea,.screen-form select { font-family:"DM Sans",sans-serif; font-size:13px; font-weight:500; letter-spacing:-.01em; }
+.admin-form label { font:500 10px/1.25 "DM Mono",monospace; letter-spacing:.04em; }.admin-form input,.admin-form textarea,.screen-form select { font-family:"Manrope",sans-serif; font-size:13px; font-weight:500; letter-spacing:-.01em; }
 .dashboard-card h2 { font-size:31px; line-height:1.06; }.showtime-panel h2,.summary-card h3 { font-size:28px; line-height:1.08; }.auth-form h1 { font-size:44px; line-height:.98; }.auth-intro p,.auth-form > p { line-height:1.7; }
 @media(max-width:720px) { .title { font-size:38px; }.movie-hero h1 { font-size:51px; }.dashboard-card h2 { font-size:29px; } }
 

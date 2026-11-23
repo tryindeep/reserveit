@@ -1,18 +1,24 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuthStore } from "../store/authStore";
+import { ThemePicker } from "./ThemePicker";
 
 export function SiteHeader() {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
-  const [theme, setTheme] = useState<"dark" | "light">(() =>
-    localStorage.getItem("reservit-theme") === "light" ? "light" : "dark",
-  );
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("reservit-theme", theme);
-  }, [theme]);
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
   const initials =
     user?.name
       ?.split(" ")
@@ -27,31 +33,25 @@ export function SiteHeader() {
   };
 
   return (
-    <div className="site-header-shell">
-    <header className="site-header">
+    <div className={`site-header-shell reserveit-nav-shell${menuOpen ? " menu-open" : ""}`}>
+    <header className="site-header reserveit-nav">
       <Link className="brand" to="/movies">
         <span className="brand-mark"><img src="/reserveit-mark.svg" alt="" /></span>reserveit
       </Link>
-      <nav className="nav-links">
-        <Link to="/movies">Now showing</Link>
-        <a href="#coming-soon">Coming soon</a>
+      <nav id="reserveit-main-nav" className="nav-links" aria-label="Main navigation">
+        <NavLink to="/movies" className={({ isActive }) => isActive || location.pathname === "/" ? "active" : undefined} aria-current={location.pathname === "/" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Films</NavLink>
+        <NavLink to="/how-it-works" onClick={() => setMenuOpen(false)}>How it works</NavLink>
+        <Link to="/login?mode=partner" onClick={() => setMenuOpen(false)}>For theatres</Link>
       </nav>
-      <div className="header-utilities">
-        <button
-          className="theme-toggle"
-          type="button"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-        >
-          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
-          <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
-        </button>
+      <button className="nav-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="reserveit-main-nav" onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
       {user ? (
         <div className="account-actions">
-          <Link className="profile" to="/account" title="Open profile">
-            <span>Hi, {user.name.split(" ")[0]}</span>
+          <ThemePicker />
+          <Link className="profile" to="/account" title="Open account">
             <i className="avatar">{initials}</i>
+            <span>{user.name.split(" ")[0]}</span>
           </Link>
+          <Link className="nav-cta" to={user.role === "SYSTEM_ADMIN" ? "/admin" : user.role === "CLIENT" ? "/partner" : "/account"}>My account</Link>
           <button
             className="logout-button"
             type="button"
@@ -61,11 +61,12 @@ export function SiteHeader() {
           </button>
         </div>
       ) : (
-        <Link className="btn btn-dark" to="/login">
-          Sign in
-        </Link>
+        <div className="nav-actions">
+          <ThemePicker />
+          <Link className="nav-signin" to="/login">Sign in</Link>
+          <Link className="nav-cta" to="/login?mode=customer">Get started <span aria-hidden="true">↗</span></Link>
+        </div>
       )}
-      </div>
     </header>
     </div>
   );

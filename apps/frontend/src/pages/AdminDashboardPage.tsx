@@ -3,7 +3,8 @@ import { Navigate } from "react-router-dom";
 import { apiClient } from "../api/client";
 import { SiteHeader } from "../components/SiteHeader";
 import { useAuthStore } from "../store/authStore";
-import type { Movie } from "../types/types";
+import type { ApiResponse, Movie } from "../types/types";
+import { getErrorMessage } from "../utils/getErrorMessage";
 type Client = {
   id: string;
   businessName: string;
@@ -30,13 +31,17 @@ export default function AdminDashboardPage() {
   const [theaters, setTheaters] = useState<Theater[]>([]);
   const [assignment, setAssignment] = useState({ theaterId: "", movieId: "" });
   const [form, setForm] = useState(initial);
-  const [message, setMessage] = useState("");
+  const [feedback, setFeedback] = useState<{ text: string; type: "success" | "error" } | null>(null);
   const load = () =>
-    Promise.all([apiClient.get("/movies"), apiClient.get("/clients/pending"), apiClient.get("/theaters")])
+    Promise.all([
+      apiClient.get<ApiResponse<Movie[]>>("/movies"),
+      apiClient.get<ApiResponse<Client[]>>("/clients/pending"),
+      apiClient.get<ApiResponse<{ theaters: Theater[] }>>("/theaters"),
+    ])
       .then(([m, c, t]) => {
         setMovies(m.data.data);
         setClients(c.data.data);
-        const venues = t.data.data.theaters as Theater[];
+        const venues = t.data.data.theaters;
         setTheaters(venues);
         setAssignment((current) => ({
           theaterId: current.theaterId || venues[0]?.id || "",
@@ -44,9 +49,7 @@ export default function AdminDashboardPage() {
         }));
       })
       .catch((e) =>
-        setMessage(
-          e.response?.data?.message ?? "Could not load dashboard data",
-        ),
+        setFeedback({ text: getErrorMessage(e, "Could not load dashboard data"), type: "error" }),
       );
   useEffect(() => {
     if (user?.role === "SYSTEM_ADMIN") load();
@@ -55,10 +58,12 @@ export default function AdminDashboardPage() {
   if (user.role !== "SYSTEM_ADMIN") return <Navigate to="/movies" replace />;
   const createMovie = async (e: React.FormEvent) => {
     e.preventDefault();
-    setMessage("");
+    setFeedback(null);
     try {
       await apiClient.post("/movies", {
         ...form,
+        posterUrl: form.posterUrl || undefined,
+        backdropUrl: form.backdropUrl || undefined,
         casts: form.casts
           .split(",")
           .map((x) => x.trim())
@@ -67,10 +72,10 @@ export default function AdminDashboardPage() {
         releaseDate: new Date(form.releaseDate).toISOString(),
       });
       setForm(initial);
-      setMessage("Movie published.");
+      setFeedback({ text: "Movie published.", type: "success" });
       load();
-    } catch (err: any) {
-      setMessage(err.response?.data?.message ?? "Could not publish movie");
+    } catch (err: unknown) {
+      setFeedback({ text: getErrorMessage(err, "Could not publish movie"), type: "error" });
     }
   };
   const decide = async (id: string, status: "APPROVED" | "REJECTED") => {
@@ -81,33 +86,34 @@ export default function AdminDashboardPage() {
           ? { status }
           : { status, rejectionReason: "Please contact support for details." },
       );
+      setFeedback({ text: `Partner ${status.toLowerCase()}.`, type: "success" });
       load();
-    } catch (err: any) {
-      setMessage(err.response?.data?.message ?? "Could not update partner");
+    } catch (err: unknown) {
+      setFeedback({ text: getErrorMessage(err, "Could not update partner"), type: "error" });
     }
   };
   const assignMovie = async (event: React.FormEvent) => {
     event.preventDefault();
-    setMessage("");
+    setFeedback(null);
     try {
       await apiClient.post(`/theaters/${assignment.theaterId}/movies/${assignment.movieId}`);
       const theater = theaters.find((item) => item.id === assignment.theaterId);
       const movie = movies.find((item) => item.id === assignment.movieId);
-      setMessage(`${movie?.name ?? "Movie"} is now assigned to ${theater?.name ?? "the theatre"}.`);
-    } catch (err: any) {
-      setMessage(err.response?.data?.message ?? "Could not assign the movie to this theatre.");
+      setFeedback({ text: `${movie?.name ?? "Movie"} is now assigned to ${theater?.name ?? "the theatre"}.`, type: "success" });
+    } catch (err: unknown) {
+      setFeedback({ text: getErrorMessage(err, "Could not assign the movie to this theatre."), type: "error" });
     }
   };
   return (
-    <div className="app-shell">
+    <div className="app-shell admin-page">
       <SiteHeader />
-      <main className="page">
+      <main className="page admin-main">
         <span className="eyebrow">System administration</span>
         <h1 className="title">Control room</h1>
         <p className="subtitle">
           Manage the film catalogue and review cinema partner applications.
         </p>
-        {message && <p className="error">{message}</p>}
+        {feedback && <p className={`dashboard-feedback ${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"}>{feedback.text}</p>}
         <div className="dashboard-grid">
           <section className="dashboard-card">
             <span className="eyebrow">Add to catalogue</span>
@@ -139,8 +145,11 @@ export default function AdminDashboardPage() {
                         ? "date"
                         : key === "durationMins"
                           ? "number"
+                          : key.toLowerCase().includes("url")
+                            ? "url"
                           : "text"
                     }
+                    min={key === "durationMins" ? 1 : undefined}
                     value={form[key as keyof typeof form]}
                     onChange={(e) =>
                       setForm({ ...form, [key]: e.target.value })

@@ -1,0 +1,48 @@
+:root{--reading-width:66ch;--page-space:clamp(20px,5vw,64px);--section-space:clamp(64px,8vw,104px);--content-width:1320px;--grid-gap:clamp(14px,1.7vw,22px);--card-space:clamp(20px,2vw,28px)}
+body{font-family:"Manrope",sans-serif;font-size:14px;line-height:1.65;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{ text-wrap:balance }
+p{ text-wrap:pretty }
+.app-shell{line-height:1.65}
+.page{padding-top:clamp(38px,5vw,62px);padding-bottom:clamp(68px,8vw,100px)}
+.title{margin-top:14px;font-size:clamp(42px,5vw,64px);line-height:1.02;letter-spacing:-.045em}
+.subtitle{margin-top:17px;font-size:15px;line-height:1.75;max-width:60ch}
+.section-top{margin-top:clamp(52px,7vw,78px);margin-bottom:25px}
+.dashboard-grid{gap:clamp(17px,2.5vw,28px);margin-top:38px}
+.dashboard-card{padding:clamp(22px,3vw,32px)}
+.dashboard-card h2{margin-top:10px;margin-bottom:25px;line-height:1.12}
+.admin-list{gap:11px}
+.admin-list article{padding:14px}
+.showtime-panel{padding:clamp(24px,3.5vw,34px)}
+.showtime-panel>p{margin:8px 0 25px;line-height:1.65}
+.account-page-shell .account-section{padding-top:31px;padding-bottom:31px}
+.booking-history{margin-top:18px}
+.booking-history-item{padding:18px}
+.landing-page .film-section{padding-top:clamp(78px,8vw,112px);padding-bottom:clamp(80px,9vw,116px)}
+.landing-page .film-heading h2{margin-top:20px}
+.landing-page .film-grid{column-gap:clamp(15px,2vw,26px);row-gap:34px}
+.landing-page .night-plan{padding-top:clamp(70px,8vw,94px);padding-bottom:clamp(74px,9vw,102px)}
+.how-detail-v2 .how-hero{padding-top:clamp(75px,8vw,102px);padding-bottom:clamp(80px,9vw,112px)}
+.how-detail-v2 .how-step{padding:27px 23px 30px;line-height:1.7}
+.how-detail-v2 .how-checkout-list article{padding-top:24px;padding-bottom:32px}
+.how-detail-v2 .how-setup-grid article{padding:27px}
+.detail-page .showtime-panel{padding-top:38px;padding-bottom:40px}
+.detail-page .theatre-showtimes{gap:20px}
+.seats-page .booking-layout{gap:clamp(24px,4vw,52px)}
+.seats-page .summary-card{padding:27px}
+.admin-page .dashboard-grid,.partner-page .dashboard-grid{gap:20px}
+.admin-page .dashboard-card,.partner-page .dashboard-card{padding:clamp(22px,3vw,31px)}
+.auth-form-heading{margin-top:clamp(36px,5vw,52px);margin-bottom:clamp(22px,3vw,32px)}
+.auth-form-heading h1{line-height:1.12;letter-spacing:-.045em}
+.auth-form-heading p{font-size:13px;line-height:1.75}
+.auth-form .field{margin-bottom:16px}
+.auth-form .field input{min-height:47px}
+.landing-page .film-section,.how-detail-v2 .how-steps-section,.how-detail-v2 .how-setup-section{max-width:var(--content-width);padding-right:var(--page-space);padding-left:var(--page-space)}
+.landing-page .film-grid{column-gap:var(--grid-gap);row-gap:clamp(26px,3vw,38px);align-items:start}
+.how-detail-v2 .how-step-list{column-gap:var(--grid-gap)}
+.how-detail-v2 .how-step{padding:var(--card-space);line-height:1.7}
+.how-detail-v2 .how-setup-grid article{padding:var(--card-space)}
+.how-detail-v2 .how-steps-section,.how-detail-v2 .how-setup-section{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+.detail-page .theatre-showtimes{gap:var(--grid-gap)}
+.dashboard-grid{column-gap:var(--grid-gap)}
+.dashboard-card{padding:var(--card-space)}
+@media(max-width:760px){body{font-size:14px}.page{padding-top:32px;padding-bottom:64px}.title{font-size:clamp(38px,10vw,48px)}.subtitle{font-size:14px}.section-top{margin-top:48px;margin-bottom:21px}.dashboard-grid{gap:14px;margin-top:27px}.dashboard-card{padding:20px}.showtime-panel{padding:22px 17px}.landing-page .film-section{padding:59px 20px 68px}.landing-page .film-grid{row-gap:26px}.how-detail-v2 .how-hero{padding-top:56px;padding-bottom:62px}.how-detail-v2 .how-step{padding:19px}.how-detail-v2 .how-setup-grid article{padding:22px}.account-page-shell .account-section{padding-top:23px;padding-bottom:23px}}

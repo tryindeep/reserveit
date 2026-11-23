@@ -1,0 +1,17 @@
+.auth-form>*{animation:auth-rise-in .48s cubic-bezier(.2,.7,.25,1) both}.auth-form>*:nth-child(1){animation-delay:.04s}.auth-form>*:nth-child(2){animation-delay:.09s}.auth-form>*:nth-child(3){animation-delay:.14s}.auth-form>*:nth-child(4){animation-delay:.19s}.auth-form>*:nth-child(5){animation-delay:.24s}.auth-form>*:nth-child(6){animation-delay:.29s}.auth-form>*:nth-child(7){animation-delay:.34s}.auth-form>*:nth-child(8){animation-delay:.39s}.auth-form>*:nth-child(9){animation-delay:.44s}
+.auth-art-panel{animation:auth-panel-in .7s cubic-bezier(.2,.75,.25,1) both}.auth-art-panel:before{animation:auth-light-drift 16s ease-in-out infinite alternate}.auth-ticket-shape{animation:ticket-settle .8s .22s cubic-bezier(.2,.75,.25,1) both,ticket-float 6s 1.2s ease-in-out infinite}.auth-art-copy{animation:auth-rise-in .65s .25s cubic-bezier(.2,.7,.25,1) both}.auth-art-panel .auth-back-link{transition:color .2s,transform .2s}.auth-art-panel .auth-back-link:hover{color:#d2f496;transform:translateX(3px)}
+@keyframes auth-rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes auth-panel-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}@keyframes auth-light-drift{from{transform:translate3d(-2%,1%,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.08)}}@keyframes ticket-settle{from{opacity:0;transform:translate(-50%,-45%) rotate(-13deg)}to{opacity:1;transform:translate(-50%,-50%) rotate(-8deg)}}@keyframes ticket-float{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,calc(-50% - 6px)) rotate(-6deg)}}@keyframes nav-float-in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+.reserveit-nav{animation:nav-float-in .65s cubic-bezier(.2,.75,.25,1) both}
+@media(prefers-reduced-motion:reduce){.reserveit-nav,.auth-form>*,.auth-art-panel,.auth-art-panel:before,.auth-ticket-shape,.auth-art-copy{animation:none!important;transition:none!important}}
+
+/* Page entry stays on opacity and transform so the grid motion remains light. */
+@keyframes page-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.landing-hero-inner{animation:page-enter .65s .08s cubic-bezier(.2,.75,.25,1) both}
+.featured-ticket{animation:page-enter .55s .28s cubic-bezier(.2,.75,.25,1) both}
+.film-card,.how-detail-v2 .how-step,.how-detail-v2 .how-setup-grid article,.dashboard-grid>.dashboard-card{animation:page-enter .48s cubic-bezier(.2,.75,.25,1) both}
+.film-card:nth-child(2),.how-detail-v2 .how-step:nth-child(2),.how-detail-v2 .how-setup-grid article:nth-child(2){animation-delay:.06s}
+.film-card:nth-child(3),.how-detail-v2 .how-step:nth-child(3),.how-detail-v2 .how-setup-grid article:nth-child(3){animation-delay:.12s}
+.film-card:nth-child(4){animation-delay:.18s}.film-card:nth-child(5){animation-delay:.24s}.film-card:nth-child(6){animation-delay:.3s}
+.detail-page .detail-hero{animation:page-enter .58s cubic-bezier(.2,.75,.25,1) both}
+.landing-page .film-heading,.how-detail-v2 .how-section-heading{animation:page-enter .5s .08s cubic-bezier(.2,.75,.25,1) both}
+@media(prefers-reduced-motion:reduce){.landing-hero-inner,.featured-ticket,.film-card,.how-detail-v2 .how-step,.how-detail-v2 .how-setup-grid article,.dashboard-grid>.dashboard-card,.detail-page .detail-hero,.landing-page .film-heading,.how-detail-v2 .how-section-heading{animation:none!important}}
