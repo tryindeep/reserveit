@@ -14,6 +14,7 @@ const artwork = [
 const info = (movie: Movie) =>
   [movie.durationMins ? `${movie.durationMins} min` : "Feature film", movie.language || "Now showing"]
     .join(" · ");
+const loadErrorMessage = "We couldn’t load the listings. Check your connection and try again.";
 
 export default function MoviesPage() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -21,48 +22,35 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
+    let active = true;
+    getAllMovies()
+      .then((listings) => { if (active) setMovies(listings); })
+      .catch(() => { if (active) setError(loadErrorMessage); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+  const retryLoading = () => {
+    setLoading(true);
+    setError("");
     getAllMovies()
       .then(setMovies)
-      .catch(() => setError("We couldn’t load the listings. Check your connection and try again."))
+      .catch(() => setError(loadErrorMessage))
       .finally(() => setLoading(false));
-  }, []);
+  };
   const filteredMovies = useMemo(() => movies.filter((movie) =>
     `${movie.name} ${movie.director} ${movie.language ?? ""}`.toLowerCase().includes(query.toLowerCase().trim()),
   ), [movies, query]);
-  const featured = movies[0];
   return (
     <div className="app-shell landing-page">
       <SiteHeader />
       <main>
-        <section className="landing-hero" style={featured?.backdropUrl ? { backgroundImage: `linear-gradient(90deg, #101117 3%, rgba(16,17,23,.88) 38%, rgba(16,17,23,.18) 100%), url('${featured.backdropUrl}')` } : undefined}>
-          <div className="landing-hero-inner">
-            <span className="landing-kicker"><i /> YOUR NEXT NIGHT OUT, SORTED</span>
-            <p className="landing-index">RESERVEIT / CINEMA GUIDE — 2026</p>
-            <h1>Make tonight<br /><em>a movie night.</em></h1>
-            <p className="landing-intro">Find a film, choose the seats you actually want, and walk straight into the story.</p>
-            <div className="landing-actions">
-              <a href="#films" className="landing-primary">Find a film <span>↘</span></a>
-              {!featured && <Link className="landing-secondary" to="/login">Sign in to your account ↗</Link>}
-            </div>
-            <div className="landing-proof"><span><i aria-hidden="true">🎬</i> 01 / PICK A FILM</span><span><i aria-hidden="true">💺</i> 02 / CHOOSE YOUR SEATS</span><span><i aria-hidden="true">🎟️</i> 03 / YOU’RE IN</span></div>
-          </div>
-          {featured && <Link className="featured-ticket" to={`/movies/${featured.id}`} aria-label={`See showtimes for ${featured.name}`}>
-            <span className="featured-ticket-label">TONIGHT’S PICK</span>
-            <span className="featured-ticket-title">{featured.name}</span>
-            <span className="featured-ticket-meta">{info(featured)}</span>
-            <span className="featured-ticket-arrow">↗</span>
-          </Link>}
-          <div className="hero-coordinate" aria-hidden="true">IN / OUT / ABOUT</div>
-        </section>
-
         <section className="film-section" id="films">
           <div className="film-heading">
-            <div><span className="landing-kicker"><i /> THE CURRENT BILL</span><h2>On the big screen<span>.</span></h2></div>
+            <div><span className="landing-kicker"><i /> THE CURRENT BILL</span><h1>On the big screen<span>.</span></h1></div>
             <label className="film-search"><span>⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a film or director" aria-label="Search films" /></label>
           </div>
           <div className="film-meta-line"><span>TAKE YOUR PICK</span><span>{loading ? "LOADING FILMS" : `${filteredMovies.length.toString().padStart(2, "0")} FILMS`}</span></div>
-          {error && <div className="landing-error">{error}</div>}
-          {loading ? <div className="film-loading"><span /> Setting the scene…</div> : filteredMovies.length ? (
+          {error ? <div className="landing-error" role="alert"><p>{error}</p><button type="button" onClick={retryLoading}>Try again</button></div> : loading ? <div className="film-loading" role="status"><span /> Setting the scene…</div> : filteredMovies.length ? (
             <div className="film-grid">
               {filteredMovies.map((movie, index) => <Link className="film-card" to={`/movies/${movie.id}`} key={movie.id}>
                 <div className="film-poster"><img loading="lazy" decoding="async" src={getMoviePosterUrl(movie) || `https://images.unsplash.com/${artwork[index % artwork.length]}?auto=format&fit=crop&w=700&q=82`} alt={`${movie.name} poster`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = `https://images.unsplash.com/${artwork[index % artwork.length]}?auto=format&fit=crop&w=700&q=82`; }} /><span className="film-card-number">{String(index + 1).padStart(2, "0")}</span><span className="film-card-action">SEE TIMES <b>↗</b></span></div>

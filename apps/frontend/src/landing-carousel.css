@@ -1,0 +1,94 @@
+.hero-movie-carousel {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(48px, 9vw, 150px);
+  width: clamp(205px, 20vw, 280px);
+  transform: translateY(-43%);
+}
+
+.hero-movie-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 0.76;
+  color: #f6f3e9;
+  background: #24332b;
+  box-shadow: 13px 14px 0 #c6f36a;
+  animation: hero-movie-arrive 520ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-movie-card img,
+.hero-movie-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-movie-card img {
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.hero-movie-card:hover img { transform: scale(1.04); }
+
+.hero-movie-shade {
+  background: linear-gradient(180deg, #10191608 38%, #101916e8 100%);
+}
+
+.hero-movie-copy {
+  position: absolute;
+  right: 18px;
+  bottom: 19px;
+  left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.hero-movie-copy > span,
+.hero-movie-copy small,
+.hero-movie-count {
+  font: 500 9px/1.4 "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+
+.hero-movie-copy > span { color: #c6f36a; }
+.hero-movie-copy strong { font: 400 clamp(20px, 2vw, 27px)/1.04 "Lora", Georgia, serif; }
+.hero-movie-copy small { color: #d0d5cd; letter-spacing: .03em; }
+.hero-movie-arrow { position: absolute; top: 14px; right: 15px; font-size: 24px; }
+
+.hero-movie-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: #d0d5cd;
+}
+
+.hero-movie-count i { width: 32px; height: 1px; background: #c6f36a; }
+
+@keyframes hero-movie-arrive {
+  from { opacity: 0; transform: translateX(46px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+  .hero-movie-carousel { right: 7vw; width: 205px; }
+}
+
+@media (max-width: 640px) {
+  .hero-movie-carousel { top: auto; right: 34px; bottom: 36px; width: 128px; transform: none; }
+  .hero-movie-card { box-shadow: 7px 8px 0 #c6f36a; }
+  .hero-movie-copy { right: 10px; bottom: 11px; left: 10px; gap: 5px; }
+  .hero-movie-copy > span, .hero-movie-copy small { font-size: 7px; }
+  .hero-movie-copy strong { font-size: 16px; }
+  .hero-movie-arrow { top: 8px; right: 9px; font-size: 18px; }
+  .hero-movie-count { gap: 6px; margin-top: 12px; font-size: 8px; }
+  .hero-movie-count i { width: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-movie-card { animation: none; }
+  .hero-movie-card img { transition: none; }
+}

@@ -1,0 +1,644 @@
+/* Final layout pass for phones and tablets. Keep page-level rules together so
+   later visual theme changes do not reintroduce horizontal overflow. */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-shell,
+.landing-page,
+.how-page,
+.auth-page,
+.account-page-shell {
+  width: 100%;
+  min-width: 0;
+}
+
+.page,
+.landing-page main,
+.how-page main {
+  min-width: 0;
+}
+
+.movie-card,
+.film-card,
+.dashboard-card,
+.booking-layout > *,
+.detail-page main > *,
+.account-page > * {
+  min-width: 0;
+}
+
+.film-card-copy h3,
+.theatre-showtime-heading b,
+.screening-summary b,
+.booking-history-item,
+.confirmation-screening span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .site-header,
+  .page {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .landing-hero {
+    padding-right: 6vw;
+    padding-left: 6vw;
+  }
+
+  .featured-ticket {
+    right: 6vw;
+    width: 220px;
+  }
+
+  .film-grid,
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-page .detail-hero {
+    padding: 34px;
+  }
+
+  .detail-page .theatre-showtimes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-page-heading .title {
+    font-size: clamp(42px, 7vw, 60px);
+  }
+}
+
+@media (max-width: 640px) {
+  .page,
+  .site-header {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .page {
+    padding-top: 26px;
+    padding-bottom: 48px;
+  }
+
+  .title {
+    font-size: clamp(34px, 10vw, 46px);
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .landing-hero {
+    min-height: 620px;
+    align-items: flex-start;
+    padding: 105px 22px 220px;
+    background-position: 62% center;
+  }
+
+  .landing-hero h1 {
+    font-size: clamp(45px, 13vw, 64px);
+    line-height: 0.98;
+  }
+
+  .landing-index {
+    margin-top: 28px;
+    font-size: 9px;
+  }
+
+  .landing-intro {
+    max-width: 34ch;
+    font-size: 14px;
+  }
+
+  .landing-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 24px;
+  }
+
+  .landing-proof {
+    gap: 10px 16px;
+    margin-top: 30px;
+    font-size: 8px;
+  }
+
+  .featured-ticket {
+    right: 26px;
+    bottom: 28px;
+    width: min(205px, 62vw);
+    padding: 13px;
+  }
+
+  .film-section {
+    padding: 54px 18px 62px;
+  }
+
+  .film-heading {
+    display: grid;
+    gap: 18px;
+  }
+
+  .film-heading h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .film-search {
+    width: 100%;
+    margin: 0;
+  }
+
+  .film-meta-line {
+    margin-top: 28px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .film-grid,
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .film-card-copy {
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .film-card-copy h3 {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .film-card-copy p {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  .night-plan {
+    padding: 52px 20px;
+  }
+
+  .night-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px 20px;
+  }
+
+  .detail-page .detail-hero {
+    min-height: 0;
+    padding: 25px 20px;
+  }
+
+  .detail-page .detail-hero .title {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  .detail-page .facts {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .detail-page .detail-copy {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .detail-page .showtime-panel {
+    padding: 22px 0;
+  }
+
+  .detail-page .showtime-panel h2 {
+    font-size: 26px;
+  }
+
+  .detail-page .theatre-showtime-group {
+    padding: 15px;
+  }
+
+  .detail-page .time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-page .time {
+    min-width: 0;
+    padding: 12px 10px;
+  }
+
+  .detail-page .time span,
+  .detail-page .time small {
+    overflow-wrap: anywhere;
+  }
+
+  .seats-page .screening-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .seats-page .screening-summary > div,
+  .seats-page .screening-summary > div:nth-child(3) {
+    grid-column: auto;
+    padding: 10px 0 0;
+    border-top: 1px solid #d8ded4;
+    border-left: 0;
+  }
+
+  .seats-page .screening-summary > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .seats-page .booking-layout {
+    gap: 18px;
+  }
+
+  .seats-page .booking-layout > section {
+    padding: 18px 12px 22px;
+    overflow-x: auto;
+  }
+
+  .seats-page .seat-map {
+    width: max-content;
+    max-width: none;
+    min-width: 100%;
+  }
+
+  .seats-page .seat-row {
+    flex-wrap: nowrap;
+  }
+
+  .seats-page .seat-prices {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .seats-page .summary-card {
+    padding: 20px;
+  }
+
+  .confirmation {
+    width: 100%;
+    margin: 0;
+    gap: 10px;
+  }
+
+  .confirmation-card {
+    width: 100%;
+    padding-right: 16px;
+    padding-left: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .confirmation-screening {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .account-page-shell .account-page {
+    padding: 28px 18px 48px;
+  }
+
+  .account-page-heading {
+    gap: 12px;
+  }
+
+  .account-page-heading .title {
+    font-size: clamp(36px, 10vw, 49px);
+    line-height: 1;
+  }
+
+  .account-index {
+    flex: 0 0 auto;
+    padding-top: 8px;
+  }
+
+  .account-card,
+  .account-section-heading,
+  .booking-history-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .account-card .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .booking-history-meta {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-card {
+    padding: 18px 15px;
+  }
+
+  .admin-form,
+  .screen-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-form .full {
+    grid-column: auto;
+  }
+
+  .admin-form input,
+  .admin-form textarea,
+  .admin-form select,
+  .admin-form .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-list article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .how-detail-v2 .how-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 52px 20px 58px;
+  }
+
+  .how-detail-v2 .how-hero h1 {
+    font-size: clamp(48px, 14vw, 65px);
+  }
+
+  .how-detail-v2 .how-route-card {
+    width: min(92%, 390px);
+    padding: 20px;
+  }
+
+  .how-detail-v2 .how-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .how-detail-v2 .how-checkout-list article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .how-detail-v2 .how-seat-note {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 45px 22px;
+  }
+
+  .how-detail-v2 .how-seat-note > a {
+    justify-self: start;
+  }
+
+  .auth-page {
+    padding: 0;
+  }
+
+  .auth-form {
+    padding: 24px 20px 30px;
+  }
+
+  .auth-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .auth-tabs button {
+    min-width: 0;
+    padding-right: 3px;
+    padding-left: 3px;
+    font-size: 12px;
+    min-height: 42px;
+  }
+
+  .film-search input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .film-card-copy h3 {
+    font-size: 13px;
+  }
+
+  .film-card-copy p {
+    font-size: 11px;
+  }
+
+  .landing-primary,
+  .how-primary,
+  .btn,
+  .auth-submit,
+  .nav-cta {
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+  .nav-menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .reserveit-nav .logout-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .detail-page .time {
+    min-height: 48px;
+  }
+
+  .seats-page .seat {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .admin-form label {
+    font-size: 12px;
+  }
+
+  .admin-form input,
+  .admin-form textarea,
+  .admin-form select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page,
+  .site-header {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .film-section {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .film-grid,
+  .movie-grid {
+    gap: 18px 9px;
+  }
+
+  .reserveit-nav .brand {
+    font-size: 15px;
+  }
+
+  .reserveit-nav .nav-actions {
+    gap: 7px;
+  }
+
+  .detail-page .time-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes responsive-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .landing-hero-inner > * {
+    animation: responsive-enter 0.48s both;
+  }
+
+  .landing-hero-inner > *:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .landing-hero-inner > *:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  .landing-hero-inner > *:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+
+  .landing-hero-inner > *:nth-child(5) {
+    animation-delay: 0.2s;
+  }
+
+  .film-card,
+  .theatre-showtime-group,
+  .dashboard-grid > .dashboard-card,
+  .account-page .account-section,
+  .how-detail-v2 .how-step,
+  .how-detail-v2 .how-setup-grid article {
+    animation: responsive-enter 0.42s both;
+  }
+
+  .film-card:nth-child(2),
+  .theatre-showtime-group:nth-child(2),
+  .dashboard-grid > .dashboard-card:nth-child(2),
+  .how-detail-v2 .how-step:nth-child(2),
+  .how-detail-v2 .how-setup-grid article:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .film-card:nth-child(3),
+  .dashboard-grid > .dashboard-card:nth-child(3),
+  .how-detail-v2 .how-step:nth-child(3),
+  .how-detail-v2 .how-setup-grid article:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .reserveit-nav-shell.menu-open .reserveit-nav .nav-links {
+    transform-origin: top center;
+    animation: mobile-menu-enter 0.2s ease-out both;
+  }
+
+  .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a {
+    animation: responsive-enter 0.22s both;
+  }
+
+  .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a:nth-child(2) {
+    animation-delay: 0.03s;
+  }
+
+  .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a:nth-child(3) {
+    animation-delay: 0.06s;
+  }
+
+  .film-card,
+  .detail-page .time,
+  .landing-primary,
+  .how-primary,
+  .btn,
+  .nav-cta {
+    transition:
+      transform 0.2s cubic-bezier(0.2, 0.75, 0.25, 1),
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .film-card:active,
+  .detail-page .time:active,
+  .landing-primary:active,
+  .how-primary:active,
+  .btn:active,
+  .nav-cta:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-inner > *,
+  .film-card,
+  .theatre-showtime-group,
+  .dashboard-grid > .dashboard-card,
+  .account-page .account-section,
+  .how-detail-v2 .how-step,
+  .how-detail-v2 .how-setup-grid article,
+  .reserveit-nav-shell.menu-open .reserveit-nav .nav-links,
+  .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a,
+  .detail-page .time,
+  .landing-primary,
+  .how-primary,
+  .btn,
+  .nav-cta {
+    animation: none !important;
+    transition: none !important;
+  }
+}

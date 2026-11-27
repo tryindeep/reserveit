@@ -33,7 +33,7 @@ html,body{background:var(--theme-canvas);color:var(--theme-ink)}
 :root[data-theme] .landing-page .landing-kicker i{background:var(--theme-highlight);box-shadow:0 0 15px var(--theme-highlight)}
 :root[data-theme] .landing-page .featured-ticket{box-shadow:12px 14px 0 var(--theme-highlight);background:var(--theme-panel);color:var(--theme-ink)}
 :root[data-theme] .landing-page .film-section,:root[data-theme] .landing-page .landing-footer{background:var(--theme-canvas);color:var(--theme-ink)}
-:root[data-theme] .landing-page .film-heading h2,:root[data-theme] .landing-page .film-card,:root[data-theme] .landing-page .film-search input{color:var(--theme-ink)}
+:root[data-theme] .landing-page .film-heading h1,:root[data-theme] .landing-page .film-card,:root[data-theme] .landing-page .film-search input{color:var(--theme-ink)}
 :root[data-theme] .landing-page .film-search{border-color:var(--theme-line);color:var(--theme-muted)}
 :root[data-theme] .landing-page .film-meta-line{border-color:var(--theme-line);color:var(--theme-muted)}
 :root[data-theme] .landing-page .film-card-copy p,:root[data-theme] .landing-page .landing-empty{color:var(--theme-muted)}

@@ -17,8 +17,8 @@ p{ text-wrap:pretty }
 .account-page-shell .account-section{padding-top:31px;padding-bottom:31px}
 .booking-history{margin-top:18px}
 .booking-history-item{padding:18px}
-.landing-page .film-section{padding-top:clamp(78px,8vw,112px);padding-bottom:clamp(80px,9vw,116px)}
-.landing-page .film-heading h2{margin-top:20px}
+.landing-page .film-section{padding-top:clamp(38px,4vw,56px);padding-bottom:clamp(80px,9vw,116px)}
+.landing-page .film-heading h1{margin-top:20px}
 .landing-page .film-grid{column-gap:clamp(15px,2vw,26px);row-gap:34px}
 .landing-page .night-plan{padding-top:clamp(70px,8vw,94px);padding-bottom:clamp(74px,9vw,102px)}
 .how-detail-v2 .how-hero{padding-top:clamp(75px,8vw,102px);padding-bottom:clamp(80px,9vw,112px)}

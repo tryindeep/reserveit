@@ -12,6 +12,7 @@ const ClientDashboardPage = lazy(() => import("./pages/ClientDashboardPage"));
 const AccountPage = lazy(() => import("./pages/AccountPage"));
 const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 import "./pages.css";
+import "./landing-carousel.css";
 import "./auth.css";
 import "./nav.css";
 import "./motion.css";
@@ -21,6 +22,7 @@ import "./rhythm.css";
 import "./visual-polish.css";
 import "./usability.css";
 import "./theme.css";
+import "./responsive.css";
 
 function App() {
   return <BrowserRouter><Suspense fallback={<div className="route-loading" role="status">Opening your page…</div>}><Routes>
