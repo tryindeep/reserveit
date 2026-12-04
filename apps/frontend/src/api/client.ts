@@ -1,6 +1,11 @@
 import axios from "axios";
 import { useAuthStore } from "../store/authStore";
 
+const publicAuthEndpoints = new Set([
+  "/auth/login",
+  "/auth/register",
+  "/auth/register/client",
+]);
 
 export const apiClient = axios.create({
   baseURL : import.meta.env.VITE_API_BASE_URL,
@@ -15,7 +20,10 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (res) => res,
   (error) => {
-    if (error.response?.status === 401) {
+    if (
+      error.response?.status === 401 &&
+      !publicAuthEndpoints.has(error.config?.url ?? "")
+    ) {
       useAuthStore.getState().logout();
       window.location.href = "/login";
     }
