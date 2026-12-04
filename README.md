@@ -125,36 +125,15 @@ Create a production PostgreSQL database (for example, Neon or Render Postgres) a
 
 ### 2. Deploy the API to Render
 
-1. In Render, create **New > Web Service** and connect this repository.
-2. Use the repository root as the service root directory.
-3. Set the build command:
+1. In Render, choose **New > Blueprint** and connect this repository. Render reads the root `render.yaml`, which builds the API using `apps/backend/Dockerfile`.
+2. Provide the prompted `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, and Razorpay credentials in Render. Do not add `PORT`; Render supplies it automatically. Apply Prisma migrations to the production database from a trusted environment configured with its `DATABASE_URL` by running `bun run --cwd packages/db migrate:deploy`.
+3. Deploy the Blueprint. The configured service is named `reserveit-api-tridip`; its expected URL is `https://reserveit-api-tridip.onrender.com`. If Render assigns a different URL, update the API rewrite in `apps/frontend/vercel.json`.
+4. The free Render plan may spin down when idle, so the first request after inactivity can be slow. Choose an always-on plan if that is not acceptable.
 
-   ```bash
-   bun install --frozen-lockfile && bun run --cwd packages/db generate && bun run --cwd packages/db migrate:deploy
-   ```
-
-4. Set the start command:
-
-   ```bash
-   bun run --cwd apps/backend start
-   ```
-
-5. Add these environment variables in Render. Do not add a production `PORT`; Render supplies it automatically.
-
-   ```dotenv
-   DATABASE_URL=your-production-postgres-url
-   REDIS_URL=your-production-redis-url
-   JWT_SECRET=a-long-random-production-secret
-   RAZORPAY_KEY_ID=rzp_live_or_test_key
-   RAZORPAY_KEY_SECRET=razorpay-key-secret
-   RAZORPAY_WEBHOOK_SECRET=dedicated-webhook-secret
-   NODE_ENV=production
-   ```
-
-6. Deploy. Once successful, Render displays a URL such as `https://reserveit-api.onrender.com` on the service's overview page. Copy it and verify the API with:
+Verify the API with:
 
    ```text
-   https://reserveit-api.onrender.com/api/v1/movies
+   https://reserveit-api-tridip.onrender.com/api/v1/movies
    ```
 
    A JSON response (including an empty list) proves that the API URL works. A browser `Cannot GET /` response at the bare API domain is expected because this app has no root route.
@@ -163,31 +142,18 @@ Create a production PostgreSQL database (for example, Neon or Render Postgres) a
 
 1. In Vercel, import the repository and set **Root Directory** to `apps/frontend`.
 2. Vercel detects Vite. Use `bun run build` as the build command and `dist` as the output directory if it does not prefill them.
-3. Add this environment variable:
+3. Do not set `VITE_API_BASE_URL` in Vercel: production defaults to `/api/v1`, and `apps/frontend/vercel.json` proxies API requests to the Render service. Local `.env` settings still take precedence for development.
+4. Deploy, then add `reserveit.tridip.me` under **Project Settings > Domains**. Follow the DNS record Vercel displays for the domain.
 
-   ```dotenv
-   VITE_API_BASE_URL=https://reserveit-api.onrender.com/api/v1
-   ```
-
-   Replace the hostname with the Render URL from the previous step. Variables beginning with `VITE_` are included in the browser build, so never store secrets in them.
-
-4. Deploy. Vercel shows the public URL in the deployment summary, for example `https://reserveit.vercel.app`. Open it in a browser and copy it.
-
-The included `apps/frontend/vercel.json` rewrites all routes to `index.html`, so direct links such as `/movies/:movieId` continue to work after deployment.
+The included `apps/frontend/vercel.json` forwards `/api/*` requests to Render and rewrites other routes to `index.html`, so direct links such as `/movies/:movieId` continue to work after deployment.
 
 ### 4. Connect the services
 
-1. In Render, set `FRONTEND_URL` to the Vercel URL, with no trailing slash:
-
-   ```dotenv
-   FRONTEND_URL=https://reserveit.vercel.app
-   ```
-
-2. Redeploy the Render service after saving that variable.
-3. In Razorpay Dashboard, create a webhook for:
+1. `FRONTEND_URL` is set to `https://reserveit.tridip.me` by `render.yaml`; the API CORS policy also allows this origin.
+2. In Razorpay Dashboard, create a webhook for:
 
    ```text
-   https://reserveit-api.onrender.com/api/v1/webhooks/razorpay
+   https://reserveit-api-tridip.onrender.com/api/v1/webhooks/razorpay
    ```
 
    Subscribe to `payment.captured` and set its secret to the same value used for `RAZORPAY_WEBHOOK_SECRET`.
@@ -198,11 +164,11 @@ The included `apps/frontend/vercel.json` rewrites all routes to `index.html`, so
 | --------------------------------- | ----------------------------------------------------- |
 | Render API URL + `/api/v1/movies` | JSON response, not a browser error page               |
 | Vercel URL                        | ReserveIt movie page loads                            |
-| Browser DevTools > Network        | API requests go to the Render domain, not `localhost` |
+| Browser DevTools > Network        | API requests use the Vercel domain, not `localhost`   |
 | Login or registration             | No CORS error in the browser console                  |
 | Razorpay webhook dashboard        | Test delivery returns HTTP 200                        |
 
-When using the custom frontend domain `https://reserveit.tridip.me`, set `FRONTEND_URL=https://reserveit.tridip.me` on the Render API service and redeploy it so the browser origin is allowed. Keep `VITE_API_BASE_URL` pointed at the API domain (for example, `https://reserveit-api.onrender.com/api/v1`); only change it if the API domain changes, then rebuild and redeploy the frontend.
+If the Render API service gets a different hostname, update the `/api/:path*` destination in `apps/frontend/vercel.json` and redeploy the frontend. The browser calls the same-origin Vercel proxy; secrets and production service URLs should not be added as frontend environment variables.
 
 ## Reservation lifecycle
 
