@@ -23,6 +23,7 @@ import "./visual-polish.css";
 import "./usability.css";
 import "./theme.css";
 import "./responsive.css";
+import "./movie-browser.css";
 
 function App() {
   return <BrowserRouter><Suspense fallback={<div className="route-loading" role="status">Opening your page…</div>}><Routes>

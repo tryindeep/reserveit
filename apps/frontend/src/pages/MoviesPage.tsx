@@ -1,34 +1,100 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Movie } from "../types/types";
 import { Link } from "react-router-dom";
 import { getAllMovies } from "../api/movies";
 import { SiteHeader } from "../components/SiteHeader";
 import { getMoviePosterUrl } from "../utils/getMoviePosterUrl";
+import type { Movie } from "../types/types";
 
-const artwork = [
+const posterArtwork = [
   "photo-1489599849927-2ee91cede3ba",
   "photo-1517604931442-7e0c8ed2963c",
   "photo-1485846234645-a62644f84728",
   "photo-1485095329183-d0797cdc5676",
 ];
-const info = (movie: Movie) =>
-  [movie.durationMins ? `${movie.durationMins} min` : "Feature film", movie.language || "Now showing"]
+const loadErrorMessage =
+  "We couldn’t load the listings. Check your connection and try again.";
+const posterFallback = (index: number) =>
+  `https://images.unsplash.com/${posterArtwork[index % posterArtwork.length]}?auto=format&fit=crop&w=700&q=82`;
+const movieInfo = (movie: Movie) =>
+  [
+    movie.language || "English",
+    new Date(movie.releaseDate).getFullYear(),
+    movie.durationMins ? `${movie.durationMins} min` : null,
+  ]
+    .filter(Boolean)
     .join(" · ");
-const loadErrorMessage = "We couldn’t load the listings. Check your connection and try again.";
 
 export default function MoviesPage() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [query, setQuery] = useState("");
+  const [language, setLanguage] = useState("All languages");
+  const [recentOnly, setRecentOnly] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   useEffect(() => {
     let active = true;
     getAllMovies()
-      .then((listings) => { if (active) setMovies(listings); })
-      .catch(() => { if (active) setError(loadErrorMessage); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+      .then((listings) => {
+        if (active) setMovies(listings);
+      })
+      .catch(() => {
+        if (active) setError(loadErrorMessage);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const featuredMovies = useMemo(() => movies.slice(0, 6), [movies]);
+  const activeMovie =
+    featuredMovies.length > 0
+      ? featuredMovies[activeIndex % featuredMovies.length]
+      : undefined;
+  const languages = useMemo(
+    () =>
+      [...new Set(movies.map((movie) => movie.language || "English"))].sort(),
+    [movies],
+  );
+  const filteredMovies = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    const recentCutoff = new Date(new Date().getFullYear() - 3, 0, 1);
+    return movies.filter((movie) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        `${movie.name} ${movie.director} ${movie.language ?? ""}`
+          .toLowerCase()
+          .includes(normalizedQuery);
+      const matchesLanguage =
+        language === "All languages" ||
+        (movie.language || "English") === language;
+      const matchesRecent =
+        !recentOnly ||
+        movie.releaseStatus === "UPCOMING" ||
+        new Date(movie.releaseDate) >= recentCutoff;
+      return matchesQuery && matchesLanguage && matchesRecent;
+    });
+  }, [language, movies, query, recentOnly]);
+
+  useEffect(() => {
+    if (
+      carouselPaused ||
+      featuredMovies.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % featuredMovies.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused, featuredMovies.length]);
+
   const retryLoading = () => {
     setLoading(true);
     setError("");
@@ -37,31 +103,273 @@ export default function MoviesPage() {
       .catch(() => setError(loadErrorMessage))
       .finally(() => setLoading(false));
   };
-  const filteredMovies = useMemo(() => movies.filter((movie) =>
-    `${movie.name} ${movie.director} ${movie.language ?? ""}`.toLowerCase().includes(query.toLowerCase().trim()),
-  ), [movies, query]);
+
+  const showPrevious = () =>
+    setActiveIndex(
+      (index) => (index - 1 + featuredMovies.length) % featuredMovies.length,
+    );
+  const showNext = () =>
+    setActiveIndex((index) => (index + 1) % featuredMovies.length);
+
   return (
-    <div className="app-shell landing-page">
+    <div className="app-shell landing-page movie-browser-page">
       <SiteHeader />
       <main>
+        {!loading && !error && activeMovie && (
+          <section
+            className="featured-carousel"
+            aria-label="Featured movies"
+            aria-roledescription="carousel"
+            onMouseEnter={() => setCarouselPaused(true)}
+            onMouseLeave={() => setCarouselPaused(false)}
+            onFocusCapture={() => setCarouselPaused(true)}
+            onBlurCapture={() => setCarouselPaused(false)}
+          >
+            <div
+              key={activeMovie.id}
+              className="featured-backdrop"
+              style={{
+                backgroundImage: `url("${activeMovie.backdropUrl || getMoviePosterUrl(activeMovie) || posterFallback(activeIndex)}")`,
+              }}
+              aria-hidden="true"
+            />
+            <div className="featured-content" key={`${activeMovie.id}-copy`}>
+              <span className="featured-eyebrow">
+                <i /> FEATURED FILM
+              </span>
+              <h1>{activeMovie.name}</h1>
+              <p className="featured-meta">{movieInfo(activeMovie)}</p>
+              <p className="featured-description">{activeMovie.description}</p>
+              <Link
+                className="featured-book-button"
+                to={`/movies/${activeMovie.id}`}
+              >
+                Explore showtimes <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+            <Link
+              className="hero-movie-carousel"
+              to={`/movies/${activeMovie.id}`}
+              aria-label={`View ${activeMovie.name}`}
+              key={`${activeMovie.id}-poster`}
+            >
+              <span className="hero-movie-card">
+                <img
+                  src={
+                    getMoviePosterUrl(activeMovie) ||
+                    posterFallback(activeIndex)
+                  }
+                  alt={`${activeMovie.name} poster`}
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = posterFallback(activeIndex);
+                  }}
+                />
+                <span className="hero-movie-shade" />
+                <span className="hero-movie-copy">
+                  <span>NOW SHOWING</span>
+                  <strong>{activeMovie.name}</strong>
+                  <small>{movieInfo(activeMovie)}</small>
+                </span>
+                <span className="hero-movie-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </span>
+            </Link>
+            {featuredMovies.length > 1 && (
+              <div className="featured-controls">
+                <button
+                  className="featured-arrow"
+                  type="button"
+                  onClick={showPrevious}
+                  aria-label="Previous featured movie"
+                >
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <div
+                  className="featured-dots"
+                  role="group"
+                  aria-label="Choose a featured movie"
+                >
+                  {featuredMovies.map((movie, index) => (
+                    <button
+                      key={movie.id}
+                      type="button"
+                      className={index === activeIndex ? "active" : ""}
+                      aria-label={`Show ${movie.name}`}
+                      aria-pressed={index === activeIndex}
+                      onClick={() => setActiveIndex(index)}
+                    />
+                  ))}
+                </div>
+                <button
+                  className="featured-arrow"
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next featured movie"
+                >
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
         <section className="film-section" id="films">
           <div className="film-heading">
-            <div><span className="landing-kicker"><i /> THE CURRENT BILL</span><h1>On the big screen<span>.</span></h1></div>
-            <label className="film-search"><span>⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a film or director" aria-label="Search films" /></label>
-          </div>
-          <div className="film-meta-line"><span>TAKE YOUR PICK</span><span>{loading ? "LOADING FILMS" : `${filteredMovies.length.toString().padStart(2, "0")} FILMS`}</span></div>
-          {error ? <div className="landing-error" role="alert"><p>{error}</p><button type="button" onClick={retryLoading}>Try again</button></div> : loading ? <div className="film-loading" role="status"><span /> Setting the scene…</div> : filteredMovies.length ? (
-            <div className="film-grid">
-              {filteredMovies.map((movie, index) => <Link className="film-card" to={`/movies/${movie.id}`} key={movie.id}>
-                <div className="film-poster"><img loading="lazy" decoding="async" src={getMoviePosterUrl(movie) || `https://images.unsplash.com/${artwork[index % artwork.length]}?auto=format&fit=crop&w=700&q=82`} alt={`${movie.name} poster`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = `https://images.unsplash.com/${artwork[index % artwork.length]}?auto=format&fit=crop&w=700&q=82`; }} /><span className="film-card-number">{String(index + 1).padStart(2, "0")}</span><span className="film-card-action">SEE TIMES <b>↗</b></span></div>
-                <div className="film-card-copy"><div><h3>{movie.name}</h3><p>{info(movie)}</p></div><span className="film-card-arrow">↗</span></div>
-              </Link>)}
+            <div>
+              <span className="landing-kicker">
+                <i /> THE CURRENT BILL
+              </span>
+              <h1>All movies</h1>
             </div>
-          ) : <div className="landing-empty"><span>NO MATCHES</span><p>{movies.length ? "Try another title or clear your search." : "There are no films listed right now. Check back soon."}</p>{query && <button onClick={() => setQuery("")}>Clear search</button>}</div>}
+            <label className="film-search">
+              <span aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search movies or directors"
+                aria-label="Search movies or directors"
+              />
+            </label>
+          </div>
+          <div className="movie-filter-bar" aria-label="Movie filters">
+            <button
+              className={!recentOnly ? "active" : ""}
+              type="button"
+              aria-pressed={!recentOnly}
+              onClick={() => setRecentOnly(false)}
+            >
+              All movies
+            </button>
+            <button
+              className={recentOnly ? "active" : ""}
+              type="button"
+              aria-pressed={recentOnly}
+              onClick={() => setRecentOnly((value) => !value)}
+            >
+              Recent releases
+            </button>
+            <span className="movie-filter-divider" aria-hidden="true" />
+            <div
+              className="movie-language-filters"
+              aria-label="Filter by language"
+            >
+              <button
+                className={language === "All languages" ? "active" : ""}
+                type="button"
+                aria-pressed={language === "All languages"}
+                onClick={() => setLanguage("All languages")}
+              >
+                All languages
+              </button>
+              {languages.map((option) => (
+                <button
+                  key={option}
+                  className={language === option ? "active" : ""}
+                  type="button"
+                  aria-pressed={language === option}
+                  onClick={() => setLanguage(option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="film-meta-line" aria-live="polite">
+            <span>TAKE YOUR PICK</span>
+            <span>
+              {loading
+                ? "LOADING FILMS"
+                : `${filteredMovies.length.toString().padStart(2, "0")} FILMS`}
+            </span>
+          </div>
+          {error ? (
+            <div className="landing-error" role="alert">
+              <p>{error}</p>
+              <button type="button" onClick={retryLoading}>
+                Try again
+              </button>
+            </div>
+          ) : loading ? (
+            <div className="film-loading" role="status">
+              <span /> Setting the scene…
+            </div>
+          ) : filteredMovies.length ? (
+            <div className="film-grid">
+              {filteredMovies.map((movie, index) => {
+                const fallback = posterFallback(index);
+                return (
+                  <Link
+                    className="film-card"
+                    to={`/movies/${movie.id}`}
+                    key={movie.id}
+                  >
+                    <div className="film-poster">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={getMoviePosterUrl(movie) || fallback}
+                        alt={`${movie.name} poster`}
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = fallback;
+                        }}
+                      />
+                      <span className="film-card-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="film-card-action">
+                        VIEW FILM <b>↗</b>
+                      </span>
+                    </div>
+                    <div className="film-card-copy">
+                      <div>
+                        <h3>{movie.name}</h3>
+                        <p>{movieInfo(movie)}</p>
+                      </div>
+                      <span className="film-card-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="landing-empty">
+              <span>NO MATCHES</span>
+              <p>
+                {movies.length
+                  ? "Try another title or adjust your filters."
+                  : "There are no films listed right now. Check back soon."}
+              </p>
+              {(query || language !== "All languages" || recentOnly) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setLanguage("All languages");
+                    setRecentOnly(false);
+                  }}
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          )}
         </section>
-
-        <section className="night-plan" id="how-it-works"><div className="night-plan-head"><span className="landing-kicker"><i /> YOUR EVENING, IN THREE MOVES</span><p>Good plans<br />start here.</p></div><div className="night-steps"><article><i className="night-step-icon" aria-hidden="true">🎬</i><span>01</span><h3>Pick the story</h3><p>Browse what’s playing and find the film that fits your mood.</p></article><article><i className="night-step-icon" aria-hidden="true">💺</i><span>02</span><h3>Claim your seats</h3><p>See the live seat map, choose your view, and check the total upfront.</p></article><article><i className="night-step-icon" aria-hidden="true">🍿</i><span>03</span><h3>Settle in</h3><p>Pay securely, keep your booking handy, and enjoy the show.</p></article></div></section>
-        <footer className="landing-footer"><Link className="brand" to="/movies"><span className="brand-mark"><img src="/reserveit-mark.svg" alt="" /></span>reserveit</Link><span>LESS QUEUE. MORE PREVIEWS.</span><Link to="/login">Partner or admin? Sign in ↗</Link></footer>
+        <footer className="landing-footer">
+          <Link className="brand" to="/movies">
+            <span className="brand-mark">
+              <img src="/reserveit-mark.svg" alt="" />
+            </span>
+            reserveit
+          </Link>
+          <span>LESS QUEUE. MORE PREVIEWS.</span>
+          <Link to="/login?mode=partner">Partner or admin? Sign in ↗</Link>
+        </footer>
       </main>
     </div>
   );

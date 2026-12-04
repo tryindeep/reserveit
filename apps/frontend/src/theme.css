@@ -88,4 +88,19 @@ html,body{background:var(--theme-canvas);color:var(--theme-ink)}
 :root[data-theme] .auth-submit:hover{background:var(--theme-deep-mid)}
 :root[data-theme] .auth-form .auth-partner-link button{color:var(--theme-accent)}
 
+:root[data-theme] .landing-page,
+:root[data-theme] .detail-page,
+:root[data-theme] .seats-page,
+:root[data-theme] .payment-page,
+:root[data-theme] .account-page-shell,
+:root[data-theme] .partner-page,
+:root[data-theme] .auth-page{background-image:linear-gradient(135deg,var(--theme-soft),var(--theme-canvas) 52%,color-mix(in srgb,var(--theme-canvas) 88%,var(--theme-accent)))}
+:root[data-theme] .nav-cta,
+:root[data-theme] .auth-submit,
+:root[data-theme] .how-detail-v2 .how-primary,
+:root[data-theme] .how-detail-v2 .how-partner-cta>a,
+:root[data-theme] .seats-page .summary-card,
+:root[data-theme] .admin-page .dashboard-card{background-image:linear-gradient(120deg,var(--theme-deep),var(--theme-deep-mid) 58%,var(--theme-deep-alt))}
+:root[data-theme] .landing-page .landing-primary{background-image:linear-gradient(115deg,var(--theme-highlight),color-mix(in srgb,var(--theme-highlight) 72%,white))}
+
 @media(prefers-reduced-motion:reduce){.reserveit-nav,:root[data-theme] .theme-picker-menu{transition:none}}
