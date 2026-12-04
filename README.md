@@ -202,7 +202,7 @@ The included `apps/frontend/vercel.json` rewrites all routes to `index.html`, so
 | Login or registration             | No CORS error in the browser console                  |
 | Razorpay webhook dashboard        | Test delivery returns HTTP 200                        |
 
-When using a custom domain, update `VITE_API_BASE_URL` only if the API domain changes, update `FRONTEND_URL` to the new frontend domain, then redeploy the affected service.
+When using the custom frontend domain `https://reserveit.tridip.me`, set `FRONTEND_URL=https://reserveit.tridip.me` on the Render API service and redeploy it so the browser origin is allowed. Keep `VITE_API_BASE_URL` pointed at the API domain (for example, `https://reserveit-api.onrender.com/api/v1`); only change it if the API domain changes, then rebuild and redeploy the frontend.
 
 ## Reservation lifecycle
 
