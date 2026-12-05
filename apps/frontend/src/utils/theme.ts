@@ -1,20 +1,25 @@
 export const themes = [
-  { id: "forest", name: "Forest", swatch: "#63884a" },
-  { id: "ocean", name: "Ocean", swatch: "#4f8798" },
-  { id: "lavender", name: "Lavender", swatch: "#806b9f" },
-  { id: "terracotta", name: "Terracotta", swatch: "#ad654a" },
+  { id: "normal", name: "Normal", swatch: "#f1eee6" },
+  { id: "black", name: "Black", swatch: "#090a0b" },
 ] as const;
 
 export type ThemeId = (typeof themes)[number]["id"];
 const storageKey = "reserveit-theme";
 
-export function getSavedTheme(): ThemeId {
-  if (typeof window === "undefined") return "forest";
+export function getSavedTheme(): ThemeId | null {
+  if (typeof window === "undefined") return null;
   const saved = window.localStorage.getItem(storageKey);
-  return themes.some((theme) => theme.id === saved) ? (saved as ThemeId) : "forest";
+  return themes.find((theme) => theme.id === saved)?.id ?? null;
 }
 
-export function applyTheme(theme: ThemeId) {
+export function getSystemTheme(): ThemeId {
+  return typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "black"
+    : "normal";
+}
+
+export function applyTheme(theme: ThemeId, persist = true) {
   document.documentElement.dataset.theme = theme;
-  window.localStorage.setItem(storageKey, theme);
+  if (persist) window.localStorage.setItem(storageKey, theme);
 }

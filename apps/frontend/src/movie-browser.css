@@ -272,30 +272,30 @@
 }
 
 .movie-filter-bar button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 38px;
+  padding: 0 15px;
   flex: 0 0 auto;
-  border: 1px solid var(--theme-line);
-  border-radius: 8px;
-  background: var(--theme-panel);
-  color: var(--theme-ink);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-muted);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
   transition:
-    border-color 0.18s ease,
     background 0.18s ease,
-    transform 0.18s ease;
+    color 0.18s ease;
 }
 
 .movie-filter-bar button:hover {
-  transform: translateY(-1px);
-  border-color: var(--theme-accent);
+  background: var(--theme-alt);
+  color: var(--theme-ink);
 }
 
 .movie-filter-bar button.active {
-  border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-line));
   background: var(--theme-soft);
-  color: var(--theme-deep);
+  color: var(--theme-ink);
+  font-weight: 700;
 }
 
 .movie-filter-divider {
@@ -373,6 +373,24 @@
 .movie-browser-page .film-card-arrow {
   flex: 0 0 auto;
   color: var(--theme-accent);
+}
+
+.movie-browser-page .landing-error button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-accent);
+  font-weight: 700;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.movie-browser-page .landing-error button:hover {
+  background: color-mix(in srgb, var(--theme-accent) 12%, transparent);
+  color: var(--theme-ink);
 }
 
 @keyframes featured-backdrop-in {

@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuthStore } from "../store/authStore";
-import { ThemePicker } from "./ThemePicker";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   const user = useAuthStore((state) => state.user);
@@ -46,7 +46,7 @@ export function SiteHeader() {
       <button className="nav-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="reserveit-main-nav" onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
       {user ? (
         <div className="account-actions">
-          <ThemePicker />
+          <ThemeToggle />
           <Link className="profile" to="/account" title="Open account">
             <i className="avatar">{initials}</i>
             <span>{user.name.split(" ")[0]}</span>
@@ -62,7 +62,7 @@ export function SiteHeader() {
         </div>
       ) : (
         <div className="nav-actions">
-          <ThemePicker />
+          <ThemeToggle />
           <Link className="nav-signin" to="/login">Sign in</Link>
           <Link className="nav-cta" to="/login?mode=customer">Get started <span aria-hidden="true">↗</span></Link>
         </div>
