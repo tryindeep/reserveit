@@ -179,6 +179,35 @@ The included `apps/frontend/vercel.json` forwards `/api/*` requests to Render an
 
 If the Render API service gets a different hostname, update the `/api/:path*` destination in `apps/frontend/vercel.json` and redeploy the frontend. The browser calls the same-origin Vercel proxy; secrets and production service URLs should not be added as frontend environment variables.
 
+## Project flow
+
+### Request architecture
+
+```mermaid
+flowchart LR
+    Browser["React frontend"] -->|REST /api/v1| API["Express API"]
+    API --> Routes["Routes and middleware"]
+    Routes --> Controllers["Controllers and Zod validation"]
+    Controllers --> Services["Business services"]
+    Services --> Prisma["Prisma ORM"]
+    Prisma --> PostgreSQL["PostgreSQL"]
+    Services --> Redis["Redis seat holds"]
+    Services --> Razorpay["Razorpay"]
+    Razorpay -->|Signed webhook| API
+    Expiry["Booking expiry job"] --> Services
+```
+
+### Main user journeys
+
+1. **Theatre setup:** A theatre partner registers and waits for system administrator approval. Once approved, the partner creates a theatre and configures each screen with its name, total seats, seats per row, and screen type; setup generates the physical seat records.
+2. **Movie programming:** An administrator creates and publishes movies, then assigns each movie to an existing theatre.
+3. **Showtime scheduling:** The theatre partner selects an assigned movie, screen, future date/time, and base ticket price, then publishes the showtime. Each showtime gets its own seat inventory and prices. Scheduling prevents overlapping showtimes on the same screen; different screens can run at the same time.
+4. **Movie discovery:** Customers browse or search movies, choose a theatre and showtime, and load that show's available seats and prices.
+5. **Booking and payment:** An authenticated customer holds selected seats, creates a Razorpay order for the pending booking, and completes checkout. A verified payment callback or webhook confirms the booking and marks the seats as booked. See [Reservation lifecycle](#reservation-lifecycle) and [Payments](#payments) for the concurrency and payment details.
+6. **Cancellation and expiry:** A customer can cancel a booking. Pending holds that are not paid within five minutes are expired by the background sweep, and their seats become available again.
+
+The browser sends requests to the API, which routes them through authentication/authorization middleware, controllers, and business services. Prisma persists application data in PostgreSQL; Redis provides short-lived seat locks, and Razorpay processes payments.
+
 ## Reservation lifecycle
 
 ```mermaid
@@ -223,17 +252,75 @@ For endpoint payloads, authentication requirements, and examples, see [reservit-
 
 ## Data model
 
-The core relationship is:
+The Prisma schema is the source of truth: [packages/db/prisma/schema.prisma](./packages/db/prisma/schema.prisma). The diagram below shows every model and its main relationships.
 
-```text
-Client -> Theatre -> Screen -> Seat
-                  -> Showtime -> ShowtimeSeat <- BookingSeat <- Booking <- User
-                               -> Movie
+```mermaid
+erDiagram
+    USER ||--o| CLIENT : has
+    USER ||--o{ BOOKING : makes
+    CLIENT ||--o{ THEATER : manages
+    THEATER ||--o{ THEATER_MOVIE : programs
+    MOVIE ||--o{ THEATER_MOVIE : assigned_to
+    THEATER ||--o{ SCREEN : contains
+    SCREEN ||--o{ SEAT : has
+    SCREEN ||--o{ SHOWTIME : hosts
+    MOVIE ||--o{ SHOWTIME : scheduled_for
+    SHOWTIME ||--o{ SHOWTIME_SEAT : offers
+    SEAT ||--o{ SHOWTIME_SEAT : represented_by
+    SHOWTIME ||--o{ BOOKING : receives
+    BOOKING ||--o{ BOOKING_SEAT : contains
+    SHOWTIME_SEAT ||--o| BOOKING_SEAT : reserved_as
+    SEAT ||--o{ BOOKING_SEAT : identifies
+    BOOKING ||--o| PAYMENT : paid_with
 ```
 
-Physical seats belong to a screen and are reused across all its showtimes. `ShowtimeSeat` stores the availability and price of that physical seat for one specific showing. This keeps inventory scoped correctly: booking seat A1 for one showing does not affect A1 for another.
+### Models and fields
 
-The complete Prisma schema is at [packages/db/prisma/schema.prisma](./packages/db/prisma/schema.prisma), and committed migrations are under `packages/db/prisma/migrations`.
+All models use a `String` CUID primary key named `id` unless noted. `@default(now())` timestamps are creation times, and `@updatedAt` timestamps are maintained by Prisma.
+
+| Model | Fields |
+| --- | --- |
+| **User** | `email String` (unique), `passwordHash String`, `name String`, `phone String?`, `role UserRole` (default `CUSTOMER`), `ClientProfile Client?`, `bookings Booking[]`, `createdAt`, `updatedAt` |
+| **Client** | `userId String` (unique), `businessName String`, `status ClientStatus` (default `PENDING`), `approvedBy String?`, `approvedAt DateTime?`, `rejectionReason String?`, `user User`, `theaters Theater[]`, `createdAt`, `updatedAt` |
+| **Movie** | `name String`, `description String`, `casts String[]`, `director String`, `trailerUrl String`, `posterUrl String?`, `backdropUrl String?`, `language String` (default `English`), `releaseDate DateTime`, `releaseStatus ReleaseStatus` (default `RELEASED`), `durationMins Int?`, `theaterMovies TheaterMovie[]`, `showtimes Showtime[]`, `createdAt`, `updatedAt` |
+| **Theater** | `name String`, `description String?`, `city String`, `address String`, `state String?`, `pincode String?`, `latitude Float?`, `longitude Float?`, `totalScreens Int` (default `1`), `amenities String[]`, `isActive Boolean` (default `true`), `clientId String`, `client Client`, `theaterMovies TheaterMovie[]`, `screens Screen[]`, `createdAt`, `updatedAt` |
+| **TheaterMovie** | `theaterId String`, `movieId String`, `theater Theater`, `movie Movie`, `addedAt DateTime` (default `now()`). Join model assigning movies to theatres. |
+| **Screen** | `name String`, `totalSeats Int`, `screenType ScreenType` (default `STANDARD`), `theaterId String`, `theater Theater`, `showtimes Showtime[]`, `seats Seat[]`, `createdAt`, `updatedAt` |
+| **Seat** | `screenId String`, `row String`, `number Int`, `seatType SeatType` (default `STANDARD`), `screen Screen`, `bookingSeats BookingSeat[]`, `showtimeSeats ShowtimeSeat[]`, `createdAt`, `updatedAt` |
+| **Showtime** | `movieId String`, `screenId String`, `startTime DateTime`, `endTime DateTime`, `price Float`, `movie Movie`, `screen Screen`, `bookings Booking[]`, `showtimeSeats ShowtimeSeat[]`, `createdAt`, `updatedAt` |
+| **ShowtimeSeat** | `showtimeId String`, `seatId String`, `price Float`, `status ShowtimeSeatStatus` (default `AVAILABLE`), `showtime Showtime`, `seat Seat`, `bookingSeat BookingSeat?`, `createdAt`, `updatedAt` |
+| **Booking** | `userId String`, `showtimeId String`, `status BookingStatus` (default `PENDING`), `totalAmount Float`, `expiresAt DateTime`, `user User`, `showtime Showtime`, `bookingSeats BookingSeat[]`, `payment Payment?`, `createdAt`, `updatedAt` |
+| **BookingSeat** | `bookingId String`, `showtimeSeatId String` (unique), `seatId String`, `booking Booking`, `showtimeSeat ShowtimeSeat`, `seat Seat`, `createdAt` |
+| **Payment** | `bookingId String` (unique), `razorpayOrderId String` (unique), `razorpayPaymentId String?`, `status PaymentStatus` (default `CREATED`), `amount Float`, `booking Booking`, `createdAt`, `updatedAt` |
+
+### Enum values
+
+| Enum | Values |
+| --- | --- |
+| `UserRole` | `SYSTEM_ADMIN`, `CLIENT`, `CUSTOMER` |
+| `ClientStatus` | `PENDING`, `APPROVED`, `REJECTED` |
+| `ReleaseStatus` | `RELEASED`, `UPCOMING`, `CANCELLED` |
+| `ScreenType` | `STANDARD`, `IMAX`, `FOUR_DX`, `GOLD_CLASS`, `RECLINER` |
+| `SeatType` | `STANDARD`, `PREMIUM`, `RECLINER`, `VIP` |
+| `ShowtimeSeatStatus` | `AVAILABLE`, `LOCKED`, `BOOKED` |
+| `BookingStatus` | `PENDING`, `CONFIRMED`, `CANCELLED`, `EXPIRED` |
+| `PaymentStatus` | `CREATED`, `PAID`, `FAILED`, `REFUNDED` |
+
+### Relationships and constraints
+
+- A user can have one client profile; a client manages multiple theatres. Users also own their bookings.
+- A theatre and a movie are many-to-many through `TheaterMovie`, unique on `(theaterId, movieId)`.
+- Screens belong to theatres; physical seats belong to screens and are reused across all showtimes on that screen.
+- A showtime belongs to one movie and one screen. Its `ShowtimeSeat` rows represent the bookable physical seats for that particular showing, each with its own status and price.
+- A booking belongs to one user and one showtime and can contain multiple `BookingSeat` rows. Each `ShowtimeSeat` can appear in at most one booking because `BookingSeat.showtimeSeatId` is unique. A booking has at most one payment.
+- Other uniqueness rules: user email; screen name within a theatre; physical seat row/number within a screen; one seat inventory row per showtime and physical seat; showtime start time within a screen; one booking seat per showtime seat; payment booking and Razorpay order IDs.
+- Indexes support theatre lookup by `clientId` and booking lookup by `userId` or `showtimeId`.
+- The database uniqueness rule prevents identical start times on the same screen. The showtime service additionally checks time ranges to prevent interval overlaps on that screen. Different screens and theatres may host simultaneous showtimes.
+- Cascade deletion is configured for dependent client, theatre, screen, showtime, booking, and payment records where specified by their Prisma relations.
+
+Physical seat A1 being booked for one showtime does not affect seat A1 for another: availability is attached to the `(showtime, seat)` pair, not to the physical seat alone.
+
+Committed database migrations are under [packages/db/prisma/migrations](./packages/db/prisma/migrations).
 
 ## Roles
 
@@ -259,55 +346,4 @@ The complete Prisma schema is at [packages/db/prisma/schema.prisma](./packages/d
 ## License
 
 No license is currently declared. Add one before distributing or accepting external contributions.
-
-
-backend api 
-https://reserveit-api.onrender.com
-
-Test this now:
-https://reserveit-api.onrender.com/api/v1/movies
-
-
-Frontend: https://reserveit-frontend.vercel.app
-Backend: https://reserveit-api.onrender.com
-
-
-Use this order:
-Admin account → Admin dashboard
-Create/publish the movie.
-In Theatre programming → Assign a movie, choose:the theatre
-the movie
-
-Click Assign movie.
-
-Theatre partner account → Partner dashboard
-Create the theatre, if it does not exist.
-In Screen setup, select the theatre and create a screen:screen name
-total seats
-seats per row
-screen type
-
-Click Create screen & seats.
-This automatically assigns physical seats to that screen.
-
-Theatre partner account → Showtime setup
-Select the same theatre.
-Select its screen.
-Select the movie that the admin assigned.
-Choose a future date/time.
-Enter the base ticket price.
-Click Publish showtime.
-
-Customer
-Open the movie.
-Select the future showtime.
-The seat map appears with available seats and prices.
-Select seats → continue to payment.
-
-Flow:
-Admin: Movie → assign to theatre
-Partner: Theatre → screen → generate seats
-Partner: Assigned movie + screen + future time + price → showtime
-Customer: Movie → showtime → choose seats → payment
-Important: seats belong to the screen, while availability and final pricing belong to each showtime.
 
