@@ -110,7 +110,7 @@ reservit-system-design.md  System-design notes
    bun run --cwd apps/frontend dev
    ```
 
-   The browser app normally runs on `http://localhost:5173`; the API defaults to port `3000`. The current CORS policy permits `http://localhost:5173`.
+   The browser app normally runs on `http://localhost:5173`; the API defaults to port `3000`. Local CORS allows both `localhost:5173` and `127.0.0.1:5173`.
 
 ## Scripts
 

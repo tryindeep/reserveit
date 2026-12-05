@@ -12,6 +12,7 @@ app.use("/api/v1/webhooks", webhookRouter);
 
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
   "https://reserveit.tridip.me",
   process.env.FRONTEND_URL,
 ].filter((origin): origin is string => Boolean(origin));
