@@ -36,8 +36,11 @@ export default function MovieDetailPage() {
 
   const heroStyle = movie.backdropUrl ? { backgroundImage: `linear-gradient(90deg,#111315 15%,rgba(17,19,21,.75) 50%,rgba(17,19,21,.13)), url("${movie.backdropUrl}")` } : undefined;
   const groupedShowtimes = showtimes.reduce<Record<string, Showtime[]>>((groups, showtime) => {
-    const theaterName = showtime.screen?.theater.name ?? "Other cinema";
-    (groups[theaterName] ??= []).push(showtime);
+    const theater = showtime.screen?.theater;
+    const theaterKey = theater
+      ? `${theater.id}:${theater.name}:${theater.city}:${theater.address}`
+      : "other-cinema";
+    (groups[theaterKey] ??= []).push(showtime);
     return groups;
   }, {});
 
@@ -64,10 +67,10 @@ export default function MovieDetailPage() {
           <p>All times are shown in your local timezone. Select a screening to choose seats.</p>
           {showtimes.length ? (
             <div className="theatre-showtimes">
-              {Object.entries(groupedShowtimes).map(([theaterName, theaterShowtimes]) => {
+              {Object.entries(groupedShowtimes).map(([theaterKey, theaterShowtimes]) => {
                 const theater = theaterShowtimes[0].screen?.theater;
-                return <section className="theatre-showtime-group" key={theaterName}>
-                  <div className="theatre-showtime-heading"><b>{theaterName}</b>{theater && <span>{theater.address}, {theater.city}</span>}</div>
+                return <section className="theatre-showtime-group" key={theaterKey}>
+                  <div className="theatre-showtime-heading"><b>{theater?.name ?? "Other cinema"}</b>{theater && <span>{theater.address}, {theater.city}</span>}</div>
                   <div className="time-grid">
                     {theaterShowtimes.map((showtime) => <Link className="time" key={showtime.id} to={`/showtimes/${showtime.id}/seats`}>
                       <b>{time(showtime.startTime)}</b>

@@ -9,6 +9,7 @@
   "scripts": {
     "generate": "prisma generate",
     "migrate:deploy": "prisma migrate deploy",
+    "seed:demo-cinema": "bun run prisma/seed-demo-cinema.ts",
     "seed:movies": "bun run prisma/seed-movies.ts"
   },
   "module": "index.ts",

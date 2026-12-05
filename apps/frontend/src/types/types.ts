@@ -31,7 +31,7 @@ export type Showtime = {
   movie?: Movie;
   screen?: {
     name: string;
-    theater: { name: string; city: string; address: string };
+    theater: { id: string; name: string; city: string; address: string };
   };
 };
 

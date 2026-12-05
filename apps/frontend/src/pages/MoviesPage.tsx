@@ -24,11 +24,13 @@ const movieInfo = (movie: Movie) =>
   ]
     .filter(Boolean)
     .join(" · ");
+const languageLabel = (language?: string) => language?.trim() || "English";
+const languageKey = (language?: string) => languageLabel(language).toLowerCase();
 
 export default function MoviesPage() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [query, setQuery] = useState("");
-  const [language, setLanguage] = useState("All languages");
+  const [language, setLanguage] = useState<string | null>(null);
   const [recentOnly, setRecentOnly] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [carouselPaused, setCarouselPaused] = useState(false);
@@ -58,8 +60,17 @@ export default function MoviesPage() {
       ? featuredMovies[activeIndex % featuredMovies.length]
       : undefined;
   const languages = useMemo(
-    () =>
-      [...new Set(movies.map((movie) => movie.language || "English"))].sort(),
+    () => {
+      const options = new Map<string, string>();
+      movies.forEach((movie) => {
+        const label = languageLabel(movie.language);
+        const key = languageKey(label);
+        if (!options.has(key)) options.set(key, label);
+      });
+      return [...options.entries()]
+        .sort(([, first], [, second]) => first.localeCompare(second))
+        .map(([key, label]) => ({ key, label }));
+    },
     [movies],
   );
   const filteredMovies = useMemo(() => {
@@ -72,8 +83,7 @@ export default function MoviesPage() {
           .toLowerCase()
           .includes(normalizedQuery);
       const matchesLanguage =
-        language === "All languages" ||
-        (movie.language || "English") === language;
+        language === null || languageKey(movie.language) === language;
       const matchesRecent =
         !recentOnly ||
         movie.releaseStatus === "UPCOMING" ||
@@ -248,7 +258,7 @@ export default function MoviesPage() {
               className={recentOnly ? "active" : ""}
               type="button"
               aria-pressed={recentOnly}
-              onClick={() => setRecentOnly((value) => !value)}
+              onClick={() => setRecentOnly(true)}
             >
               Recent releases
             </button>
@@ -258,22 +268,22 @@ export default function MoviesPage() {
               aria-label="Filter by language"
             >
               <button
-                className={language === "All languages" ? "active" : ""}
+                className={language === null ? "active" : ""}
                 type="button"
-                aria-pressed={language === "All languages"}
-                onClick={() => setLanguage("All languages")}
+                aria-pressed={language === null}
+                onClick={() => setLanguage(null)}
               >
                 All languages
               </button>
-              {languages.map((option) => (
+              {languages.map(({ key, label }) => (
                 <button
-                  key={option}
-                  className={language === option ? "active" : ""}
+                  key={key}
+                  className={language === key ? "active" : ""}
                   type="button"
-                  aria-pressed={language === option}
-                  onClick={() => setLanguage(option)}
+                  aria-pressed={language === key}
+                  onClick={() => setLanguage(key)}
                 >
-                  {option}
+                  {label}
                 </button>
               ))}
             </div>
@@ -346,12 +356,12 @@ export default function MoviesPage() {
                   ? "Try another title or adjust your filters."
                   : "There are no films listed right now. Check back soon."}
               </p>
-              {(query || language !== "All languages" || recentOnly) && (
+              {(query || language !== null || recentOnly) && (
                 <button
                   type="button"
                   onClick={() => {
                     setQuery("");
-                    setLanguage("All languages");
+                    setLanguage(null);
                     setRecentOnly(false);
                   }}
                 >

@@ -88,6 +88,15 @@ reservit-system-design.md  System-design notes
    bun run --cwd packages/db prisma/seed.ts
    ```
 
+   This seeds three demo cinema locations, each with at least three screens,
+   and a rolling seven-day schedule. Unbooked future demo showtimes are replaced
+   on each run; showtimes with bookings are preserved. To refresh only the
+   cinema schedule after the initial setup, run:
+
+   ```bash
+   bun run --cwd packages/db seed:demo-cinema
+   ```
+
 5. Start development services:
 
    ```bash
