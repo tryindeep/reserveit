@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { login as loginApi, register, registerClient } from "../api/auth";
 import { useAuthStore } from "../store/authStore";
+import { BrandLogo } from "../components/BrandLogo";
 import { getErrorMessage } from "../utils/getErrorMessage";
 export default function LoginPage() {
   const [searchParams] = useSearchParams();
@@ -61,8 +62,7 @@ export default function LoginPage() {
       <section className="auth-card">
         <form className="auth-form" onSubmit={handleSubmit}>
           <Link className="auth-brand" to="/movies">
-            <span className="brand-mark"><img src="/reserveit-mark.svg" alt="" /></span>
-            <span>reserveit</span>
+            <BrandLogo />
           </Link>
           <div className="auth-form-heading">
             <span className="auth-form-kicker">{mode === "login" ? "YOUR SEAT IS WAITING" : mode === "partner" ? "JOIN AS A THEATRE PARTNER" : "JOIN RESERVEIT"}</span>

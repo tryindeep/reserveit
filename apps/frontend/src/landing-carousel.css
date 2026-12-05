@@ -49,12 +49,12 @@
 .hero-movie-copy > span,
 .hero-movie-copy small,
 .hero-movie-count {
-  font: 500 9px/1.4 "DM Mono", monospace;
+  font: 500 9px/1.4 "Poppins", sans-serif;
   letter-spacing: .1em;
 }
 
 .hero-movie-copy > span { color: #c6f36a; }
-.hero-movie-copy strong { font: 400 clamp(20px, 2vw, 27px)/1.04 "Lora", Georgia, serif; }
+.hero-movie-copy strong { font: 400 clamp(20px, 2vw, 27px)/1.04 "Poppins", sans-serif; }
 .hero-movie-copy small { color: #d0d5cd; letter-spacing: .03em; }
 .hero-movie-arrow { position: absolute; top: 14px; right: 15px; font-size: 24px; }
 

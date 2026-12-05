@@ -1,33 +1,22 @@
 import { Link } from "react-router-dom";
+import { BrandLogo } from "../components/BrandLogo";
 import { SiteHeader } from "../components/SiteHeader";
 
 const steps = [
   {
     number: "01",
-    icon: "🎬",
-    label: "FIND YOUR FILM",
-    title: "Start with a story.",
-    copy: "Browse what’s playing, search by title or director, and open a film to see the cinemas and showtimes near you.",
-    detail: "Film → cinema → showtime",
-    points: ["Open a film to read its details.", "Compare available cinemas and screening times.", "Choose a future showtime to open its seat map."],
+    title: "Find a film",
+    copy: "Browse nearby films and showtimes.",
   },
   {
     number: "02",
-    icon: "💺",
-    label: "PICK YOUR VIEW",
-    title: "Choose your own seat.",
-    copy: "The live seat map shows what’s available and the price for each seat. Select the ones you want and review the total before continuing.",
-    detail: "Live availability · clear prices",
-    points: ["Available seats can be selected; booked or held seats are unavailable.", "Prices are attached to this showtime and may vary by seat type.", "Review selected seat numbers and the total before continuing."],
+    title: "Choose seats",
+    copy: "See availability and price before booking.",
   },
   {
     number: "03",
-    icon: "🎟️",
-    label: "MAKE IT YOURS",
-    title: "Pay, then settle in.",
-    copy: "Continue to secure payment. Your seats are held for five minutes while you pay. Once payment is confirmed, your booking is ready in your account.",
-    detail: "Secure checkout · booking confirmation",
-    points: ["Sign in or create a customer account to reserve seats.", "Continue to payment to place a five-minute hold on your selection.", "Complete checkout before the hold expires; then check your booking status in your account."],
+    title: "Confirm booking",
+    copy: "Pay securely and get your ticket.",
   },
 ];
 
@@ -38,10 +27,9 @@ export default function HowItWorksPage() {
       <main>
         <section className="how-hero">
           <div className="how-hero-copy">
-            <span className="how-kicker"><i /> A BETTER WAY TO BOOK</span>
-            <p className="how-overline">RESERVEIT / THE SHORT VERSION</p>
-            <h1>From “what’s on?”<br />to <em>“see you there.”</em></h1>
-            <p className="how-lede">Three clear steps from finding a film to having your seats confirmed. No guesswork about the view or the price.</p>
+            <span className="how-kicker"><i /> BOOKING, MADE SIMPLE</span>
+            <h1>Pick a film.<br /><em>We’ll save your seat.</em></h1>
+            <p className="how-lede">Choose a film, pick your seats, and pay securely. Your booking is ready in minutes.</p>
             <Link className="how-primary" to="/movies">Browse films <span>↗</span></Link>
           </div>
           <div className="how-route-card" aria-label="Booking flow">
@@ -54,12 +42,12 @@ export default function HowItWorksPage() {
         </section>
 
         <section className="how-steps-section">
-          <div className="how-section-heading"><div><span className="how-kicker"><i /> THE BOOKING FLOW</span><h2>Easy from the first click.</h2></div><p>Every step shows you what you need to know before you commit.</p></div>
+          <div className="how-section-heading"><div><span className="how-kicker"><i /> THE BOOKING FLOW</span><h2>Book in three steps.</h2></div></div>
           <div className="how-step-list">
             {steps.map((step) => <article className="how-step" key={step.number}>
               <span className="how-step-number">{step.number}</span>
-              <div className="how-step-title"><span>{step.label}</span><h3><i className="how-step-emoji" aria-hidden="true">{step.icon}</i>{step.title}</h3></div>
-              <div className="how-step-body"><p>{step.copy}</p><ul>{step.points.map((point) => <li key={point}>{point}</li>)}</ul><small>{step.detail}</small></div>
+              <div className="how-step-title"><h3>{step.title}</h3></div>
+              <div className="how-step-body"><p>{step.copy}</p></div>
             </article>)}
           </div>
         </section>
@@ -86,7 +74,7 @@ export default function HowItWorksPage() {
 
         <section className="how-partner-cta"><div><span className="how-kicker"><i /> FOR CINEMA TEAMS</span><h2>Ready to list<br />your showtimes?</h2><p>Apply for a partner account. After approval, set up your theatre, screens, generated seats, and screenings.</p></div><Link to="/login?mode=partner">Register as a partner <span>↗</span></Link></section>
       </main>
-      <footer className="landing-footer"><Link className="brand" to="/movies"><span className="brand-mark"><img src="/reserveit-mark.svg" alt="" /></span>reserveit</Link><span>LESS QUEUE. MORE PREVIEWS.</span><Link to="/login">Sign in ↗</Link></footer>
+      <footer className="landing-footer"><Link className="brand" to="/movies"><BrandLogo /></Link><span>LESS QUEUE. MORE PREVIEWS.</span><Link to="/login">Sign in ↗</Link></footer>
     </div>
   );
 }

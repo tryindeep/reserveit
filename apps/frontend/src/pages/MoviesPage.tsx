@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllMovies } from "../api/movies";
+import { BrandLogo } from "../components/BrandLogo";
 import { SiteHeader } from "../components/SiteHeader";
 import { getMoviePosterUrl } from "../utils/getMoviePosterUrl";
 import type { Movie } from "../types/types";
@@ -362,10 +363,7 @@ export default function MoviesPage() {
         </section>
         <footer className="landing-footer">
           <Link className="brand" to="/movies">
-            <span className="brand-mark">
-              <img src="/reserveit-mark.svg" alt="" />
-            </span>
-            reserveit
+            <BrandLogo />
           </Link>
           <span>LESS QUEUE. MORE PREVIEWS.</span>
           <Link to="/login?mode=partner">Partner or admin? Sign in ↗</Link>

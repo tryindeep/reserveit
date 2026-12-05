@@ -1,41 +1,42 @@
-:root[data-theme="normal"]{color-scheme:light;--theme-canvas:#f1eee6;--theme-ink:#17251f;--theme-panel:#f8f7f1;--theme-alt:#e5e9e3;--theme-muted:#68736a;--theme-line:#cbd4c9;--theme-accent:#68884e;--theme-highlight:#c6f36a;--theme-soft:#edf2e7;--theme-deep:#1c2d23;--theme-deep-mid:#24382d;--theme-deep-alt:#314733;--theme-deep-ink:#f2f2e9}
-:root[data-theme="black"]{color-scheme:dark;--bg:#1c1c1c;--surface:#2a2a2a;--surface-raised:#353535;--line:rgba(255,255,255,.15);--text:#ececec;--muted:#b8b8b8;--accent:#c2c2c2;--accent-ink:#181818;--shadow:0 22px 55px rgba(0,0,0,.24);--hero-overlay:rgba(20,20,20,.76);--theme-canvas:#1c1c1c;--theme-ink:#ececec;--theme-panel:#2a2a2a;--theme-alt:#353535;--theme-muted:#b8b8b8;--theme-line:#454545;--theme-accent:#c2c2c2;--theme-highlight:#dedede;--theme-soft:#292929;--theme-deep:#181818;--theme-deep-mid:#242424;--theme-deep-alt:#343434;--theme-deep-ink:#ececec}
+:root[data-theme="normal"]{color-scheme:light;--theme-canvas:#f7f3eb;--theme-ink:#1c1a31;--theme-panel:#fffdf8;--theme-alt:#eee8df;--theme-muted:#706d79;--theme-line:#d8d1c6;--theme-accent:#d95721;--theme-highlight:#ff873e;--theme-soft:#f7e9df;--theme-deep:#1c1a31;--theme-deep-mid:#26233b;--theme-deep-alt:#312b4b;--theme-deep-ink:#f7f3eb}
+
 
 html,body{background:var(--theme-canvas);color:var(--theme-ink)}
 :root[data-theme] :focus-visible{outline-color:var(--theme-accent)}
-:root[data-theme="black"] .app-shell{background:var(--theme-canvas)}
-:root[data-theme="black"] .brand-mark img{filter:grayscale(1)}
-:root[data-theme="black"] .landing-page{--acid:#c2c2c2}
-:root[data-theme="black"] .landing-page .landing-kicker i{background:var(--theme-accent);box-shadow:none}
+
+
+
+:root[data-theme] .landing-page .landing-kicker i{background:var(--theme-accent);box-shadow:none}
 :root[data-theme] .reserveit-nav{border-color:var(--theme-line);background:var(--theme-panel);color:var(--theme-ink)}
 :root[data-theme] .reserveit-nav .brand,:root[data-theme] .reserveit-nav .nav-links a,:root[data-theme] .reserveit-nav .profile{color:var(--theme-ink)}
 :root[data-theme] .reserveit-nav .nav-signin{color:var(--theme-ink)}
 :root[data-theme] .reserveit-nav .nav-signin:hover{color:var(--theme-accent)}
-:root[data-theme="black"] .reserveit-nav .nav-cta span{color:var(--theme-highlight)}
+:root[data-theme] .reserveit-nav .nav-cta span{color:var(--theme-highlight)}
 :root[data-theme] .reserveit-nav .nav-links a.active,:root[data-theme] .reserveit-nav .nav-links a:hover{background:var(--theme-alt);color:var(--theme-ink)}
-:root[data-theme] .reserveit-nav .brand-mark{background:#b8f55a}
-:root[data-theme="black"] .reserveit-nav .brand-mark,:root[data-theme="black"] .brand-mark{background:#d0d0d0}
+:root[data-theme] .reserveit-nav .brand-mark{background:transparent}
+:root[data-theme] .brand-wordmark{display:inline-flex;align-items:baseline;color:var(--theme-ink);font-size:inherit;font-weight:800;letter-spacing:-.075em;line-height:1}
+:root[data-theme] .brand-wordmark span:last-child{color:var(--theme-accent)}
 :root[data-theme] .reserveit-nav .nav-menu-toggle{border-color:transparent;background:transparent;color:var(--theme-ink)}
 :root[data-theme] .reserveit-nav .nav-menu-toggle:hover,:root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-menu-toggle{background:var(--theme-alt)}
 :root[data-theme] .reserveit-nav .nav-menu-toggle span{background:var(--theme-ink)}
 :root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links{border-color:var(--theme-line);background:var(--theme-panel);box-shadow:0 12px 28px color-mix(in srgb,var(--theme-ink) 18%,transparent)}
 :root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a{color:var(--theme-ink)}
 :root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a.active,:root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a:hover{background:var(--theme-alt);color:var(--theme-ink)}
-:root[data-theme="black"] .movie-browser-page .movie-filter-bar button.active{color:var(--theme-ink)}
-:root[data-theme="black"] .movie-browser-page .landing-error{background:#3a302b;color:#e4c3b4}
-:root[data-theme="black"] .landing-page .landing-footer .brand,:root[data-theme="black"] .landing-page .landing-footer>a:last-child{color:var(--theme-ink)}
+
+
+:root[data-theme] .landing-page .landing-footer .brand,:root[data-theme] .landing-page .landing-footer>a:last-child{color:var(--theme-ink)}
 @media(max-width:720px){.reserveit-nav .nav-actions,.reserveit-nav .account-actions{order:2;margin-left:auto}.reserveit-nav .nav-menu-toggle{order:3;width:42px;height:42px;margin-left:10px;border-radius:11px}.reserveit-nav .nav-menu-toggle span{width:17px;height:2px}}
 
-.appearance-toggle{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--theme-accent);cursor:pointer;transition:background .18s ease,color .18s ease}
-.appearance-toggle:hover{background:var(--theme-alt)}
-.appearance-toggle span{font-size:17px;line-height:1}
-@media(max-width:390px){.reserveit-nav{padding:0 8px}.nav-actions{gap:8px}.nav-actions .nav-cta{display:none}.nav-menu-toggle{width:34px;height:34px}.appearance-toggle{width:32px;height:34px}}
+
+
+
+@media(max-width:390px){.reserveit-nav{padding:0 8px}.nav-actions{gap:8px}.nav-actions .nav-cta{display:none}.nav-menu-toggle{width:34px;height:34px}}
 
 :root[data-theme] .landing-page,:root[data-theme] .how-detail-v2,:root[data-theme] .detail-page,:root[data-theme] .seats-page,:root[data-theme] .payment-page,:root[data-theme] .account-page-shell,:root[data-theme] .partner-page{background-color:var(--theme-canvas);color:var(--theme-ink)}
-:root[data-theme] .landing-page .landing-hero{background-color:var(--theme-deep);background-image:radial-gradient(ellipse at 78% 55%,var(--theme-deep-alt),transparent 36%),linear-gradient(112deg,var(--theme-deep),var(--theme-deep-mid) 56%,var(--theme-deep-alt));color:var(--theme-deep-ink)}
-:root[data-theme] .landing-page .landing-hero:before{background:linear-gradient(90deg,var(--theme-deep) 0%,color-mix(in srgb,var(--theme-deep) 86%,transparent) 33%,color-mix(in srgb,var(--theme-deep) 38%,transparent) 67%,transparent),linear-gradient(0deg,color-mix(in srgb,var(--theme-deep) 67%,transparent),transparent 45%)}
+:root[data-theme] .landing-page .landing-hero{background-color:var(--theme-deep);background-image:none;color:var(--theme-deep-ink)}
+:root[data-theme] .landing-page .landing-hero:before{display:none}
 :root[data-theme] .landing-page .landing-hero h1 em,:root[data-theme] .landing-page .landing-primary span{color:var(--theme-highlight)}
-:root[data-theme] .landing-page .landing-primary{background:var(--theme-highlight);color:var(--theme-deep)}
+:root[data-theme] .landing-page .landing-primary{background:var(--theme-highlight);background-image:none;color:var(--theme-deep)}
 :root[data-theme] .landing-page .landing-kicker i{background:var(--theme-highlight);box-shadow:0 0 15px var(--theme-highlight)}
 :root[data-theme] .landing-page .featured-ticket{box-shadow:12px 14px 0 var(--theme-highlight);background:var(--theme-panel);color:var(--theme-ink)}
 :root[data-theme] .landing-page .film-section,:root[data-theme] .landing-page .landing-footer{background:var(--theme-canvas);color:var(--theme-ink)}
@@ -100,13 +101,174 @@ html,body{background:var(--theme-canvas);color:var(--theme-ink)}
 :root[data-theme] .payment-page,
 :root[data-theme] .account-page-shell,
 :root[data-theme] .partner-page,
-:root[data-theme] .auth-page{background-image:linear-gradient(135deg,var(--theme-soft),var(--theme-canvas) 52%,color-mix(in srgb,var(--theme-canvas) 88%,var(--theme-accent)))}
+:root[data-theme] .auth-page{background-image:none}
 :root[data-theme] .nav-cta,
 :root[data-theme] .auth-submit,
 :root[data-theme] .how-detail-v2 .how-primary,
 :root[data-theme] .how-detail-v2 .how-partner-cta>a,
 :root[data-theme] .seats-page .summary-card,
-:root[data-theme] .admin-page .dashboard-card{background-image:linear-gradient(120deg,var(--theme-deep),var(--theme-deep-mid) 58%,var(--theme-deep-alt))}
-:root[data-theme] .landing-page .landing-primary{background-image:linear-gradient(115deg,var(--theme-highlight),color-mix(in srgb,var(--theme-highlight) 72%,white))}
+:root[data-theme] .admin-page .dashboard-card,
+:root[data-theme] .landing-page .landing-primary{background-image:none}
 
-@media(prefers-reduced-motion:reduce){.reserveit-nav,:root[data-theme] .appearance-toggle{transition:none}}
+@media(prefers-reduced-motion:reduce){.reserveit-nav{transition:none}}
+
+:root[data-theme] .how-detail-v2 .how-hero {
+  min-height: 0;
+  padding: clamp(32px, 4vw, 48px) max(6vw, 32px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 6vw, 76px);
+  background: var(--theme-canvas);
+  color: var(--theme-ink);
+}
+
+:root[data-theme] .how-detail-v2 .how-hero::after {
+  content: none;
+}
+
+:root[data-theme] .how-detail-v2 .how-kicker {
+  color: var(--theme-accent);
+}
+
+:root[data-theme] .how-detail-v2 .how-kicker i {
+  background: var(--theme-accent);
+  box-shadow: none;
+}
+
+:root[data-theme] .how-detail-v2 .how-overline {
+  color: var(--theme-muted);
+}
+
+:root[data-theme] .how-detail-v2 .how-hero h1 {
+  margin-top: 16px;
+  color: var(--theme-ink);
+  font-size: clamp(38px, 4vw, 50px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+:root[data-theme] .how-detail-v2 .how-hero h1 em {
+  color: var(--theme-accent);
+  font-style: normal;
+  font-weight: 600;
+}
+
+:root[data-theme] .how-detail-v2 .how-lede {
+  color: var(--theme-muted);
+}
+
+:root[data-theme] .how-detail-v2 .how-primary {
+  border-radius: 8px;
+  background: var(--theme-deep);
+  background-image: none;
+  color: var(--theme-deep-ink);
+}
+
+:root[data-theme] .how-detail-v2 .how-primary span {
+  color: var(--theme-highlight);
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card {
+  width: min(100%, 430px);
+  justify-self: end;
+  transform: none;
+  border: 1px solid var(--theme-line);
+  border-radius: 12px;
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--theme-ink) 9%, transparent);
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card::after {
+  content: none;
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card > span,
+:root[data-theme] .how-detail-v2 .how-route-card > small {
+  color: var(--theme-muted);
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card > div b {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--theme-soft);
+  color: var(--theme-accent);
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card > div p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card > div {
+  min-height: 60px;
+}
+
+:root[data-theme] .how-detail-v2 .how-route-card > div i {
+  color: var(--theme-accent);
+}
+
+:root[data-theme] .how-detail-v2 .how-section-heading h2,
+:root[data-theme] .how-detail-v2 .how-checkout-heading h2,
+:root[data-theme] .how-detail-v2 .how-checkout-list h3 {
+  color: var(--theme-ink);
+}
+
+:root[data-theme] .how-detail-v2 .how-step {
+  min-height: 220px;
+}
+
+:root[data-theme] .how-detail-v2 .how-step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--theme-soft);
+  color: var(--theme-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+:root[data-theme] .how-detail-v2 .how-step-title {
+  margin-top: 24px;
+}
+
+:root[data-theme] .how-detail-v2 .how-step-title h3 {
+  margin: 0 0 10px;
+  color: var(--theme-ink);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+:root[data-theme] .how-detail-v2 .how-step-body p {
+  color: var(--theme-muted);
+  font-size: 13px;
+}
+
+:root[data-theme] .how-detail-v2 .how-partner-cta > a {
+  min-width: 190px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--theme-deep);
+  background-image: none;
+  color: var(--theme-deep-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:root[data-theme] .how-detail-v2 .how-partner-cta > a span {
+  color: var(--theme-highlight);
+}
+
+@media (max-width: 800px) {
+  :root[data-theme] .how-detail-v2 .how-hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 42px 24px 48px;
+  }
+
+  :root[data-theme] .how-detail-v2 .how-route-card {
+    width: min(100%, 480px);
+    justify-self: start;
+  }
+}

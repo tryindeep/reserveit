@@ -1,5 +1,5 @@
 :root{--reading-width:66ch;--page-space:clamp(20px,5vw,64px);--section-space:clamp(64px,8vw,104px);--content-width:1320px;--grid-gap:clamp(14px,1.7vw,22px);--card-space:clamp(20px,2vw,28px)}
-body{font-family:"Manrope",sans-serif;font-size:14px;line-height:1.65;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:"Poppins",sans-serif;font-size:14px;line-height:1.65;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{ text-wrap:balance }
 p{ text-wrap:pretty }
 .app-shell{line-height:1.65}
