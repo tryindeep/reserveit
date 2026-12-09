@@ -1,122 +1,62 @@
-// Imports a dependency used by this component.
 import { useState } from "react";
-// Imports a dependency used by this component.
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-// Imports a dependency used by this component.
 import { login as loginApi, register, registerClient } from "../api/auth";
-// Imports a dependency used by this component.
 import { useAuthStore } from "../store/authStore";
-// Imports a dependency used by this component.
 import { BrandLogo } from "../components/BrandLogo";
-// Imports a dependency used by this component.
 import { getErrorMessage } from "../utils/getErrorMessage";
-// Performs the next step in this component’s behavior.
 export default function LoginPage() {
-  // Declares this component value or its supporting type.
   const [searchParams] = useSearchParams();
-  // Declares this component value or its supporting type.
   const [mode, setMode] = useState<"login" | "customer" | "partner">(() => {
-    // Declares this component value or its supporting type.
     const requestedMode = searchParams.get("mode");
-    // Returns the component output to React.
     return requestedMode === "customer" || requestedMode === "partner" ? requestedMode : "login";
-  // Closes the surrounding component expression.
   });
-  // Declares this component value or its supporting type.
   const [email, setEmail] = useState("");
-  // Declares this component value or its supporting type.
   const [password, setPassword] = useState("");
-  // Declares this component value or its supporting type.
   const [name, setName] = useState("");
-  // Declares this component value or its supporting type.
   const [phone, setPhone] = useState("");
-  // Declares this component value or its supporting type.
   const [businessName, setBusinessName] = useState("");
-  // Declares this component value or its supporting type.
   const [error, setError] = useState("");
-  // Declares this component value or its supporting type.
   const [loading, setLoading] = useState(false);
-  // Declares this component value or its supporting type.
   const navigate = useNavigate();
-  // Declares this component value or its supporting type.
   const location = useLocation();
-  // Declares this component value or its supporting type.
   const login = useAuthStore((s) => s.login);
-  // Declares this component value or its supporting type.
   const resumeBooking = Boolean((location.state as { from?: { pathname?: string } } | null)?.from?.pathname?.startsWith("/showtimes/"));
-  // Declares this component value or its supporting type.
   const updatePhone = (value: string) => setPhone(
-    // Performs the next step in this component’s behavior.
     value.replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "").slice(0, 15),
-  // Closes the surrounding component expression.
   );
-  // Declares this component value or its supporting type.
   const handleSubmit = async (e: React.FormEvent) => {
-    // Performs the next step in this component’s behavior.
     e.preventDefault();
-    // Performs the next step in this component’s behavior.
     setError("");
-    // Performs the next step in this component’s behavior.
     setLoading(true);
-    // Controls this component’s state or error flow.
     try {
-      // Declares this component value or its supporting type.
       const result =
-        // Performs the next step in this component’s behavior.
         mode === "login"
-          // Performs the next step in this component’s behavior.
           ? await loginApi(email, password)
-          // Performs the next step in this component’s behavior.
           : mode === "partner"
-            // Performs the next step in this component’s behavior.
             ? await registerClient({
-                // Performs the next step in this component’s behavior.
                 email,
-                // Performs the next step in this component’s behavior.
                 password,
-                // Performs the next step in this component’s behavior.
                 name,
-                // Performs the next step in this component’s behavior.
                 phone,
-                // Performs the next step in this component’s behavior.
                 businessName,
-              // Closes the surrounding component expression.
               })
-            // Performs the next step in this component’s behavior.
             : await register({ email, password, name, phone });
-      // Performs the next step in this component’s behavior.
       login(result.user, result.token);
-      // Declares this component value or its supporting type.
       const returnTo = (location.state as { from?: { pathname?: string; search?: string; hash?: string } } | null)?.from;
-      // Performs the next step in this component’s behavior.
       navigate(
-        // Performs the next step in this component’s behavior.
         result.user.role === "CUSTOMER" && returnTo?.pathname
-          // Performs the next step in this component’s behavior.
           ? `${returnTo.pathname}${returnTo.search ?? ""}${returnTo.hash ?? ""}`
-          // Performs the next step in this component’s behavior.
           : result.user.role === "SYSTEM_ADMIN"
-          // Performs the next step in this component’s behavior.
           ? "/admin"
-          // Performs the next step in this component’s behavior.
           : result.user.role === "CLIENT"
-            // Performs the next step in this component’s behavior.
             ? "/partner"
-            // Performs the next step in this component’s behavior.
             : "/movies",
-      // Closes the surrounding component expression.
       );
-    // Closes the surrounding component expression.
     } catch (err: unknown) {
-      // Performs the next step in this component’s behavior.
       setError(getErrorMessage(err, "We couldn’t complete that request. Please try again."));
-      // Performs the next step in this component’s behavior.
       setLoading(false);
-    // Closes the surrounding component expression.
     }
-  // Closes the surrounding component expression.
   };
-  // Returns the component output to React.
   return (
     /* Describes this element and its attributes within the view. */<main className="auth-page">
       {/* Describes this element and its attributes within the view. */}<section className="auth-card">
@@ -151,7 +91,5 @@ export default function LoginPage() {
         </aside>
       </section>
     </main>
-  // Closes the surrounding component expression.
   );
-// Closes the surrounding component expression.
 }

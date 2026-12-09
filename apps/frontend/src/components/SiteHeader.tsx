@@ -1,67 +1,37 @@
-// Imports a dependency used by this component.
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-// Imports a dependency used by this component.
 import { useEffect, useState } from "react";
-// Imports a dependency used by this component.
 import { useAuthStore } from "../store/authStore";
-// Imports a dependency used by this component.
 import { BrandLogo } from "./BrandLogo";
 
-// Declares this component value or its supporting type.
 export function SiteHeader() {
-  // Declares this component value or its supporting type.
   const user = useAuthStore((state) => state.user);
-  // Declares this component value or its supporting type.
   const logout = useAuthStore((state) => state.logout);
-  // Declares this component value or its supporting type.
   const navigate = useNavigate();
-  // Declares this component value or its supporting type.
   const location = useLocation();
-  // Declares this component value or its supporting type.
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Performs the next step in this component’s behavior.
   useEffect(() => {
-    // Controls this component’s state or error flow.
     if (!menuOpen) return;
-    // Declares this component value or its supporting type.
     const closeOnEscape = (event: KeyboardEvent) => {
-      // Controls this component’s state or error flow.
       if (event.key === "Escape") setMenuOpen(false);
-    // Closes the surrounding component expression.
     };
-    // Performs the next step in this component’s behavior.
     window.addEventListener("keydown", closeOnEscape);
-    // Returns the component output to React.
     return () => window.removeEventListener("keydown", closeOnEscape);
-  // Closes the surrounding component expression.
   }, [menuOpen]);
 
-  // Declares this component value or its supporting type.
   const initials =
-    // Performs the next step in this component’s behavior.
     user?.name
-      // Performs the next step in this component’s behavior.
       ?.split(" ")
-      // Performs the next step in this component’s behavior.
       .map((name) => name[0])
-      // Performs the next step in this component’s behavior.
       .join("")
-      // Performs the next step in this component’s behavior.
       .slice(0, 2)
-      // Performs the next step in this component’s behavior.
       .toUpperCase() || "R";
 
-  // Declares this component value or its supporting type.
   const handleLogout = () => {
-    // Performs the next step in this component’s behavior.
     logout();
-    // Performs the next step in this component’s behavior.
     navigate("/login", { replace: true });
-  // Closes the surrounding component expression.
   };
 
-  // Returns the component output to React.
   return (
     /* Describes this element and its attributes within the view. */<div className={`site-header-shell reserveit-nav-shell${menuOpen ? " menu-open" : ""}`}>
     {/* Describes this element and its attributes within the view. */}<header className="site-header reserveit-nav">
@@ -89,17 +59,13 @@ export function SiteHeader() {
             {/* Identifies the text rendered in this view. */}Log out
           </button>
         </div>
-      // Closes the surrounding component expression.
       ) : (
         /* Describes this element and its attributes within the view. */<div className="nav-actions">
           {/* Describes this element and its attributes within the view. */}<Link className="nav-signin" to="/login">Sign in</Link>
           {/* Describes this element and its attributes within the view. */}<Link className="nav-cta" to="/login?mode=customer">Get started {/* Describes this element and its attributes within the view. */}<span aria-hidden="true">↗</span></Link>
         </div>
-      // Closes the surrounding component expression.
       )}
     </header>
     </div>
-  // Closes the surrounding component expression.
   );
-// Closes the surrounding component expression.
 }

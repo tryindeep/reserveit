@@ -1,214 +1,109 @@
-// Imports a dependency used by this component.
 import { useEffect, useState } from "react";
-// Imports a dependency used by this component.
 import { Navigate } from "react-router-dom";
-// Imports a dependency used by this component.
 import { apiClient } from "../api/client";
-// Imports a dependency used by this component.
 import { SiteHeader } from "../components/SiteHeader";
-// Imports a dependency used by this component.
 import { useAuthStore } from "../store/authStore";
-// Imports a dependency used by this component.
 import type { ApiResponse, Movie } from "../types/types";
-// Imports a dependency used by this component.
 import { getErrorMessage } from "../utils/getErrorMessage";
-// Declares this component value or its supporting type.
 type Client = {
-  // Performs the next step in this component’s behavior.
   id: string;
-  // Performs the next step in this component’s behavior.
   businessName: string;
-  // Performs the next step in this component’s behavior.
   user: { name: string; email: string; phone?: string };
-  // Performs the next step in this component’s behavior.
   createdAt: string;
-// Closes the surrounding component expression.
 };
-// Declares this component value or its supporting type.
 type Theater = { id: string; name: string; city: string };
-// Declares this component value or its supporting type.
 const initial = {
-  // Performs the next step in this component’s behavior.
   name: "",
-  // Performs the next step in this component’s behavior.
   description: "",
-  // Performs the next step in this component’s behavior.
   casts: "",
-  // Performs the next step in this component’s behavior.
   director: "",
-  // Performs the next step in this component’s behavior.
   trailerUrl: "",
-  // Performs the next step in this component’s behavior.
   posterUrl: "",
-  // Performs the next step in this component’s behavior.
   backdropUrl: "",
-  // Performs the next step in this component’s behavior.
   language: "English",
-  // Performs the next step in this component’s behavior.
   releaseDate: "",
-  // Performs the next step in this component’s behavior.
   durationMins: "",
-// Closes the surrounding component expression.
 };
-// Performs the next step in this component’s behavior.
 export default function AdminDashboardPage() {
-  // Declares this component value or its supporting type.
   const user = useAuthStore((s) => s.user);
-  // Declares this component value or its supporting type.
   const [movies, setMovies] = useState<Movie[]>([]);
-  // Declares this component value or its supporting type.
   const [clients, setClients] = useState<Client[]>([]);
-  // Declares this component value or its supporting type.
   const [theaters, setTheaters] = useState<Theater[]>([]);
-  // Declares this component value or its supporting type.
   const [assignment, setAssignment] = useState({ theaterId: "", movieId: "" });
-  // Declares this component value or its supporting type.
   const [form, setForm] = useState(initial);
-  // Declares this component value or its supporting type.
   const [feedback, setFeedback] = useState<{ text: string; type: "success" | "error" } | null>(null);
-  // Declares this component value or its supporting type.
   const load = () =>
-    // Performs the next step in this component’s behavior.
     Promise.all([
-      // Performs the next step in this component’s behavior.
       apiClient.get<ApiResponse<Movie[]>>("/movies"),
-      // Performs the next step in this component’s behavior.
       apiClient.get<ApiResponse<Client[]>>("/clients/pending"),
-      // Performs the next step in this component’s behavior.
       apiClient.get<ApiResponse<{ theaters: Theater[] }>>("/theaters"),
-    // Closes the surrounding component expression.
     ])
-      // Performs the next step in this component’s behavior.
       .then(([m, c, t]) => {
-        // Performs the next step in this component’s behavior.
         setMovies(m.data.data);
-        // Performs the next step in this component’s behavior.
         setClients(c.data.data);
-        // Declares this component value or its supporting type.
         const venues = t.data.data.theaters;
-        // Performs the next step in this component’s behavior.
         setTheaters(venues);
-        // Performs the next step in this component’s behavior.
         setAssignment((current) => ({
-          // Performs the next step in this component’s behavior.
           theaterId: current.theaterId || venues[0]?.id || "",
-          // Performs the next step in this component’s behavior.
           movieId: current.movieId || m.data.data[0]?.id || "",
-        // Closes the surrounding component expression.
         }));
-      // Closes the surrounding component expression.
       })
-      // Performs the next step in this component’s behavior.
       .catch((e) =>
-        // Performs the next step in this component’s behavior.
         setFeedback({ text: getErrorMessage(e, "Could not load dashboard data"), type: "error" }),
-      // Closes the surrounding component expression.
       );
-  // Performs the next step in this component’s behavior.
   useEffect(() => {
-    // Controls this component’s state or error flow.
     if (user?.role === "SYSTEM_ADMIN") load();
-  // Closes the surrounding component expression.
   }, [user?.role]);
   if (!user) return /* Describes this element and its attributes within the view. */<Navigate to="/login" replace />;
   if (user.role !== "SYSTEM_ADMIN") return /* Describes this element and its attributes within the view. */<Navigate to="/movies" replace />;
-  // Declares this component value or its supporting type.
   const createMovie = async (e: React.FormEvent) => {
-    // Performs the next step in this component’s behavior.
     e.preventDefault();
-    // Performs the next step in this component’s behavior.
     setFeedback(null);
-    // Controls this component’s state or error flow.
     try {
-      // Performs the next step in this component’s behavior.
       await apiClient.post("/movies", {
-        // Performs the next step in this component’s behavior.
         ...form,
-        // Performs the next step in this component’s behavior.
         posterUrl: form.posterUrl || undefined,
-        // Performs the next step in this component’s behavior.
         backdropUrl: form.backdropUrl || undefined,
-        // Performs the next step in this component’s behavior.
         casts: form.casts
-          // Performs the next step in this component’s behavior.
           .split(",")
-          // Performs the next step in this component’s behavior.
           .map((x) => x.trim())
-          // Performs the next step in this component’s behavior.
           .filter(Boolean),
-        // Performs the next step in this component’s behavior.
         durationMins: form.durationMins ? Number(form.durationMins) : undefined,
-        // Performs the next step in this component’s behavior.
         releaseDate: new Date(form.releaseDate).toISOString(),
-      // Closes the surrounding component expression.
       });
-      // Performs the next step in this component’s behavior.
       setForm(initial);
-      // Performs the next step in this component’s behavior.
       setFeedback({ text: "Movie published.", type: "success" });
-      // Performs the next step in this component’s behavior.
       load();
-    // Closes the surrounding component expression.
     } catch (err: unknown) {
-      // Performs the next step in this component’s behavior.
       setFeedback({ text: getErrorMessage(err, "Could not publish movie"), type: "error" });
-    // Closes the surrounding component expression.
     }
-  // Closes the surrounding component expression.
   };
-  // Declares this component value or its supporting type.
   const decide = async (id: string, status: "APPROVED" | "REJECTED") => {
-    // Controls this component’s state or error flow.
     try {
-      // Performs the next step in this component’s behavior.
       await apiClient.patch(
-        // Performs the next step in this component’s behavior.
         `/clients/${id}/status`,
-        // Performs the next step in this component’s behavior.
         status === "APPROVED"
-          // Performs the next step in this component’s behavior.
           ? { status }
-          // Performs the next step in this component’s behavior.
           : { status, rejectionReason: "Please contact support for details." },
-      // Closes the surrounding component expression.
       );
-      // Performs the next step in this component’s behavior.
       setFeedback({ text: `Partner ${status.toLowerCase()}.`, type: "success" });
-      // Performs the next step in this component’s behavior.
       load();
-    // Closes the surrounding component expression.
     } catch (err: unknown) {
-      // Performs the next step in this component’s behavior.
       setFeedback({ text: getErrorMessage(err, "Could not update partner"), type: "error" });
-    // Closes the surrounding component expression.
     }
-  // Closes the surrounding component expression.
   };
-  // Declares this component value or its supporting type.
   const assignMovie = async (event: React.FormEvent) => {
-    // Performs the next step in this component’s behavior.
     event.preventDefault();
-    // Performs the next step in this component’s behavior.
     setFeedback(null);
-    // Controls this component’s state or error flow.
     try {
-      // Performs the next step in this component’s behavior.
       await apiClient.post(`/theaters/${assignment.theaterId}/movies/${assignment.movieId}`);
-      // Declares this component value or its supporting type.
       const theater = theaters.find((item) => item.id === assignment.theaterId);
-      // Declares this component value or its supporting type.
       const movie = movies.find((item) => item.id === assignment.movieId);
-      // Performs the next step in this component’s behavior.
       setFeedback({ text: `${movie?.name ?? "Movie"} is now assigned to ${theater?.name ?? "the theatre"}.`, type: "success" });
-    // Closes the surrounding component expression.
     } catch (err: unknown) {
-      // Performs the next step in this component’s behavior.
       setFeedback({ text: getErrorMessage(err, "Could not assign the movie to this theatre."), type: "error" });
-    // Closes the surrounding component expression.
     }
-  // Closes the surrounding component expression.
   };
-  // Returns the component output to React.
   return (
     /* Describes this element and its attributes within the view. */<div className="app-shell admin-page">
       {/* Describes this element and its attributes within the view. */}<SiteHeader />
@@ -225,25 +120,15 @@ export default function AdminDashboardPage() {
             {/* Describes this element and its attributes within the view. */}<h2>Publish a movie</h2>
             {/* Describes this element and its attributes within the view. */}<form className="admin-form" onSubmit={createMovie}>
               {/* Evaluates the dynamic content for this view. */}{Object.entries({
-                // Performs the next step in this component’s behavior.
                 name: "Title",
-                // Performs the next step in this component’s behavior.
                 director: "Director",
-                // Performs the next step in this component’s behavior.
                 casts: "Cast (comma separated)",
-                // Performs the next step in this component’s behavior.
                 language: "Language",
-                // Performs the next step in this component’s behavior.
                 trailerUrl: "Trailer URL",
-                // Performs the next step in this component’s behavior.
                 posterUrl: "Poster image URL",
-                // Performs the next step in this component’s behavior.
                 backdropUrl: "Backdrop image URL",
-                // Performs the next step in this component’s behavior.
                 releaseDate: "Release date",
-                // Performs the next step in this component’s behavior.
                 durationMins: "Duration (minutes)",
-              // Closes the surrounding component expression.
               }).map(([key, label]) => (
                 /* Describes this element and its attributes within the view. */<label key={key}>
                   {/* Evaluates the dynamic content for this view. */}{label}
@@ -271,7 +156,6 @@ export default function AdminDashboardPage() {
                     }
                   />
                 </label>
-              // Closes the surrounding component expression.
               ))}
               {/* Describes this element and its attributes within the view. */}<label className="full">
                 {/* Identifies the text rendered in this view. */}Synopsis
@@ -293,7 +177,6 @@ export default function AdminDashboardPage() {
             </h2>
             {/* Describes this element and its attributes within the view. */}<div className="admin-list">
               {/* Evaluates the dynamic content for this view. */}{clients.length ? (
-                // Performs the next step in this component’s behavior.
                 clients.map((c) => (
                   /* Describes this element and its attributes within the view. */<article key={c.id}>
                     {/* Describes this element and its attributes within the view. */}<div>
@@ -317,12 +200,9 @@ export default function AdminDashboardPage() {
                       </button>
                     </div>
                   </article>
-                // Closes the surrounding component expression.
                 ))
-              // Closes the surrounding component expression.
               ) : (
                 /* Describes this element and its attributes within the view. */<p className="muted">No approvals waiting.</p>
-              // Closes the surrounding component expression.
               )}
             </div>
             {/* Describes this element and its attributes within the view. */}<span className="eyebrow">Catalogue</span>
@@ -336,7 +216,6 @@ export default function AdminDashboardPage() {
                     </span>
                   </div>
                 </article>
-              // Closes the surrounding component expression.
               ))}
             </div>
           </section>
@@ -363,7 +242,5 @@ export default function AdminDashboardPage() {
         </div>
       </main>
     </div>
-  // Closes the surrounding component expression.
   );
-// Closes the surrounding component expression.
 }

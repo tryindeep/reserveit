@@ -1,130 +1,66 @@
-// Imports a dependency used by this component.
 import { Link, useNavigate, useParams } from "react-router-dom";
-// Imports a dependency used by this component.
 import type { Showtime, ShowtimeSeat } from "../types/types";
-// Imports a dependency used by this component.
 import { useEffect, useMemo, useState } from "react";
-// Imports a dependency used by this component.
 import { getShowtime, getShowtimeSeats } from "../api/showtimes";
-// Imports a dependency used by this component.
 import { holdSeats } from "../api/bookings";
-// Imports a dependency used by this component.
 import { SeatGrid } from "../components/SeatGrid";
-// Imports a dependency used by this component.
 import { SiteHeader } from "../components/SiteHeader";
-// Imports a dependency used by this component.
 import { getErrorMessage } from "../utils/getErrorMessage";
-// Performs the next step in this component’s behavior.
 export default function SeatPickerPage() {
-  // Declares this component value or its supporting type.
   const { showtimeId } = useParams<{ showtimeId: string }>();
-  // Declares this component value or its supporting type.
   const [loaded, setLoaded] = useState<{ showtimeId: string; attempt: number; showtime: Showtime | null; seats: ShowtimeSeat[]; error?: string } | null>(null);
-  // Declares this component value or its supporting type.
   const [selected, setSelected] = useState<string[]>([]);
-  // Declares this component value or its supporting type.
   const [error, setError] = useState("");
-  // Declares this component value or its supporting type.
   const [reloadKey, setReloadKey] = useState(0);
-  // Declares this component value or its supporting type.
   const [holding, setHolding] = useState(false);
-  // Declares this component value or its supporting type.
   const navigate = useNavigate();
-  // Performs the next step in this component’s behavior.
   useEffect(() => {
-    // Controls this component’s state or error flow.
     if (!showtimeId) return;
-    // Performs the next step in this component’s behavior.
     let active = true;
-    // Performs the next step in this component’s behavior.
     Promise.all([getShowtime(showtimeId), getShowtimeSeats(showtimeId)])
-      // Performs the next step in this component’s behavior.
       .then(([nextShowtime, nextSeats]) => {
-        // Controls this component’s state or error flow.
         if (!active) return;
-        // Performs the next step in this component’s behavior.
         setLoaded({ showtimeId, attempt: reloadKey, showtime: nextShowtime, seats: nextSeats });
-        // Performs the next step in this component’s behavior.
         setSelected([]);
-      // Closes the surrounding component expression.
       })
-      // Performs the next step in this component’s behavior.
       .catch(() => {
-        // Controls this component’s state or error flow.
         if (active) setLoaded({ showtimeId, attempt: reloadKey, showtime: null, seats: [], error: "We couldn’t load this screening. Check your connection and try again." });
-      // Closes the surrounding component expression.
       });
-    // Returns the component output to React.
     return () => { active = false; };
-  // Closes the surrounding component expression.
   }, [showtimeId, reloadKey]);
-  // Declares this component value or its supporting type.
   const current = loaded && loaded.showtimeId === showtimeId && loaded.attempt === reloadKey ? loaded : null;
-  // Declares this component value or its supporting type.
   const loading = current === null;
-  // Declares this component value or its supporting type.
   const showtime = current?.showtime ?? null;
-  // Declares this component value or its supporting type.
   const seats = useMemo(() => current?.seats ?? [], [current]);
-  // Declares this component value or its supporting type.
   const loadError = current?.error ?? "";
-  // Declares this component value or its supporting type.
   const selectedSeats = useMemo(
-    // Performs the next step in this component’s behavior.
     () => seats.filter((s) => selected.includes(s.seatId)),
-    // Performs the next step in this component’s behavior.
     [seats, selected],
-  // Closes the surrounding component expression.
   );
-  // Declares this component value or its supporting type.
   const total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
-  // Declares this component value or its supporting type.
   const priceBySeatType = useMemo(() => {
-    // Declares this component value or its supporting type.
     const prices = new Map<string, number>();
-    // Performs the next step in this component’s behavior.
     seats.forEach((seat) => prices.set(seat.seat.seatType, seat.price));
-    // Returns the component output to React.
     return [...prices.entries()];
-  // Closes the surrounding component expression.
   }, [seats]);
-  // Declares this component value or its supporting type.
   const toggleSeat = (id: string) =>
-    // Performs the next step in this component’s behavior.
     setSelected((prev) =>
-      // Performs the next step in this component’s behavior.
       prev.includes(id)
-        // Performs the next step in this component’s behavior.
         ? prev.filter((seatId) => seatId !== id)
-        // Performs the next step in this component’s behavior.
         : [...prev, id],
-    // Closes the surrounding component expression.
     );
-  // Declares this component value or its supporting type.
   const handleHold = async () => {
-    // Controls this component’s state or error flow.
     if (!showtimeId || !selected.length) return;
-    // Performs the next step in this component’s behavior.
     setError("");
-    // Performs the next step in this component’s behavior.
     setHolding(true);
-    // Controls this component’s state or error flow.
     try {
-      // Declares this component value or its supporting type.
       const booking = await holdSeats(showtimeId, selected);
-      // Performs the next step in this component’s behavior.
       navigate(`/bookings/${booking.id}`);
-    // Closes the surrounding component expression.
     } catch (requestError: unknown) {
-      // Performs the next step in this component’s behavior.
       setError(getErrorMessage(requestError, "These seats are no longer available. Please choose again."));
-      // Performs the next step in this component’s behavior.
       setHolding(false);
-    // Closes the surrounding component expression.
     }
-  // Closes the surrounding component expression.
   };
-  // Returns the component output to React.
   return (
     /* Describes this element and its attributes within the view. */<div className="app-shell seats-page">
       {/* Describes this element and its attributes within the view. */}<SiteHeader />
@@ -162,7 +98,6 @@ export default function SeatPickerPage() {
               /* Describes this element and its attributes within the view. */<div className="seat-prices" aria-label="Seat prices">
                 {/* Evaluates the dynamic content for this view. */}{priceBySeatType.map(([type, price]) => /* Describes this element and its attributes within the view. */<span key={type}>{/* Evaluates the dynamic content for this view. */}{type.replace("_", " ")}: {/* Describes this element and its attributes within the view. */}<b>₹{/* Evaluates the dynamic content for this view. */}{price.toLocaleString("en-IN")}</b></span>)}
               </div>
-            // Closes the surrounding component expression.
             )}
           </section>
           {/* Describes this element and its attributes within the view. */}<aside className="summary-card">
@@ -172,13 +107,9 @@ export default function SeatPickerPage() {
               {/* Describes this element and its attributes within the view. */}<span>Seats</span>
               {/* Describes this element and its attributes within the view. */}<b key={selected.join("|")} className="seat-selection-value" aria-live="polite" aria-atomic="true">
               {/* Evaluates the dynamic content for this view. */}{selectedSeats.length
-                  // Performs the next step in this component’s behavior.
                   ? selectedSeats
-                      // Performs the next step in this component’s behavior.
                       .map((s) => `${s.seat.row}${s.seat.number}`)
-                      // Performs the next step in this component’s behavior.
                       .join(", ")
-                  // Performs the next step in this component’s behavior.
                   : "Choose seats"}
               </b>
             </div>
@@ -201,7 +132,5 @@ export default function SeatPickerPage() {
         </div>
       </main>
     </div>
-  // Closes the surrounding component expression.
   );
-// Closes the surrounding component expression.
 }

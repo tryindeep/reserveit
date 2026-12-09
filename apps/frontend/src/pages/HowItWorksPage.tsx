@@ -1,48 +1,26 @@
-// Imports a dependency used by this component.
 import { Link } from "react-router-dom";
-// Imports a dependency used by this component.
 import { BrandLogo } from "../components/BrandLogo";
-// Imports a dependency used by this component.
 import { SiteHeader } from "../components/SiteHeader";
 
-// Declares this component value or its supporting type.
 const steps = [
-  // Performs the next step in this component’s behavior.
   {
-    // Performs the next step in this component’s behavior.
     number: "01",
-    // Performs the next step in this component’s behavior.
     title: "Find a film",
-    // Performs the next step in this component’s behavior.
     copy: "Browse nearby films and showtimes.",
-  // Closes the surrounding component expression.
   },
-  // Performs the next step in this component’s behavior.
   {
-    // Performs the next step in this component’s behavior.
     number: "02",
-    // Performs the next step in this component’s behavior.
     title: "Choose seats",
-    // Performs the next step in this component’s behavior.
     copy: "See availability and price before booking.",
-  // Closes the surrounding component expression.
   },
-  // Performs the next step in this component’s behavior.
   {
-    // Performs the next step in this component’s behavior.
     number: "03",
-    // Performs the next step in this component’s behavior.
     title: "Confirm booking",
-    // Performs the next step in this component’s behavior.
     copy: "Pay securely and get your ticket.",
-  // Closes the surrounding component expression.
   },
-// Closes the surrounding component expression.
 ];
 
-// Performs the next step in this component’s behavior.
 export default function HowItWorksPage() {
-  // Returns the component output to React.
   return (
     /* Describes this element and its attributes within the view. */<div className="app-shell how-page how-detail-v2">
       {/* Describes this element and its attributes within the view. */}<SiteHeader />
@@ -98,7 +76,5 @@ export default function HowItWorksPage() {
       </main>
       {/* Describes this element and its attributes within the view. */}<footer className="landing-footer">{/* Describes this element and its attributes within the view. */}<Link className="brand" to="/movies">{/* Describes this element and its attributes within the view. */}<BrandLogo /></Link>{/* Describes this element and its attributes within the view. */}<span>LESS QUEUE. MORE PREVIEWS.</span>{/* Describes this element and its attributes within the view. */}<Link to="/login">Sign in ↗</Link></footer>
     </div>
-  // Closes the surrounding component expression.
   );
-// Closes the surrounding component expression.
 }
