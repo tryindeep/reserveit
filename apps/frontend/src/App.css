@@ -1,1632 +1,3245 @@
+/* Begins the style rule for this selector. */
 .app-shell {
+  /* Sets the min-height style property for this rule. */
   min-height: 100vh;
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     radial-gradient(circle at 80% 0%, #2d1f19 0, transparent 30%), #111315;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .site-header {
+  /* Sets the height style property for this rule. */
   height: 76px;
+  /* Sets the max-width style property for this rule. */
   max-width: 1240px;
+  /* Sets the padding style property for this rule. */
   padding: 0 32px;
+  /* Sets the margin style property for this rule. */
   margin: auto;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the z-index style property for this rule. */
   z-index: 2;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .brand {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 10px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 800;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -0.8px;
+  /* Sets the font-size style property for this rule. */
   font-size: 20px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .brand-mark {
+  /* Sets the width style property for this rule. */
   width: 29px;
+  /* Sets the height style property for this rule. */
   height: 29px;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the color style property for this rule. */
   color: #1a1815;
+  /* Sets the background style property for this rule. */
   background: #f3b562;
+  /* Sets the font-size style property for this rule. */
   font-size: 15px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .nav-links {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 30px;
+  /* Sets the color style property for this rule. */
   color: #a7a6a1;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .nav-links a:first-child {
+  /* Sets the color style property for this rule. */
   color: #fff;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .profile {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 10px;
+  /* Sets the color style property for this rule. */
   color: #d9d7d0;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .avatar {
+  /* Sets the width style property for this rule. */
   width: 33px;
+  /* Sets the height style property for this rule. */
   height: 33px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the background style property for this rule. */
   background: #3e3f39;
+  /* Sets the color style property for this rule. */
   color: #f7c679;
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .account-actions {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 14px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .logout-button {
+  /* Sets the padding style property for this rule. */
   padding: 7px 10px;
+  /* Sets the border style property for this rule. */
   border: 1px solid #4a4c46;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 7px;
+  /* Sets the background style property for this rule. */
   background: transparent;
+  /* Sets the color style property for this rule. */
   color: #d9d7d0;
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     border-color 0.2s,
+    /* Continues the current style declaration or selector. */
     color 0.2s,
+    /* Continues the current style declaration or selector. */
     background 0.2s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .logout-button:hover {
+  /* Sets the border-color style property for this rule. */
   border-color: #f3b562;
+  /* Sets the background style property for this rule. */
   background: #f3b56212;
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .logout-button:focus-visible {
+  /* Sets the outline style property for this rule. */
   outline: 2px solid #f3b562;
+  /* Sets the outline-offset style property for this rule. */
   outline-offset: 2px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .page {
+  /* Sets the max-width style property for this rule. */
   max-width: 1176px;
+  /* Sets the margin style property for this rule. */
   margin: auto;
+  /* Sets the padding style property for this rule. */
   padding: 34px 32px 72px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .eyebrow {
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 11px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: 1.5px;
+  /* Sets the text-transform style property for this rule. */
   text-transform: uppercase;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .title {
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 clamp(30px, 4vw, 50px)/1.1 "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -1.5px;
+  /* Sets the margin style property for this rule. */
   margin: 10px 0 0;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .subtitle {
+  /* Sets the color style property for this rule. */
   color: #a6a49e;
+  /* Sets the max-width style property for this rule. */
   max-width: 590px;
+  /* Sets the margin style property for this rule. */
   margin: 13px 0 0;
+  /* Sets the font-size style property for this rule. */
   font-size: 14px;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.7;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn {
+  /* Sets the display style property for this rule. */
   display: inline-flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the justify-content style property for this rule. */
   justify-content: center;
+  /* Sets the gap style property for this rule. */
   gap: 8px;
+  /* Sets the min-height style property for this rule. */
   min-height: 44px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+  /* Sets the padding style property for this rule. */
   padding: 0 19px;
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the background style property for this rule. */
   background: #f3b562;
+  /* Sets the color style property for this rule. */
   color: #201b15;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 800;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     transform 0.2s,
+    /* Continues the current style declaration or selector. */
     background 0.2s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn:hover {
+  /* Sets the transform style property for this rule. */
   transform: translateY(-2px);
+  /* Sets the background style property for this rule. */
   background: #ffc978;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn:disabled {
+  /* Sets the opacity style property for this rule. */
   opacity: 0.45;
+  /* Sets the cursor style property for this rule. */
   cursor: not-allowed;
+  /* Sets the transform style property for this rule. */
   transform: none;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn-dark {
+  /* Sets the background style property for this rule. */
   background: #252826;
+  /* Sets the color style property for this rule. */
   color: #f9f7f2;
+  /* Sets the border style property for this rule. */
   border: 1px solid #3a3d39;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn-dark:hover {
+  /* Sets the background style property for this rule. */
   background: #30332f;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .error {
+  /* Sets the color style property for this rule. */
   color: #ffab9e;
+  /* Sets the background style property for this rule. */
   background: #3a2020;
+  /* Sets the border style property for this rule. */
   border: 1px solid #6e3934;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+  /* Sets the padding style property for this rule. */
   padding: 11px 13px;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .loading {
+  /* Sets the min-height style property for this rule. */
   min-height: 55vh;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the color style property for this rule. */
   color: #a6a49e;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-hero {
+  /* Sets the min-height style property for this rule. */
   min-height: 292px;
+  /* Sets the border style property for this rule. */
   border: 1px solid #343633;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 16px;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the padding style property for this rule. */
   padding: 42px;
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: flex-end;
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     linear-gradient(
+      /* Continues the current style declaration or selector. */
       90deg,
+      /* Continues the current style declaration or selector. */
       #171a1b 20%,
+      /* Continues the current style declaration or selector. */
       rgba(23, 26, 27, 0.62) 57%,
+      /* Continues the current style declaration or selector. */
       transparent
+    /* Continues the current style declaration or selector. */
     ),
+    /* Continues the current style declaration or selector. */
     url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1500&q=85")
+      /* Continues the current style declaration or selector. */
       center/cover;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero::after {
+  /* Sets the content style property for this rule. */
   content: "";
+  /* Sets the width style property for this rule. */
   width: 340px;
+  /* Sets the height style property for this rule. */
   height: 340px;
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the right style property for this rule. */
   right: -80px;
+  /* Sets the top style property for this rule. */
   top: -110px;
+  /* Sets the background style property for this rule. */
   background: #f3b5621a;
+  /* Sets the filter style property for this rule. */
   filter: blur(35px);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero > * {
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the z-index style property for this rule. */
   z-index: 1;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero h1 {
+  /* Sets the max-width style property for this rule. */
   max-width: 540px;
+  /* Sets the margin style property for this rule. */
   margin: 9px 0 0;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 clamp(36px, 4.4vw, 62px)/1 "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -2px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero p {
+  /* Sets the color style property for this rule. */
   color: #c6c2b9;
+  /* Sets the font-size style property for this rule. */
   font-size: 14px;
+  /* Sets the max-width style property for this rule. */
   max-width: 500px;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.6;
+  /* Sets the margin style property for this rule. */
   margin: 16px 0 0;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .section-top {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: flex-end;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+  /* Sets the margin style property for this rule. */
   margin: 46px 0 19px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .section-top h2 {
+  /* Sets the margin style property for this rule. */
   margin: 6px 0 0;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 27px "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-count {
+  /* Sets the color style property for this rule. */
   color: #8e8d88;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 11px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-grid {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: repeat(4, 1fr);
+  /* Sets the gap style property for this rule. */
   gap: 18px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card {
+  /* Sets the min-width style property for this rule. */
   min-width: 0;
+  /* Sets the display style property for this rule. */
   display: block;
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .poster {
+  /* Sets the aspect-ratio style property for this rule. */
   aspect-ratio: 0.72;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 12px;
+  /* Sets the background style property for this rule. */
   background: linear-gradient(140deg, #344 0%, #17211e 100%);
+  /* Sets the transition style property for this rule. */
   transition: transform 0.25s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card:hover .poster {
+  /* Sets the transform style property for this rule. */
   transform: translateY(-5px);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .poster::after {
+  /* Sets the content style property for this rule. */
   content: "";
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the inset style property for this rule. */
   inset: 0;
+  /* Sets the background style property for this rule. */
   background: linear-gradient(0deg, rgba(5, 6, 6, 0.5), transparent 48%);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .poster img {
+  /* Sets the height style property for this rule. */
   height: 100%;
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the object-fit style property for this rule. */
   object-fit: cover;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .poster-number {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the left style property for this rule. */
   left: 14px;
+  /* Sets the top style property for this rule. */
   top: 14px;
+  /* Sets the z-index style property for this rule. */
   z-index: 1;
+  /* Sets the width style property for this rule. */
   width: 28px;
+  /* Sets the height style property for this rule. */
   height: 28px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: #111315cc;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 10px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card h3 {
+  /* Sets the margin style property for this rule. */
   margin: 12px 0 3px;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the white-space style property for this rule. */
   white-space: nowrap;
+  /* Sets the text-overflow style property for this rule. */
   text-overflow: ellipsis;
+  /* Sets the font-size style property for this rule. */
   font-size: 14px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card p {
+  /* Sets the margin style property for this rule. */
   margin: 0;
+  /* Sets the color style property for this rule. */
   color: #94938d;
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .empty {
+  /* Sets the padding style property for this rule. */
   padding: 45px;
+  /* Sets the text-align style property for this rule. */
   text-align: center;
+  /* Sets the color style property for this rule. */
   color: #a6a49e;
+  /* Sets the background style property for this rule. */
   background: #1b1d1e;
+  /* Sets the border style property for this rule. */
   border: 1px dashed #41433f;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 12px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .detail-hero {
+  /* Sets the min-height style property for this rule. */
   min-height: 430px;
+  /* Sets the padding style property for this rule. */
   padding: 46px;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: flex-end;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 16px;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     linear-gradient(
+      /* Continues the current style declaration or selector. */
       90deg,
+      /* Continues the current style declaration or selector. */
       #111315 15%,
+      /* Continues the current style declaration or selector. */
       rgba(17, 19, 21, 0.75) 50%,
+      /* Continues the current style declaration or selector. */
       rgba(17, 19, 21, 0.13)
+    /* Continues the current style declaration or selector. */
     ),
+    /* Continues the current style declaration or selector. */
     url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85")
+      /* Continues the current style declaration or selector. */
       center/cover;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .detail-hero::after {
+  /* Sets the content style property for this rule. */
   content: "";
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the inset style property for this rule. */
   inset: 0;
+  /* Sets the border style property for this rule. */
   border: 1px solid #484640;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 16px;
+  /* Sets the pointer-events style property for this rule. */
   pointer-events: none;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .detail-hero .title {
+  /* Sets the font-size style property for this rule. */
   font-size: clamp(40px, 5.5vw, 68px);
+  /* Sets the max-width style property for this rule. */
   max-width: 650px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .detail-copy {
+  /* Sets the max-width style property for this rule. */
   max-width: 580px;
+  /* Sets the color style property for this rule. */
   color: #d4d1c9;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.65;
+  /* Sets the font-size style property for this rule. */
   font-size: 14px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .facts {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the flex-wrap style property for this rule. */
   flex-wrap: wrap;
+  /* Sets the gap style property for this rule. */
   gap: 9px;
+  /* Sets the margin style property for this rule. */
   margin: 20px 0;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .fact {
+  /* Sets the border style property for this rule. */
   border: 1px solid #69665d;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 99px;
+  /* Sets the padding style property for this rule. */
   padding: 6px 10px;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 11px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the color style property for this rule. */
   color: #e6e1d6;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .showtime-panel {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 28px;
+  /* Sets the padding style property for this rule. */
   padding: 25px;
+  /* Sets the background style property for this rule. */
   background: #191b1c;
+  /* Sets the border style property for this rule. */
   border: 1px solid #353733;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 14px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .showtime-panel h2 {
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 24px "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+  /* Sets the margin style property for this rule. */
   margin: 5px 0 4px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .showtime-panel p {
+  /* Sets the color style property for this rule. */
   color: #989791;
+  /* Sets the margin style property for this rule. */
   margin: 0 0 22px;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time-grid {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the flex-wrap style property for this rule. */
   flex-wrap: wrap;
+  /* Sets the gap style property for this rule. */
   gap: 11px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time {
+  /* Sets the min-width style property for this rule. */
   min-width: 128px;
+  /* Sets the padding style property for this rule. */
   padding: 12px 13px;
+  /* Sets the border style property for this rule. */
   border: 1px solid #3f423e;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 9px;
+  /* Sets the background style property for this rule. */
   background: #202321;
+  /* Sets the transition style property for this rule. */
   transition: 0.2s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time:hover {
+  /* Sets the border-color style property for this rule. */
   border-color: #f3b562;
+  /* Sets the background style property for this rule. */
   background: #2b2b25;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time b {
+  /* Sets the display style property for this rule. */
   display: block;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time span {
+  /* Sets the display style property for this rule. */
   display: block;
+  /* Sets the color style property for this rule. */
   color: #9c9a93;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 5px;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 11px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .theatre-showtimes { display: grid; gap: 20px; }
+/* Continues the current style declaration or selector. */
 .theatre-showtime-group { border-top: 1px solid var(--line); padding-top: 16px; }
+/* Continues the current style declaration or selector. */
 .theatre-showtime-heading { margin-bottom: 12px; }
+/* Continues the current style declaration or selector. */
 .theatre-showtime-heading b { display: block; font-size: 15px; }
+/* Continues the current style declaration or selector. */
 .theatre-showtime-heading span, .time small { color: var(--muted); font-size: 11px; }
+/* Continues the current style declaration or selector. */
 .time small { display: block; margin-top: 5px; }
 
+/* Begins the style rule for this selector. */
 .booking-layout {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: 1fr 310px;
+  /* Sets the gap style property for this rule. */
   gap: 30px;
+  /* Sets the align-items style property for this rule. */
   align-items: start;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen {
+  /* Sets the margin style property for this rule. */
   margin: 42px 0 40px;
+  /* Sets the height style property for this rule. */
   height: 34px;
+  /* Sets the border-top style property for this rule. */
   border-top: 3px solid #f3b562;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50% 50% 0 0;
+  /* Sets the text-align style property for this rule. */
   text-align: center;
+  /* Sets the color style property for this rule. */
   color: #a5a298;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 10px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: 2px;
+  /* Sets the padding-top style property for this rule. */
   padding-top: 10px;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 -12px 35px #f3b56212;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat-map {
+  /* Sets the max-width style property for this rule. */
   max-width: 560px;
+  /* Sets the margin style property for this rule. */
   margin: auto;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat-row {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 8px;
+  /* Sets the margin-bottom style property for this rule. */
   margin-bottom: 9px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .row-label {
+  /* Sets the width style property for this rule. */
   width: 18px;
+  /* Sets the color style property for this rule. */
   color: #86847e;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 11px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat-row .seat-row-buttons {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the gap style property for this rule. */
   gap: 7px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat {
+  /* Sets the width style property for this rule. */
   width: 31px;
+  /* Sets the height style property for this rule. */
   height: 29px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 6px 6px 3px 3px;
+  /* Sets the background style property for this rule. */
   background: #2b2e2c;
+  /* Sets the border style property for this rule. */
   border: 1px solid #4b4e49;
+  /* Sets the color style property for this rule. */
   color: #bbb9b1;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 10px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat:hover:not(:disabled) {
+  /* Sets the border-color style property for this rule. */
   border-color: #f3b562;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat.selected {
+  /* Sets the color style property for this rule. */
   color: #211c15;
+  /* Sets the border-color style property for this rule. */
   border-color: #f3b562;
+  /* Sets the background style property for this rule. */
   background: #f3b562;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat.taken {
+  /* Sets the color style property for this rule. */
   color: #555651;
+  /* Sets the background style property for this rule. */
   background: #1b1d1d;
+  /* Sets the border-color style property for this rule. */
   border-color: #282b29;
+  /* Sets the cursor style property for this rule. */
   cursor: not-allowed;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .legend {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the justify-content style property for this rule. */
   justify-content: center;
+  /* Sets the flex-wrap style property for this rule. */
   flex-wrap: wrap;
+  /* Sets the gap style property for this rule. */
   gap: 18px;
+  /* Sets the color style property for this rule. */
   color: #999790;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 29px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .legend i {
+  /* Sets the display style property for this rule. */
   display: inline-block;
+  /* Sets the width style property for this rule. */
   width: 10px;
+  /* Sets the height style property for this rule. */
   height: 10px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 3px;
+  /* Sets the margin-right style property for this rule. */
   margin-right: 6px;
+  /* Sets the background style property for this rule. */
   background: #2b2e2c;
+  /* Sets the border style property for this rule. */
   border: 1px solid #4b4e49;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .legend i.selected {
+  /* Sets the background style property for this rule. */
   background: #f3b562;
+  /* Sets the border-color style property for this rule. */
   border-color: #f3b562;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .legend i.taken {
+  /* Sets the background style property for this rule. */
   background: #1b1d1d;
+  /* Sets the border-color style property for this rule. */
   border-color: #282b29;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat-prices {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the justify-content style property for this rule. */
   justify-content: center;
+  /* Sets the flex-wrap style property for this rule. */
   flex-wrap: wrap;
+  /* Sets the gap style property for this rule. */
   gap: 8px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 14px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .seat-prices span {
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--line);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 999px;
+  /* Sets the background style property for this rule. */
   background: var(--surface-raised);
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+  /* Sets the padding style property for this rule. */
   padding: 6px 9px;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .seat-prices b { color: var(--text); }
+/* Continues the current style declaration or selector. */
 .account-page { max-width: 1060px; }
+/* Continues the current style declaration or selector. */
 .account-card, .account-section { margin-top: 22px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+/* Continues the current style declaration or selector. */
 .account-card { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+/* Continues the current style declaration or selector. */
 .account-card h2, .account-section h2 { margin: 7px 0; }
+/* Continues the current style declaration or selector. */
 .account-card p { margin: 3px 0; color: var(--muted); }
+/* Continues the current style declaration or selector. */
 .account-section { margin-top: 18px; }
+/* Continues the current style declaration or selector. */
 .booking-history { display: grid; gap: 10px; margin-top: 14px; }
+/* Continues the current style declaration or selector. */
 .booking-history-item { display: flex; justify-content: space-between; gap: 16px; padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); }
+/* Continues the current style declaration or selector. */
 .booking-history-item b, .booking-history-item span { display: block; }
+/* Continues the current style declaration or selector. */
 .booking-history-item span { color: var(--muted); font-size: 12px; margin-top: 3px; }
+/* Continues the current style declaration or selector. */
 .booking-history-meta { text-align: right; min-width: 105px; }
+/* Continues the current style declaration or selector. */
 .booking-history-meta .booking-status { color: var(--text); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+/* Continues the current style declaration or selector. */
 .booking-history-meta .confirmed { color: var(--accent); }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 600px) { .account-card, .booking-history-item { align-items: flex-start; flex-direction: column; }.booking-history-meta { text-align: left; } }
+/* Begins the style rule for this selector. */
 .summary-card {
+  /* Sets the background style property for this rule. */
   background: #1b1d1e;
+  /* Sets the padding style property for this rule. */
   padding: 22px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 13px;
+  /* Sets the border style property for this rule. */
   border: 1px solid #383a36;
+  /* Sets the position style property for this rule. */
   position: sticky;
+  /* Sets the top style property for this rule. */
   top: 22px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-card h3 {
+  /* Sets the margin style property for this rule. */
   margin: 0 0 4px;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 22px "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-card > p {
+  /* Sets the margin style property for this rule. */
   margin: 0 0 21px;
+  /* Sets the color style property for this rule. */
   color: #9f9d96;
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-line {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+  /* Sets the gap style property for this rule. */
   gap: 10px;
+  /* Sets the padding style property for this rule. */
   padding: 13px 0;
+  /* Sets the border-top style property for this rule. */
   border-top: 1px solid #343633;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-line span {
+  /* Sets the color style property for this rule. */
   color: #a4a29b;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-line b {
+  /* Sets the text-align style property for this rule. */
   text-align: right;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-total {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 9px;
+  /* Sets the padding-top style property for this rule. */
   padding-top: 17px;
+  /* Sets the border-top style property for this rule. */
   border-top: 1px solid #4a4c46;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+  /* Sets the font-size style property for this rule. */
   font-size: 16px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-total b {
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .summary-card .btn {
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 21px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .auth-page {
+  /* Sets the min-height style property for this rule. */
   min-height: 100vh;
+  /* Sets the padding style property for this rule. */
   padding: 20px;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     radial-gradient(circle at 20% 20%, #513826 0, transparent 33%),
+    /* Continues the current style declaration or selector. */
     radial-gradient(circle at 84% 74%, #263f38 0, transparent 30%), #111315;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-card {
+  /* Sets the width style property for this rule. */
   width: min(100%, 930px);
+  /* Sets the min-height style property for this rule. */
   min-height: 560px;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: 1.08fr 0.92fr;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the border style property for this rule. */
   border: 1px solid #4a433b;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 18px;
+  /* Sets the background style property for this rule. */
   background: #191b1c;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 30px 80px #0007;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-intro {
+  /* Sets the padding style property for this rule. */
   padding: 50px;
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the background style property for this rule. */
   background: linear-gradient(145deg, #392719, #202725);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-intro::after {
+  /* Sets the content style property for this rule. */
   content: "✦";
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the color style property for this rule. */
   color: #f3b56221;
+  /* Sets the right style property for this rule. */
   right: -30px;
+  /* Sets the bottom style property for this rule. */
   bottom: -100px;
+  /* Sets the font-size style property for this rule. */
   font-size: 300px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-intro p {
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the z-index style property for this rule. */
   z-index: 1;
+  /* Sets the max-width style property for this rule. */
   max-width: 315px;
+  /* Sets the color style property for this rule. */
   color: #d0c2b2;
+  /* Sets the font-size style property for this rule. */
   font-size: 15px;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.75;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-quote {
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the z-index style property for this rule. */
   z-index: 1;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 150px;
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     600 21px/1.35 "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-form {
+  /* Sets the padding style property for this rule. */
   padding: 50px;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the flex-direction style property for this rule. */
   flex-direction: column;
+  /* Sets the justify-content style property for this rule. */
   justify-content: center;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-form h1 {
+  /* Sets the margin style property for this rule. */
   margin: 9px 0;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 38px "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-form > p {
+  /* Sets the margin style property for this rule. */
   margin: 0 0 28px;
+  /* Sets the color style property for this rule. */
   color: #a4a29b;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .field {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the gap style property for this rule. */
   gap: 7px;
+  /* Sets the margin-bottom style property for this rule. */
   margin-bottom: 16px;
+  /* Sets the color style property for this rule. */
   color: #d6d3cc;
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .field input {
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the border style property for this rule. */
   border: 1px solid #434640;
+  /* Sets the outline style property for this rule. */
   outline: 0;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+  /* Sets the padding style property for this rule. */
   padding: 12px 13px;
+  /* Sets the background style property for this rule. */
   background: #222523;
+  /* Sets the color style property for this rule. */
   color: #f9f7f2;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .field input:focus {
+  /* Sets the border-color style property for this rule. */
   border-color: #f3b562;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 0 0 3px #f3b56215;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-form .btn {
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 8px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-foot {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 25px !important;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px !important;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-foot span {
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .confirmation {
+  /* Sets the max-width style property for this rule. */
   max-width: 640px;
+  /* Sets the margin style property for this rule. */
   margin: 65px auto;
+  /* Sets the text-align style property for this rule. */
   text-align: center;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .confirmation-icon {
+  /* Sets the width style property for this rule. */
   width: 65px;
+  /* Sets the height style property for this rule. */
   height: 65px;
+  /* Sets the margin style property for this rule. */
   margin: 0 auto 21px;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: #263a2e;
+  /* Sets the color style property for this rule. */
   color: #9cd7ab;
+  /* Sets the border style property for this rule. */
   border: 1px solid #4e8060;
+  /* Sets the font-size style property for this rule. */
   font-size: 29px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .confirmation .title {
+  /* Sets the font-size style property for this rule. */
   font-size: 44px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .confirmation-card {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 30px;
+  /* Sets the padding style property for this rule. */
   padding: 25px;
+  /* Sets the text-align style property for this rule. */
   text-align: left;
+  /* Sets the background style property for this rule. */
   background: #1b1d1e;
+  /* Sets the border style property for this rule. */
   border: 1px solid #393b37;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .booking-id {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+  /* Sets the padding-bottom style property for this rule. */
   padding-bottom: 17px;
+  /* Sets the color style property for this rule. */
   color: #9f9d96;
+  /* Sets the border-bottom style property for this rule. */
   border-bottom: 1px solid #343633;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 11px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .confirmation .btn {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 24px;
+  /* Sets the width style property for this rule. */
   width: 100%;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .dashboard-grid {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: 1.1fr 0.9fr;
+  /* Sets the gap style property for this rule. */
   gap: 20px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 32px;
+  /* Sets the align-items style property for this rule. */
   align-items: start;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .dashboard-card {
+  /* Sets the background style property for this rule. */
   background: #1b1d1e;
+  /* Sets the border style property for this rule. */
   border: 1px solid #383a36;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 13px;
+  /* Sets the padding style property for this rule. */
   padding: 25px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .dashboard-card h2 {
+  /* Sets the margin style property for this rule. */
   margin: 7px 0 22px;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 26px "Poppins",
+    /* Continues the current style declaration or selector. */
     serif;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .dashboard-card h2 small {
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 13px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-form {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: 1fr 1fr;
+  /* Sets the gap style property for this rule. */
   gap: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-form label {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the gap style property for this rule. */
   gap: 6px;
+  /* Sets the color style property for this rule. */
   color: #aaa8a0;
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     700 10px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the text-transform style property for this rule. */
   text-transform: uppercase;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .admin-form input,
+/* Continues the current style declaration or selector. */
 .admin-form textarea,
+/* Begins the style rule for this selector. */
 .admin-form select {
+  /* Sets the background style property for this rule. */
   background: #242724;
+  /* Sets the border style property for this rule. */
   border: 1px solid #41433f;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 7px;
+  /* Sets the color style property for this rule. */
   color: #f5f3ed;
+  /* Sets the padding style property for this rule. */
   padding: 10px;
+  /* Sets the outline style property for this rule. */
   outline: 0;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-form textarea {
+  /* Sets the min-height style property for this rule. */
   min-height: 85px;
+  /* Sets the resize style property for this rule. */
   resize: vertical;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-form .full {
+  /* Sets the grid-column style property for this rule. */
   grid-column: 1/-1;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-form .btn {
+  /* Sets the justify-self style property for this rule. */
   justify-self: start;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-list {
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the gap style property for this rule. */
   gap: 9px;
+  /* Sets the margin style property for this rule. */
   margin: 0 0 25px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-list article {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+  /* Sets the gap style property for this rule. */
   gap: 10px;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the padding style property for this rule. */
   padding: 12px;
+  /* Sets the border style property for this rule. */
   border: 1px solid #373a36;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .admin-list b,
+/* Begins the style rule for this selector. */
 .admin-list span {
+  /* Sets the display style property for this rule. */
   display: block;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-list b {
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .admin-list span,
+/* Begins the style rule for this selector. */
 .muted {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 4px;
+  /* Sets the color style property for this rule. */
   color: #999790;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .actions {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 6px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .actions .btn {
+  /* Sets the min-height style property for this rule. */
   min-height: 31px;
+  /* Sets the padding style property for this rule. */
   padding: 0 10px;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .icon-button {
+  /* Sets the color style property for this rule. */
   color: #c3c0b8;
+  /* Sets the background style property for this rule. */
   background: transparent;
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .compact {
+  /* Sets the max-height style property for this rule. */
   max-height: 280px;
+  /* Sets the overflow style property for this rule. */
   overflow: auto;
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 720px) {
+  /* Begins the style rule for this selector. */
   .site-header {
+    /* Sets the padding style property for this rule. */
     padding: 0 19px;
+    /* Sets the height style property for this rule. */
     height: 65px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .nav-links {
+    /* Sets the display style property for this rule. */
     display: none;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .account-actions {
+    /* Sets the gap style property for this rule. */
     gap: 9px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .profile > span {
+    /* Sets the display style property for this rule. */
     display: none;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .logout-button {
+    /* Sets the padding style property for this rule. */
     padding: 6px 8px;
+    /* Sets the font-size style property for this rule. */
     font-size: 11px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .page {
+    /* Sets the padding style property for this rule. */
     padding: 24px 19px 48px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .movie-hero {
+    /* Sets the min-height style property for this rule. */
     min-height: 330px;
+    /* Sets the padding style property for this rule. */
     padding: 28px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .movie-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(2, 1fr);
+    /* Sets the gap style property for this rule. */
     gap: 14px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .section-top {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 35px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .detail-hero {
+    /* Sets the min-height style property for this rule. */
     min-height: 490px;
+    /* Sets the padding style property for this rule. */
     padding: 27px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .booking-layout {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: 1fr;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .summary-card {
+    /* Sets the position style property for this rule. */
     position: static;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .seat-row {
+    /* Sets the gap style property for this rule. */
     gap: 4px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .seat-row .seat-row-buttons {
+    /* Sets the gap style property for this rule. */
     gap: 4px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .seat {
+    /* Sets the width style property for this rule. */
     width: 27px;
+    /* Sets the height style property for this rule. */
     height: 27px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .auth-page {
+    /* Sets the padding style property for this rule. */
     padding: 0;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .auth-card {
+    /* Sets the min-height style property for this rule. */
     min-height: 100vh;
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: 1fr;
+    /* Sets the border-radius style property for this rule. */
     border-radius: 0;
+    /* Sets the border style property for this rule. */
     border: 0;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .auth-intro {
+    /* Sets the min-height style property for this rule. */
     min-height: 260px;
+    /* Sets the padding style property for this rule. */
     padding: 30px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .auth-quote {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 35px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .confirmation {
+    /* Sets the margin style property for this rule. */
     margin: 36px auto;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-tabs {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the gap style property for this rule. */
   gap: 4px;
+  /* Sets the margin style property for this rule. */
   margin: 0 0 20px;
+  /* Sets the padding style property for this rule. */
   padding: 4px;
+  /* Sets the background style property for this rule. */
   background: #222523;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-tabs button {
+  /* Sets the flex style property for this rule. */
   flex: 1;
+  /* Sets the padding style property for this rule. */
   padding: 7px 4px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 5px;
+  /* Sets the background style property for this rule. */
   background: transparent;
+  /* Sets the color style property for this rule. */
   color: #aaa8a0;
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the font-size style property for this rule. */
   font-size: 10px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .auth-tabs button.active {
+  /* Sets the background style property for this rule. */
   background: #373a36;
+  /* Sets the color style property for this rule. */
   color: #f3b562;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-note {
+  /* Sets the margin style property for this rule. */
   margin: -8px 0 17px !important;
+  /* Sets the color style property for this rule. */
   color: #d8b179 !important;
+  /* Sets the font-size style property for this rule. */
   font-size: 11px !important;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.5;
+/* Closes the current style rule or grouping. */
 }
 
 /* Refined, theme-aware cinema system */
+/* Begins the style rule for this selector. */
 :root {
+  /* Sets the --bg style property for this rule. */
   --bg: #101117;
+  /* Sets the --surface style property for this rule. */
   --surface: #181a22;
+  /* Sets the --surface-raised style property for this rule. */
   --surface-raised: #20232d;
+  /* Sets the --line style property for this rule. */
   --line: rgba(255, 255, 255, 0.1);
+  /* Sets the --text style property for this rule. */
   --text: #f6f5fb;
+  /* Sets the --muted style property for this rule. */
   --muted: #a8a8b7;
+  /* Sets the --accent style property for this rule. */
   --accent: #b8f55a;
+  /* Sets the --accent-ink style property for this rule. */
   --accent-ink: #162007;
+  /* Sets the --shadow style property for this rule. */
   --shadow: 0 22px 55px rgba(0, 0, 0, 0.26);
+  /* Sets the --hero-overlay style property for this rule. */
   --hero-overlay: rgba(12, 13, 19, 0.8);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 :root[data-theme="normal"] {
+  /* Sets the --bg style property for this rule. */
   --bg: #f7f3eb;
+  /* Sets the --surface style property for this rule. */
   --surface: #fffdf8;
+  /* Sets the --surface-raised style property for this rule. */
   --surface-raised: #f0ece3;
+  /* Sets the --line style property for this rule. */
   --line: rgba(28, 26, 49, 0.14);
+  /* Sets the --text style property for this rule. */
   --text: #1c1a31;
+  /* Sets the --muted style property for this rule. */
   --muted: #706d79;
+  /* Sets the --accent style property for this rule. */
   --accent: #d95721;
+  /* Sets the --accent-ink style property for this rule. */
   --accent-ink: #fff8f1;
+  /* Sets the --shadow style property for this rule. */
   --shadow: 0 18px 48px rgba(28, 26, 49, 0.11);
+  /* Sets the --hero-overlay style property for this rule. */
   --hero-overlay: rgba(247, 243, 235, 0.86);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 html,
+/* Begins the style rule for this selector. */
 body {
+  /* Sets the background style property for this rule. */
   background: var(--bg);
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     background 0.3s,
+    /* Continues the current style declaration or selector. */
     color 0.3s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .app-shell {
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     radial-gradient(
+      /* Continues the current style declaration or selector. */
       circle at 88% -8%,
+      /* Continues the current style declaration or selector. */
       color-mix(in srgb, var(--theme-accent) 9%, transparent),
+      /* Continues the current style declaration or selector. */
       transparent 27%
+    /* Continues the current style declaration or selector. */
     ),
+    /* Continues the current style declaration or selector. */
     var(--bg);
+  /* Sets the color style property for this rule. */
   color: var(--text);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .site-header {
+  /* Sets the height style property for this rule. */
   height: 82px;
+  /* Sets the max-width style property for this rule. */
   max-width: 1320px;
+  /* Sets the padding style property for this rule. */
   padding: 0 40px;
+  /* Sets the border-bottom style property for this rule. */
   border-bottom: 1px solid var(--line);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .brand {
+  /* Sets the font-size style property for this rule. */
   font-size: 22px;
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -1.2px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .brand-mark {
+  /* Sets the width style property for this rule. */
   width: 32px;
+  /* Sets the height style property for this rule. */
   height: 32px;
+  /* Sets the background style property for this rule. */
   background: var(--accent);
+  /* Sets the color style property for this rule. */
   color: var(--accent-ink);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 10px;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 7px 20px rgba(155, 218, 65, 0.25);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .nav-links {
+  /* Sets the margin-left style property for this rule. */
   margin-left: 60px;
+  /* Sets the gap style property for this rule. */
   gap: 8px;
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .nav-links a {
+  /* Sets the padding style property for this rule. */
   padding: 9px 13px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 99px;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     background 0.2s,
+    /* Continues the current style declaration or selector. */
     color 0.2s;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .nav-links a:first-child,
+/* Begins the style rule for this selector. */
 .nav-links a:hover {
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the background style property for this rule. */
   background: var(--surface-raised);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .header-utilities {
+  /* Sets the margin-left style property for this rule. */
   margin-left: auto;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 12px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn {
+  /* Sets the min-height style property for this rule. */
   min-height: 42px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 99px;
+  /* Sets the padding style property for this rule. */
   padding: 0 18px;
+  /* Sets the background style property for this rule. */
   background: var(--accent);
+  /* Sets the color style property for this rule. */
   color: var(--accent-ink);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 8px 18px rgba(133, 193, 42, 0.17);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn:hover {
+  /* Sets the background style property for this rule. */
   background: #d0ff80;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn-dark {
+  /* Sets the background style property for this rule. */
   background: var(--surface-raised);
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--line);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: none;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .btn-dark:hover {
+  /* Sets the background style property for this rule. */
   background: var(--surface);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .page {
+  /* Sets the max-width style property for this rule. */
   max-width: 1250px;
+  /* Sets the padding style property for this rule. */
   padding: 42px 40px 82px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .eyebrow {
+  /* Sets the color style property for this rule. */
   color: var(--accent);
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: 1.7px;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .loading,
+/* Begins the style rule for this selector. */
 .subtitle {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero {
+  /* Sets the min-height style property for this rule. */
   min-height: 455px;
+  /* Sets the padding style property for this rule. */
   padding: 54px;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--line);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 24px;
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     linear-gradient(
+      /* Continues the current style declaration or selector. */
       90deg,
+      /* Continues the current style declaration or selector. */
       var(--hero-overlay) 8%,
+      /* Continues the current style declaration or selector. */
       rgba(15, 16, 23, 0.52) 47%,
+      /* Continues the current style declaration or selector. */
       rgba(16, 17, 23, 0.08)
+    /* Continues the current style declaration or selector. */
     ),
+    /* Continues the current style declaration or selector. */
     url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=90")
+      /* Continues the current style declaration or selector. */
       center/cover;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: var(--shadow);
+  /* Sets the isolation style property for this rule. */
   isolation: isolate;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 :root[data-theme="normal"] .movie-hero {
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     linear-gradient(
+      /* Continues the current style declaration or selector. */
       90deg,
+      /* Continues the current style declaration or selector. */
       var(--hero-overlay) 10%,
+      /* Continues the current style declaration or selector. */
       rgba(245, 245, 242, 0.53) 48%,
+      /* Continues the current style declaration or selector. */
       rgba(245, 245, 242, 0.08)
+    /* Continues the current style declaration or selector. */
     ),
+    /* Continues the current style declaration or selector. */
     url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=90")
+      /* Continues the current style declaration or selector. */
       center/cover;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero::after {
+  /* Sets the width style property for this rule. */
   width: 460px;
+  /* Sets the height style property for this rule. */
   height: 460px;
+  /* Sets the right style property for this rule. */
   right: -120px;
+  /* Sets the top style property for this rule. */
   top: -130px;
+  /* Sets the background style property for this rule. */
   background: rgba(184, 245, 90, 0.19);
+  /* Sets the filter style property for this rule. */
   filter: blur(20px);
+  /* Sets the z-index style property for this rule. */
   z-index: -1;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero h1 {
+  /* Sets the max-width style property for this rule. */
   max-width: 630px;
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the font-family style property for this rule. */
   font-family: "Poppins", sans-serif;
+  /* Sets the font-size style property for this rule. */
   font-size: clamp(38px, 5vw, 70px);
+  /* Sets the font-weight style property for this rule. */
   font-weight: 800;
+  /* Sets the line-height style property for this rule. */
   line-height: 0.98;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -3.8px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero p {
+  /* Sets the max-width style property for this rule. */
   max-width: 470px;
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 15px;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.7;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-cta {
+  /* Sets the display style property for this rule. */
   display: inline-flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 14px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 26px;
+  /* Sets the padding style property for this rule. */
   padding: 13px 18px;
+  /* Sets the background style property for this rule. */
   background: var(--accent);
+  /* Sets the color style property for this rule. */
   color: var(--accent-ink);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 99px;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 800;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-cta span {
+  /* Sets the font-size style property for this rule. */
   font-size: 19px;
+  /* Sets the line-height style property for this rule. */
   line-height: 10px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-orb {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the right style property for this rule. */
   right: 8%;
+  /* Sets the bottom style property for this rule. */
   bottom: 13%;
+  /* Sets the width style property for this rule. */
   width: 124px;
+  /* Sets the height style property for this rule. */
   height: 124px;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the flex-direction style property for this rule. */
   flex-direction: column;
+  /* Sets the justify-content style property for this rule. */
   justify-content: center;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the border style property for this rule. */
   border: 1px solid rgba(255, 255, 255, 0.4);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: rgba(18, 20, 25, 0.33);
+  /* Sets the color style property for this rule. */
   color: #fff;
+  /* Sets the backdrop-filter style property for this rule. */
   backdrop-filter: blur(12px);
+  /* Sets the transform style property for this rule. */
   transform: rotate(12deg);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-orb span {
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     500 10px "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: 1.8px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-orb b {
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: 0.8px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .section-top {
+  /* Sets the margin style property for this rule. */
   margin: 62px 0 23px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .section-top h2 {
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     800 clamp(27px, 3vw, 38px)/1.1 "Poppins",
+    /* Continues the current style declaration or selector. */
     sans-serif;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -1.8px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-count {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-grid {
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: repeat(4, 1fr);
+  /* Sets the gap style property for this rule. */
   gap: 22px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .poster {
+  /* Sets the border-radius style property for this rule. */
   border-radius: 16px;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card:hover .poster {
+  /* Sets the transform style property for this rule. */
   transform: translateY(-7px) scale(1.01);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 19px 30px rgba(0, 0, 0, 0.22);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .poster-number {
+  /* Sets the background style property for this rule. */
   background: rgba(15, 16, 20, 0.66);
+  /* Sets the color style property for this rule. */
   color: var(--accent);
+  /* Sets the backdrop-filter style property for this rule. */
   backdrop-filter: blur(5px);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card h3 {
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the margin style property for this rule. */
   margin: 13px 0 4px;
+  /* Sets the font-size style property for this rule. */
   font-size: 14px;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -0.3px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-card p {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .empty,
+/* Continues the current style declaration or selector. */
 .showtime-panel,
+/* Continues the current style declaration or selector. */
 .summary-card,
+/* Continues the current style declaration or selector. */
 .dashboard-card,
+/* Begins the style rule for this selector. */
 .confirmation-card {
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the background style property for this rule. */
   background: var(--surface);
+  /* Sets the border-color style property for this rule. */
   border-color: var(--line);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .detail-hero {
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--line);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: var(--shadow);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .detail-hero::after {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--line);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .detail-copy {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .fact {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--line);
+  /* Sets the color style property for this rule. */
   color: var(--text);
+  /* Sets the background style property for this rule. */
   background: rgba(0, 0, 0, 0.12);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .showtime-panel h2,
+/* Continues the current style declaration or selector. */
 .summary-card h3,
+/* Begins the style rule for this selector. */
 .dashboard-card h2 {
+  /* Sets the color style property for this rule. */
   color: var(--text);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .showtime-panel p,
+/* Begins the style rule for this selector. */
 .summary-card > p {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--line);
+  /* Sets the background style property for this rule. */
   background: var(--surface-raised);
+  /* Sets the color style property for this rule. */
   color: var(--text);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time:hover {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--accent);
+  /* Sets the background style property for this rule. */
   background: rgba(184, 245, 90, 0.1);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .time span {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .profile {
+  /* Sets the color style property for this rule. */
   color: var(--text);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .avatar {
+  /* Sets the color style property for this rule. */
   color: var(--accent);
+  /* Sets the background style property for this rule. */
   background: var(--surface-raised);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .logout-button {
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+  /* Sets the border-color style property for this rule. */
   border-color: var(--line);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .logout-button:hover {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--accent);
+  /* Sets the color style property for this rule. */
   color: var(--accent);
+  /* Sets the background style property for this rule. */
   background: rgba(184, 245, 90, 0.08);
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 720px) {
+  /* Begins the style rule for this selector. */
   .site-header {
+    /* Sets the height style property for this rule. */
     height: 70px;
+    /* Sets the padding style property for this rule. */
     padding: 0 20px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .page {
+    /* Sets the padding style property for this rule. */
     padding: 28px 20px 56px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .movie-hero {
+    /* Sets the min-height style property for this rule. */
     min-height: 430px;
+    /* Sets the padding style property for this rule. */
     padding: 30px;
+    /* Sets the align-items style property for this rule. */
     align-items: flex-end;
+    /* Sets the border-radius style property for this rule. */
     border-radius: 18px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .movie-hero h1 {
+    /* Sets the font-size style property for this rule. */
     font-size: 43px;
+    /* Sets the letter-spacing style property for this rule. */
     letter-spacing: -2.4px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .hero-orb {
+    /* Sets the right style property for this rule. */
     right: 18px;
+    /* Sets the top style property for this rule. */
     top: 24px;
+    /* Sets the width style property for this rule. */
     width: 88px;
+    /* Sets the height style property for this rule. */
     height: 88px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .movie-grid {
+    /* Sets the gap style property for this rule. */
     gap: 14px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .section-top {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 43px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .header-utilities {
+    /* Sets the gap style property for this rule. */
     gap: 8px;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
 /* Independent navigation and purposeful motion */
+/* Begins the style rule for this selector. */
 .site-header-shell {
+  /* Sets the position style property for this rule. */
   position: sticky;
+  /* Sets the top style property for this rule. */
   top: 0;
+  /* Sets the z-index style property for this rule. */
   z-index: 20;
+  /* Sets the padding style property for this rule. */
   padding: 16px 28px 0;
+  /* Sets the pointer-events style property for this rule. */
   pointer-events: none;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .site-header {
+  /* Sets the height style property for this rule. */
   height: 64px;
+  /* Sets the max-width style property for this rule. */
   max-width: 1190px;
+  /* Sets the padding style property for this rule. */
   padding: 0 16px 0 21px;
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--line);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 18px;
+  /* Sets the background style property for this rule. */
   background: color-mix(in srgb, var(--surface) 88%, transparent);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 12px 30px rgba(6, 8, 13, 0.12);
+  /* Sets the backdrop-filter style property for this rule. */
   backdrop-filter: blur(18px);
+  /* Sets the pointer-events style property for this rule. */
   pointer-events: auto;
+  /* Sets the animation style property for this rule. */
   animation: nav-enter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .site-header .nav-links {
+  /* Sets the margin-left style property for this rule. */
   margin-left: 46px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .site-header .brand {
+  /* Sets the transition style property for this rule. */
   transition: transform 0.2s ease;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .site-header .brand:hover {
+  /* Sets the transform style property for this rule. */
   transform: translateX(2px);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .nav-links a {
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .nav-links a::after {
+  /* Sets the content style property for this rule. */
   content: "";
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the height style property for this rule. */
   height: 2px;
+  /* Sets the bottom style property for this rule. */
   bottom: 5px;
+  /* Sets the left style property for this rule. */
   left: 14px;
+  /* Sets the right style property for this rule. */
   right: 14px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 2px;
+  /* Sets the background style property for this rule. */
   background: var(--accent);
+  /* Sets the transform style property for this rule. */
   transform: scaleX(0);
+  /* Sets the transition style property for this rule. */
   transition: transform 0.22s ease;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .nav-links a:hover::after,
+/* Begins the style rule for this selector. */
 .nav-links a:first-child::after {
+  /* Sets the transform style property for this rule. */
   transform: scaleX(1);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .app-shell::before {
+  /* Sets the content style property for this rule. */
   content: "";
+  /* Sets the position style property for this rule. */
   position: fixed;
+  /* Sets the width style property for this rule. */
   width: 42vw;
+  /* Sets the height style property for this rule. */
   height: 42vw;
+  /* Sets the min-width style property for this rule. */
   min-width: 360px;
+  /* Sets the min-height style property for this rule. */
   min-height: 360px;
+  /* Sets the left style property for this rule. */
   left: -18vw;
+  /* Sets the top style property for this rule. */
   top: 20vh;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: rgba(129, 194, 43, 0.07);
+  /* Sets the filter style property for this rule. */
   filter: blur(70px);
+  /* Sets the pointer-events style property for this rule. */
   pointer-events: none;
+  /* Sets the animation style property for this rule. */
   animation: ambient-float 12s ease-in-out infinite alternate;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .movie-hero {
+  /* Sets the animation style property for this rule. */
   animation: hero-enter 0.72s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-content > * {
+  /* Sets the animation style property for this rule. */
   animation: rise-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-content .eyebrow {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.22s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-content h1 {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.29s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-content p {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.36s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-content .hero-cta {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.43s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-orb {
+  /* Sets the animation style property for this rule. */
   animation: orb-float 5s ease-in-out infinite alternate;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .section-top {
+  /* Sets the animation style property for this rule. */
   animation: rise-in 0.6s 0.32s ease both;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card {
+  /* Sets the opacity style property for this rule. */
   opacity: 0;
+  /* Sets the animation style property for this rule. */
   animation: card-in 0.58s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(1) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.38s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(2) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.45s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(3) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.52s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(4) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.59s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(5) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.66s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(6) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.73s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .reveal-card:nth-child(n + 7) {
+  /* Sets the animation-delay style property for this rule. */
   animation-delay: 0.8s;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-cta {
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     transform 0.22s ease,
+    /* Continues the current style declaration or selector. */
     box-shadow 0.22s ease,
+    /* Continues the current style declaration or selector. */
     background 0.22s ease;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .hero-cta:hover {
+  /* Sets the transform style property for this rule. */
   transform: translateY(-3px);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 13px 25px rgba(133, 193, 42, 0.25);
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes nav-enter {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(-13px);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes hero-enter {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(16px);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes rise-in {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(12px);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes card-in {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(18px) scale(0.98);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0) scale(1);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes ambient-float {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the transform style property for this rule. */
     transform: translate3d(0, 0, 0) scale(1);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the transform style property for this rule. */
     transform: translate3d(9vw, -4vh, 0) scale(1.12);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes orb-float {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the transform style property for this rule. */
     transform: rotate(12deg) translateY(0);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the transform style property for this rule. */
     transform: rotate(17deg) translateY(-10px);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    /* Sets the animation-duration style property for this rule. */
     animation-duration: 0.01ms !important;
+    /* Sets the animation-iteration-count style property for this rule. */
     animation-iteration-count: 1 !important;
+    /* Sets the scroll-behavior style property for this rule. */
     scroll-behavior: auto !important;
+    /* Sets the transition-duration style property for this rule. */
     transition-duration: 0.01ms !important;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 720px) {
+  /* Begins the style rule for this selector. */
   .site-header-shell {
+    /* Sets the padding style property for this rule. */
     padding: 10px 12px 0;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .site-header {
+    /* Sets the height style property for this rule. */
     height: 58px;
+    /* Sets the padding style property for this rule. */
     padding: 0 13px;
+    /* Sets the border-radius style property for this rule. */
     border-radius: 15px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .site-header .nav-links {
+    /* Sets the margin-left style property for this rule. */
     margin-left: auto;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .site-header .brand {
+    /* Sets the font-size style property for this rule. */
     font-size: 19px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .site-header .brand-mark {
+    /* Sets the width style property for this rule. */
     width: 28px;
+    /* Sets the height style property for this rule. */
     height: 28px;
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   .app-shell::before {
+    /* Sets the display style property for this rule. */
     display: none;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
 /* Admin form: calm neutral fields rather than heavy dark blocks */
+/* Continues the current style declaration or selector. */
 .admin-form input,
+/* Begins the style rule for this selector. */
 .admin-form textarea {
+  /* Sets the min-height style property for this rule. */
   min-height: 44px;
+  /* Sets the padding style property for this rule. */
   padding: 11px 13px;
+  /* Sets the background style property for this rule. */
   background: #292d37;
+  /* Sets the border style property for this rule. */
   border: 1px solid rgba(255, 255, 255, 0.16);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 10px;
+  /* Sets the color style property for this rule. */
   color: #f7f8fb;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     border-color 0.2s ease,
+    /* Continues the current style declaration or selector. */
     box-shadow 0.2s ease,
+    /* Continues the current style declaration or selector. */
     background 0.2s ease;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .admin-form textarea {
+  /* Sets the min-height style property for this rule. */
   min-height: 106px;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .admin-form input::placeholder,
+/* Begins the style rule for this selector. */
 .admin-form textarea::placeholder {
+  /* Sets the color style property for this rule. */
   color: #99a0ad;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .admin-form input:hover,
+/* Continues the current style declaration or selector. */
 .admin-form textarea:hover,
+/* Begins the style rule for this selector. */
 .admin-form select:hover {
+  /* Sets the border-color style property for this rule. */
   border-color: rgba(184, 245, 90, 0.42);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 .admin-form input:focus,
+/* Continues the current style declaration or selector. */
 .admin-form textarea:focus,
+/* Begins the style rule for this selector. */
 .admin-form select:focus {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--accent);
+  /* Sets the background style property for this rule. */
   background: #2d323e;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 0 0 4px rgba(184, 245, 90, 0.15);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 :root[data-theme="normal"] .admin-form input,
+/* Continues the current style declaration or selector. */
 :root[data-theme="normal"] .admin-form textarea,
+/* Begins the style rule for this selector. */
 :root[data-theme="normal"] .admin-form select {
+  /* Sets the background style property for this rule. */
   background: #f7f8f5;
+  /* Sets the border-color style property for this rule. */
   border-color: #d9ddd3;
+  /* Sets the color style property for this rule. */
   color: #20231f;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: inset 0 1px 2px rgba(36, 43, 30, 0.04);
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 :root[data-theme="normal"] .admin-form input::placeholder,
+/* Begins the style rule for this selector. */
 :root[data-theme="normal"] .admin-form textarea::placeholder {
+  /* Sets the color style property for this rule. */
   color: #8a9185;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 :root[data-theme="normal"] .admin-form input:focus,
+/* Begins the style rule for this selector. */
 :root[data-theme="normal"] .admin-form textarea:focus {
+  /* Sets the background style property for this rule. */
   background: #fff;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 0 0 4px rgba(128, 187, 39, 0.13);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .screen-setup-card {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 20px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-setup-card > .muted {
+  /* Sets the margin style property for this rule. */
   margin: -12px 0 22px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-form {
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: repeat(5, 1fr);
+  /* Sets the align-items style property for this rule. */
   align-items: end;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-form select {
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the min-height style property for this rule. */
   min-height: 44px;
+  /* Sets the padding style property for this rule. */
   padding: 0 13px;
+  /* Sets the border style property for this rule. */
   border: 1px solid rgba(255, 255, 255, 0.16);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 10px;
+  /* Sets the background style property for this rule. */
   background: #292d37;
+  /* Sets the color style property for this rule. */
   color: #f7f8fb;
+  /* Sets the outline style property for this rule. */
   outline: 0;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-form select:focus {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--accent);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 0 0 4px rgba(184, 245, 90, 0.15);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-form .screen-layout-note {
+  /* Sets the grid-column style property for this rule. */
   grid-column: 1 / -1;
+  /* Sets the margin style property for this rule. */
   margin: 2px 0 -3px;
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-form .btn {
+  /* Sets the grid-column style property for this rule. */
   grid-column: 1 / -1;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-capacity-list {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the flex-wrap style property for this rule. */
   flex-wrap: wrap;
+  /* Sets the gap style property for this rule. */
   gap: 7px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 14px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-capacity-list span {
+  /* Sets the padding style property for this rule. */
   padding: 6px 9px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 99px;
+  /* Sets the background style property for this rule. */
   background: var(--surface-raised);
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--line);
+  /* Sets the color style property for this rule. */
   color: var(--muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 .screen-capacity-list b {
+  /* Sets the color style property for this rule. */
   color: var(--accent);
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 :root[data-theme="normal"] .screen-form select {
+  /* Sets the background style property for this rule. */
   background: #f7f8f5;
+  /* Sets the border-color style property for this rule. */
   border-color: #d9ddd3;
+  /* Sets the color style property for this rule. */
   color: #20231f;
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 900px) {
+  /* Begins the style rule for this selector. */
   .screen-form {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(2, 1fr);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 520px) {
+  /* Begins the style rule for this selector. */
   .screen-form {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: 1fr;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
 /* Typography: editorial display paired with a precise, quiet UI sans */
+/* Continues the current style declaration or selector. */
 :root { font-family:"Poppins",sans-serif; }
+/* Continues the current style declaration or selector. */
 body { letter-spacing:-.012em; text-rendering:optimizeLegibility; }
+/* Continues the current style declaration or selector. */
 .brand { font-family:"Poppins",sans-serif; font-weight:700; letter-spacing:-.065em; }
+/* Continues the current style declaration or selector. */
 .nav-links, .btn, .logout-button, .profile { font-family:"Poppins",sans-serif; font-weight:600; letter-spacing:-.018em; }
+/* Continues the current style declaration or selector. */
 .eyebrow { font:500 10px/1.2 "Poppins", sans-serif; letter-spacing:.16em; }
+/* Continues the current style declaration or selector. */
 .title, .detail-hero .title, .auth-form h1, .movie-hero h1, .section-top h2, .showtime-panel h2, .summary-card h3, .dashboard-card h2, .confirmation .title { font-family:"Poppins", sans-serif; font-weight:400; letter-spacing:-.035em; }
+/* Continues the current style declaration or selector. */
 .title { font-size:clamp(36px,4.3vw,58px); line-height:1.01; }
+/* Continues the current style declaration or selector. */
 .subtitle { max-width:640px; font-size:15px; line-height:1.7; letter-spacing:-.014em; }
+/* Continues the current style declaration or selector. */
 .movie-hero h1 { max-width:620px; font-size:clamp(45px,5.4vw,76px); font-weight:400; line-height:.94; letter-spacing:-.045em; }
+/* Continues the current style declaration or selector. */
 .movie-hero p { font-size:15px; font-weight:500; line-height:1.72; letter-spacing:-.018em; }
+/* Continues the current style declaration or selector. */
 .section-top h2 { font-size:clamp(31px,3.3vw,43px); line-height:1; }
+/* Continues the current style declaration or selector. */
 .movie-card h3 { font-size:14px; font-weight:700; letter-spacing:-.025em; }.movie-card p { font-size:11px; line-height:1.5; letter-spacing:-.015em; }
+/* Continues the current style declaration or selector. */
 .detail-copy { font-size:15px; line-height:1.75; letter-spacing:-.016em; }.facts,.movie-count,.time span { letter-spacing:.04em; }
+/* Continues the current style declaration or selector. */
 .admin-form label { font:500 10px/1.25 "Poppins", sans-serif; letter-spacing:.04em; }.admin-form input,.admin-form textarea,.screen-form select { font-family:"Poppins",sans-serif; font-size:13px; font-weight:500; letter-spacing:-.01em; }
+/* Continues the current style declaration or selector. */
 .dashboard-card h2 { font-size:31px; line-height:1.06; }.showtime-panel h2,.summary-card h3 { font-size:28px; line-height:1.08; }.auth-form h1 { font-size:44px; line-height:.98; }.auth-intro p,.auth-form > p { line-height:1.7; }
+/* Applies this stylesheet grouping or conditional rule. */
 @media(max-width:720px) { .title { font-size:38px; }.movie-hero h1 { font-size:51px; }.dashboard-card h2 { font-size:29px; } }
 
 /* Reservit mark */
+/* Continues the current style declaration or selector. */
 .brand-mark { padding:0; overflow:hidden; background:transparent; box-shadow:none; }
+/* Continues the current style declaration or selector. */
 .brand-mark img { display:block; width:100%; height:100%; }

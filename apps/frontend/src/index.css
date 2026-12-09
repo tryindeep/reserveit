@@ -1,29 +1,57 @@
+/* Begins the style rule for this selector. */
 :root {
+  /* Sets the font-family style property for this rule. */
   font-family: "Poppins", sans-serif;
+  /* Sets the color style property for this rule. */
   color: #f7f7fb;
+  /* Sets the background style property for this rule. */
   background: #101117;
+  /* Sets the font-synthesis style property for this rule. */
   font-synthesis: none;
+/* Closes the current style rule or grouping. */
 }
 * {
+  /* Sets the box-sizing style property for this rule. */
   box-sizing: border-box;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 html {
+  /* Sets the min-width style property for this rule. */
   min-width: 320px;
+  /* Sets the background style property for this rule. */
   background: #101117;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 body {
+  /* Sets the margin style property for this rule. */
   margin: 0;
+  /* Sets the min-width style property for this rule. */
   min-width: 320px;
+  /* Sets the min-height style property for this rule. */
   min-height: 100vh;
+/* Closes the current style rule or grouping. */
 }
+/* Continues the current style declaration or selector. */
 button,
+/* Begins the style rule for this selector. */
 input {
+  /* Sets the font style property for this rule. */
   font: inherit;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 button {
+  /* Sets the border style property for this rule. */
   border: 0;
+/* Closes the current style rule or grouping. */
 }
+/* Begins the style rule for this selector. */
 a {
+  /* Sets the color style property for this rule. */
   color: inherit;
+  /* Sets the text-decoration style property for this rule. */
   text-decoration: none;
+/* Closes the current style rule or grouping. */
 }

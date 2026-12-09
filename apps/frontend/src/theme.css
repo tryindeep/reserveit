@@ -1,274 +1,506 @@
+/* Continues the current style declaration or selector. */
 :root[data-theme="normal"]{color-scheme:light;--theme-canvas:#f7f3eb;--theme-ink:#1c1a31;--theme-panel:#fffdf8;--theme-alt:#eee8df;--theme-muted:#706d79;--theme-line:#d8d1c6;--theme-accent:#d95721;--theme-highlight:#ff873e;--theme-soft:#f7e9df;--theme-deep:#1c1a31;--theme-deep-mid:#26233b;--theme-deep-alt:#312b4b;--theme-deep-ink:#f7f3eb}
 
 
+/* Continues the current style declaration or selector. */
 html,body{background:var(--theme-canvas);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] :focus-visible{outline-color:var(--theme-accent)}
 
 
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-kicker i{background:var(--theme-accent);box-shadow:none}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav{border-color:var(--theme-line);background:var(--theme-panel);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .brand,:root[data-theme] .reserveit-nav .nav-links a,:root[data-theme] .reserveit-nav .profile{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-signin{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-signin:hover{color:var(--theme-accent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-cta span{color:var(--theme-highlight)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-links a.active,:root[data-theme] .reserveit-nav .nav-links a:hover{background:var(--theme-alt);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .brand-mark{background:transparent}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .brand-wordmark{display:inline-flex;align-items:baseline;color:var(--theme-ink);font-size:inherit;font-weight:800;letter-spacing:-.075em;line-height:1}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .brand-wordmark span:last-child{color:var(--theme-accent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-menu-toggle{border-color:transparent;background:transparent;color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-menu-toggle:hover,:root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-menu-toggle{background:var(--theme-alt)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav .nav-menu-toggle span{background:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links{border-color:var(--theme-line);background:var(--theme-panel);box-shadow:0 12px 28px color-mix(in srgb,var(--theme-ink) 18%,transparent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a.active,:root[data-theme] .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a:hover{background:var(--theme-alt);color:var(--theme-ink)}
 
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-footer .brand,:root[data-theme] .landing-page .landing-footer>a:last-child{color:var(--theme-ink)}
+/* Applies this stylesheet grouping or conditional rule. */
 @media(max-width:720px){.reserveit-nav .nav-actions,.reserveit-nav .account-actions{order:2;margin-left:auto}.reserveit-nav .nav-menu-toggle{order:3;width:42px;height:42px;margin-left:10px;border-radius:11px}.reserveit-nav .nav-menu-toggle span{width:17px;height:2px}}
 
 
 
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media(max-width:390px){.reserveit-nav{padding:0 8px}.nav-actions{gap:8px}.nav-actions .nav-cta{display:none}.nav-menu-toggle{width:34px;height:34px}}
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page,:root[data-theme] .how-detail-v2,:root[data-theme] .detail-page,:root[data-theme] .seats-page,:root[data-theme] .payment-page,:root[data-theme] .account-page-shell,:root[data-theme] .partner-page{background-color:var(--theme-canvas);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-hero{background-color:var(--theme-deep);background-image:none;color:var(--theme-deep-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-hero:before{display:none}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-hero h1 em,:root[data-theme] .landing-page .landing-primary span{color:var(--theme-highlight)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-primary{background:var(--theme-highlight);background-image:none;color:var(--theme-deep)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-kicker i{background:var(--theme-highlight);box-shadow:0 0 15px var(--theme-highlight)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .featured-ticket{box-shadow:12px 14px 0 var(--theme-highlight);background:var(--theme-panel);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .film-section,:root[data-theme] .landing-page .landing-footer{background:var(--theme-canvas);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .film-heading h1,:root[data-theme] .landing-page .film-card,:root[data-theme] .landing-page .film-search input{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .film-search{border-color:var(--theme-line);color:var(--theme-muted)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .film-meta-line{border-color:var(--theme-line);color:var(--theme-muted)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .film-card-copy p,:root[data-theme] .landing-page .landing-empty{color:var(--theme-muted)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .night-plan,:root[data-theme] .how-detail-v2 .how-hero,:root[data-theme] .how-detail-v2 .how-seat-note{background:var(--theme-deep);color:var(--theme-deep-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .night-steps article,:root[data-theme] .how-detail-v2 .how-hero h1,:root[data-theme] .how-detail-v2 .how-seat-note h2{color:var(--theme-deep-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .night-steps article>span,:root[data-theme] .how-detail-v2 .how-hero h1 em,:root[data-theme] .how-detail-v2 .how-seat-note h2 em{color:var(--theme-highlight)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .night-steps p,:root[data-theme] .how-detail-v2 .how-lede,:root[data-theme] .how-detail-v2 .how-seat-note p{color:color-mix(in srgb,var(--theme-deep-ink) 78%,transparent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-steps-section,:root[data-theme] .how-detail-v2 .how-setup-section,:root[data-theme] .how-detail-v2 .how-checkout{background:var(--theme-canvas);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-checkout{background:var(--theme-alt)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-step,:root[data-theme] .how-detail-v2 .how-setup-grid article,:root[data-theme] .how-detail-v2 .how-route-card{background:var(--theme-panel);border-color:var(--theme-line);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-step:nth-child(2),:root[data-theme] .how-detail-v2 .how-step:nth-child(3){background:var(--theme-alt)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-step-title h3,:root[data-theme] .how-detail-v2 .how-setup-grid h3,:root[data-theme] .how-detail-v2 .how-route-card>div p{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-step-body p,:root[data-theme] .how-detail-v2 .how-setup-grid article p,:root[data-theme] .how-detail-v2 .how-checkout-list p{color:var(--theme-muted)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-kicker,:root[data-theme] .how-detail-v2 .how-checkout-list article>span{color:var(--theme-accent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-primary,:root[data-theme] .how-detail-v2 .how-partner-cta>a{background:var(--theme-deep);color:var(--theme-deep-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-partner-cta{background:var(--theme-alt);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-partner-cta h2{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-step-emoji{background:var(--theme-soft)}
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .site-header-shell,:root[data-theme] .seats-page .site-header-shell,:root[data-theme] .payment-page .site-header-shell,:root[data-theme] .account-page-shell .site-header-shell,:root[data-theme] .partner-page .site-header-shell{background:var(--theme-canvas)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .site-header,:root[data-theme] .seats-page .site-header,:root[data-theme] .payment-page .site-header,:root[data-theme] .account-page-shell .site-header,:root[data-theme] .partner-page .site-header{background:var(--theme-panel);border-color:var(--theme-line);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .brand,:root[data-theme] .detail-page .nav-links a,:root[data-theme] .detail-page .profile,:root[data-theme] .seats-page .brand,:root[data-theme] .seats-page .nav-links a,:root[data-theme] .seats-page .profile,:root[data-theme] .payment-page .brand,:root[data-theme] .payment-page .nav-links a,:root[data-theme] .payment-page .profile,:root[data-theme] .account-page-shell .brand,:root[data-theme] .account-page-shell .nav-links a,:root[data-theme] .account-page-shell .profile,:root[data-theme] .partner-page .brand,:root[data-theme] .partner-page .nav-links a,:root[data-theme] .partner-page .profile{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .detail-hero{background-color:var(--theme-deep);color:var(--theme-deep-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .showtime-panel h2,:root[data-theme] .detail-page .showtime-panel>p{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .showtime-panel .eyebrow,:root[data-theme] .detail-page .time .time-action{color:var(--theme-accent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .theatre-showtime-group,:root[data-theme] .detail-page .showtime-panel .empty,:root[data-theme] .seats-page .booking-layout>section,:root[data-theme] .payment-page .confirmation-card{background:var(--theme-panel);border-color:var(--theme-line);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .time{border-color:var(--theme-line);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page .time:hover{border-color:var(--theme-accent);background:var(--theme-soft)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page .screen{border-color:var(--theme-accent);color:var(--theme-muted);box-shadow:0 -10px 32px color-mix(in srgb,var(--theme-accent) 22%,transparent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page .seat{border-color:var(--theme-line);background:var(--theme-alt);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page .seat.selected{border-color:var(--theme-accent);background:var(--theme-accent);color:white}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page .summary-card,:root[data-theme] .admin-page .dashboard-card{background:var(--theme-deep);color:var(--theme-deep-ink);border-color:var(--theme-deep-mid)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page .summary-card .summary-total b{color:var(--theme-highlight)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .payment-page .confirmation-card .summary-line,:root[data-theme] .payment-page .confirmation-card .summary-total{border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .payment-page .confirmation-card .summary-total b{color:var(--theme-accent)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .account-page-shell .account-page-heading,:root[data-theme] .account-page-shell .account-card,:root[data-theme] .account-page-shell .account-section{border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .account-page-shell .account-page-heading .title,:root[data-theme] .account-page-shell .account-section h2,:root[data-theme] .account-page-shell .account-card h2{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .account-page-shell .booking-history-item{background:var(--theme-alt);border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .partner-page .dashboard-grid,:root[data-theme] .partner-page .dashboard-card,:root[data-theme] .partner-page .screen-setup-card{background:var(--theme-panel);border-color:var(--theme-line);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .partner-page .admin-form input,:root[data-theme] .partner-page .admin-form textarea,:root[data-theme] .partner-page .admin-form select,:root[data-theme] .partner-page .screen-form select{background:#fff;color:var(--theme-ink);border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .partner-page .admin-list article,:root[data-theme] .partner-page .dashboard-grid>.dashboard-card+section{border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .admin-page .admin-form input,:root[data-theme] .admin-page .admin-form textarea,:root[data-theme] .admin-page .admin-form select{border-color:var(--theme-deep-mid)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .admin-page .dashboard-card .eyebrow,:root[data-theme] .admin-page .admin-main>.eyebrow{color:var(--theme-highlight)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-page{--auth-accent:var(--theme-accent);--auth-ring:color-mix(in srgb,var(--theme-accent) 22%,transparent);background:var(--theme-canvas);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-card{background:var(--theme-panel);border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-form-heading h1,:root[data-theme] .auth-form .field{color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-form-heading p,:root[data-theme] .auth-form .auth-partner-link{color:var(--theme-muted)!important}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-form .field input{border-color:var(--theme-line);color:var(--theme-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-form .auth-tabs{background:var(--theme-alt);border-color:var(--theme-line)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-form .auth-tabs button.active{border-color:var(--theme-line);box-shadow:inset 0 -2px var(--theme-accent),0 1px 2px #11182712,0 2px 5px #1118270c}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-submit{background:var(--theme-deep);border-color:var(--theme-deep);color:var(--theme-deep-ink)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-submit:hover{background:var(--theme-deep-mid)}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-form .auth-partner-link button{color:var(--theme-accent)}
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .detail-page,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .payment-page,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .account-page-shell,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .partner-page,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-page{background-image:none}
+/* Continues the current style declaration or selector. */
 :root[data-theme] .nav-cta,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .auth-submit,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-primary,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-partner-cta>a,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .seats-page .summary-card,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .admin-page .dashboard-card,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .landing-page .landing-primary{background-image:none}
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media(prefers-reduced-motion:reduce){.reserveit-nav{transition:none}}
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-hero {
+  /* Sets the min-height style property for this rule. */
   min-height: 0;
+  /* Sets the padding style property for this rule. */
   padding: clamp(32px, 4vw, 48px) max(6vw, 32px);
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  /* Sets the gap style property for this rule. */
   gap: clamp(36px, 6vw, 76px);
+  /* Sets the background style property for this rule. */
   background: var(--theme-canvas);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-hero::after {
+  /* Sets the content style property for this rule. */
   content: none;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-kicker {
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-kicker i {
+  /* Sets the background style property for this rule. */
   background: var(--theme-accent);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: none;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-overline {
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-hero h1 {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 16px;
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the font-size style property for this rule. */
   font-size: clamp(38px, 4vw, 50px);
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.15;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -0.045em;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-hero h1 em {
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+  /* Sets the font-style style property for this rule. */
   font-style: normal;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-lede {
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-primary {
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-deep);
+  /* Sets the background-image style property for this rule. */
   background-image: none;
+  /* Sets the color style property for this rule. */
   color: var(--theme-deep-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-primary span {
+  /* Sets the color style property for this rule. */
   color: var(--theme-highlight);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card {
+  /* Sets the width style property for this rule. */
   width: min(100%, 430px);
+  /* Sets the justify-self style property for this rule. */
   justify-self: end;
+  /* Sets the transform style property for this rule. */
   transform: none;
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--theme-line);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 12px;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 16px 38px color-mix(in srgb, var(--theme-ink) 9%, transparent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card::after {
+  /* Sets the content style property for this rule. */
   content: none;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-route-card > span,
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card > small {
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card > div b {
+  /* Sets the width style property for this rule. */
   width: 28px;
+  /* Sets the height style property for this rule. */
   height: 28px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 7px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-soft);
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card > div p {
+  /* Sets the font-size style property for this rule. */
   font-size: 16px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 500;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card > div {
+  /* Sets the min-height style property for this rule. */
   min-height: 60px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-route-card > div i {
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-section-heading h2,
+/* Continues the current style declaration or selector. */
 :root[data-theme] .how-detail-v2 .how-checkout-heading h2,
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-checkout-list h3 {
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-step {
+  /* Sets the min-height style property for this rule. */
   min-height: 220px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-step-number {
+  /* Sets the width style property for this rule. */
   width: 32px;
+  /* Sets the height style property for this rule. */
   height: 32px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 9px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-soft);
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+  /* Sets the font-size style property for this rule. */
   font-size: 11px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-step-title {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 24px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-step-title h3 {
+  /* Sets the margin style property for this rule. */
   margin: 0 0 10px;
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the font-size style property for this rule. */
   font-size: 24px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-step-body p {
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-partner-cta > a {
+  /* Sets the min-width style property for this rule. */
   min-width: 190px;
+  /* Sets the min-height style property for this rule. */
   min-height: 48px;
+  /* Sets the padding style property for this rule. */
   padding: 0 18px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 8px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-deep);
+  /* Sets the background-image style property for this rule. */
   background-image: none;
+  /* Sets the color style property for this rule. */
   color: var(--theme-deep-ink);
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 :root[data-theme] .how-detail-v2 .how-partner-cta > a span {
+  /* Sets the color style property for this rule. */
   color: var(--theme-highlight);
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 800px) {
+  /* Begins the style rule for this selector. */
   :root[data-theme] .how-detail-v2 .how-hero {
+    /* Sets the min-height style property for this rule. */
     min-height: 0;
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+    /* Sets the gap style property for this rule. */
     gap: 32px;
+    /* Sets the padding style property for this rule. */
     padding: 42px 24px 48px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   :root[data-theme] .how-detail-v2 .how-route-card {
+    /* Sets the width style property for this rule. */
     width: min(100%, 480px);
+    /* Sets the justify-self style property for this rule. */
     justify-self: start;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }

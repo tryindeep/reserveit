@@ -1,10 +1,17 @@
+// Declares the Prisma generator client and opens its configuration block.
 generator client {
+  // Sets the provider option for this Prisma configuration.
   provider = "prisma-client"
+  // Sets the output option for this Prisma configuration.
   output   = "../generated/prisma"
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma datasource db and opens its configuration block.
 datasource db {
+  // Sets the provider option for this Prisma configuration.
   provider = "postgresql"
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -13,33 +20,55 @@ datasource db {
 // ======================================================
 //
 
+// Declares the Prisma enum UserRole and opens its configuration block.
 enum UserRole {
+  // Adds SYSTEM_ADMIN as an allowed value in this Prisma enum.
   SYSTEM_ADMIN
+  // Adds CLIENT as an allowed value in this Prisma enum.
   CLIENT
+  // Adds CUSTOMER as an allowed value in this Prisma enum.
   CUSTOMER
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma enum ClientStatus and opens its configuration block.
 enum ClientStatus {
+  // Adds PENDING as an allowed value in this Prisma enum.
   PENDING
+  // Adds APPROVED as an allowed value in this Prisma enum.
   APPROVED
+  // Adds REJECTED as an allowed value in this Prisma enum.
   REJECTED
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model User and opens its configuration block.
 model User {
+  // Declares the id field with Prisma type String and its schema attributes.
   id           String   @id @default(cuid())
+  // Declares the email field with Prisma type String and its schema attributes.
   email        String   @unique
+  // Declares the passwordHash field with Prisma type String and its schema attributes.
   passwordHash String
+  // Declares the name field with Prisma type String and its schema attributes.
   name         String
+  // Declares the phone field with Prisma type String and its schema attributes.
   phone        String?
+  // Declares the role field with Prisma type UserRole and its schema attributes.
   role         UserRole @default(CUSTOMER)
 
   // Relations
+  // Declares the ClientProfile field or option in the current structure.
   ClientProfile Client?
+  // Declares the bookings field or option in the current structure.
   bookings      Booking[]
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -48,24 +77,37 @@ model User {
 // ======================================================
 //
 
+// Declares the Prisma model Client and opens its configuration block.
 model Client {
+  // Declares the id field with Prisma type String and its schema attributes.
   id     String @id @default(cuid())
+  // Declares the userId field with Prisma type String and its schema attributes.
   userId String @unique
 
+  // Declares the businessName field with Prisma type String and its schema attributes.
   businessName String
+  // Declares the status field with Prisma type ClientStatus and its schema attributes.
   status       ClientStatus @default(PENDING)
 
+  // Declares the approvedBy field with Prisma type String and its schema attributes.
   approvedBy      String?
+  // Declares the approvedAt field with Prisma type DateTime and its schema attributes.
   approvedAt      DateTime?
+  // Declares the rejectionReason field with Prisma type String and its schema attributes.
   rejectionReason String?
 
   // Relations
+  // Declares the user field or option in the current structure.
   user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Declares the theaters field or option in the current structure.
   theaters Theater[]
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -74,34 +116,57 @@ model Client {
 // ======================================================
 //
 
+// Declares the Prisma enum ReleaseStatus and opens its configuration block.
 enum ReleaseStatus {
+  // Adds RELEASED as an allowed value in this Prisma enum.
   RELEASED
+  // Adds UPCOMING as an allowed value in this Prisma enum.
   UPCOMING
+  // Adds CANCELLED as an allowed value in this Prisma enum.
   CANCELLED
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model Movie and opens its configuration block.
 model Movie {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the name field with Prisma type String and its schema attributes.
   name          String
+  // Declares the description field with Prisma type String and its schema attributes.
   description   String
+  // Declares the casts field with Prisma type String and its schema attributes.
   casts         String[]
+  // Declares the director field with Prisma type String and its schema attributes.
   director      String
+  // Declares the trailerUrl field with Prisma type String and its schema attributes.
   trailerUrl    String
+  // Declares the posterUrl field with Prisma type String and its schema attributes.
   posterUrl     String?
+  // Declares the backdropUrl field with Prisma type String and its schema attributes.
   backdropUrl   String?
+  // Declares the language field with Prisma type String and its schema attributes.
   language      String        @default("English")
+  // Declares the releaseDate field with Prisma type DateTime and its schema attributes.
   releaseDate   DateTime
+  // Declares the releaseStatus field with Prisma type ReleaseStatus and its schema attributes.
   releaseStatus ReleaseStatus @default(RELEASED)
 
   // Relations
+  // Declares the theaterMovies field or option in the current structure.
   theaterMovies TheaterMovie[]
+  // Declares the showtimes field or option in the current structure.
   showtimes     Showtime[]
+  // Declares the durationMins field with Prisma type Int and its schema attributes.
   durationMins  Int?
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -110,36 +175,57 @@ model Movie {
 // ======================================================
 //
 
+// Declares the Prisma model Theater and opens its configuration block.
 model Theater {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the name field with Prisma type String and its schema attributes.
   name        String
+  // Declares the description field with Prisma type String and its schema attributes.
   description String?
 
+  // Declares the city field with Prisma type String and its schema attributes.
   city    String
+  // Declares the address field with Prisma type String and its schema attributes.
   address String
+  // Declares the state field with Prisma type String and its schema attributes.
   state   String?
+  // Declares the pincode field with Prisma type String and its schema attributes.
   pincode String?
 
+  // Declares the latitude field with Prisma type Float and its schema attributes.
   latitude  Float?
+  // Declares the longitude field with Prisma type Float and its schema attributes.
   longitude Float?
 
+  // Declares the totalScreens field with Prisma type Int and its schema attributes.
   totalScreens Int      @default(1)
+  // Declares the amenities field with Prisma type String and its schema attributes.
   amenities    String[]
+  // Declares the isActive field with Prisma type Boolean and its schema attributes.
   isActive     Boolean  @default(true)
 
+  // Declares the clientId field with Prisma type String and its schema attributes.
   clientId String
 
   // Relations
+  // Declares the client field or option in the current structure.
   client        Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  // Declares the theaterMovies field or option in the current structure.
   theaterMovies TheaterMovie[]
+  // Declares the screens field or option in the current structure.
   screens       Screen[]
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
 
+  // Declares a model-level constraint or index: @@index([clientId]).
   @@index([clientId])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -148,19 +234,28 @@ model Theater {
 // ======================================================
 //
 
+// Declares the Prisma model TheaterMovie and opens its configuration block.
 model TheaterMovie {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the theaterId field with Prisma type String and its schema attributes.
   theaterId String
+  // Declares the movieId field with Prisma type String and its schema attributes.
   movieId   String
 
   // Relations
+  // Declares the theater field or option in the current structure.
   theater Theater @relation(fields: [theaterId], references: [id], onDelete: Cascade)
+  // Declares the movie field or option in the current structure.
   movie   Movie   @relation(fields: [movieId], references: [id], onDelete: Cascade)
 
+  // Declares the addedAt field with Prisma type DateTime and its schema attributes.
   addedAt DateTime @default(now())
 
+  // Declares a model-level constraint or index: @@unique([theaterId, movieId]).
   @@unique([theaterId, movieId])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -169,33 +264,53 @@ model TheaterMovie {
 // ======================================================
 //
 
+// Declares the Prisma enum ScreenType and opens its configuration block.
 enum ScreenType {
+  // Adds STANDARD as an allowed value in this Prisma enum.
   STANDARD
+  // Adds IMAX as an allowed value in this Prisma enum.
   IMAX
+  // Adds FOUR_DX as an allowed value in this Prisma enum.
   FOUR_DX
+  // Adds GOLD_CLASS as an allowed value in this Prisma enum.
   GOLD_CLASS
+  // Adds RECLINER as an allowed value in this Prisma enum.
   RECLINER
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model Screen and opens its configuration block.
 model Screen {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the name field with Prisma type String and its schema attributes.
   name       String
+  // Declares the totalSeats field with Prisma type Int and its schema attributes.
   totalSeats Int
+  // Declares the screenType field with Prisma type ScreenType and its schema attributes.
   screenType ScreenType @default(STANDARD)
 
+  // Declares the theaterId field with Prisma type String and its schema attributes.
   theaterId String
 
   // Relations
+  // Declares the theater field or option in the current structure.
   theater   Theater    @relation(fields: [theaterId], references: [id], onDelete: Cascade)
+  // Declares the showtimes field or option in the current structure.
   showtimes Showtime[]
+  // Declares the seats field or option in the current structure.
   seats     Seat[]
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
 
+  // Declares a model-level constraint or index: @@unique([theaterId, name]).
   @@unique([theaterId, name])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -207,32 +322,51 @@ model Screen {
 // ======================================================
 //
 
+// Declares the Prisma enum SeatType and opens its configuration block.
 enum SeatType {
+  // Adds STANDARD as an allowed value in this Prisma enum.
   STANDARD
+  // Adds PREMIUM as an allowed value in this Prisma enum.
   PREMIUM
+  // Adds RECLINER as an allowed value in this Prisma enum.
   RECLINER
+  // Adds VIP as an allowed value in this Prisma enum.
   VIP
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model Seat and opens its configuration block.
 model Seat {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the screenId field with Prisma type String and its schema attributes.
   screenId String
+  // Declares the row field with Prisma type String and its schema attributes.
   row      String // e.g. "A", "B", "C"
+  // Declares the number field with Prisma type Int and its schema attributes.
   number   Int // e.g. 1, 2, 3
+  // Declares the seatType field with Prisma type SeatType and its schema attributes.
   seatType SeatType @default(STANDARD)
 
   // Relations
+  // Declares the screen field or option in the current structure.
   screen        Screen         @relation(fields: [screenId], references: [id], onDelete: Cascade)
+  // Declares the bookingSeats field or option in the current structure.
   bookingSeats  BookingSeat[]
+  // Declares the showtimeSeats field or option in the current structure.
   showtimeSeats ShowtimeSeat[]
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
 
   // No two seats in the same screen can share the same row+number
+  // Declares a model-level constraint or index: @@unique([screenId, row, number]).
   @@unique([screenId, row, number])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -241,31 +375,46 @@ model Seat {
 // ======================================================
 //
 
+// Declares the Prisma model Showtime and opens its configuration block.
 model Showtime {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the movieId field with Prisma type String and its schema attributes.
   movieId  String
+  // Declares the screenId field with Prisma type String and its schema attributes.
   screenId String
 
+  // Declares the startTime field with Prisma type DateTime and its schema attributes.
   startTime DateTime
+  // Declares the endTime field with Prisma type DateTime and its schema attributes.
   endTime   DateTime
 
   // Base price for this showtime. Actual seat price can be
   // overridden per seat-type via ShowtimeSeat.price below.
+  // Declares the price field with Prisma type Float and its schema attributes.
   price Float
 
   // Relations
+  // Declares the movie field or option in the current structure.
   movie         Movie          @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  // Declares the screen field or option in the current structure.
   screen        Screen         @relation(fields: [screenId], references: [id], onDelete: Cascade)
+  // Declares the bookings field or option in the current structure.
   bookings      Booking[]
+  // Declares the showtimeSeats field or option in the current structure.
   showtimeSeats ShowtimeSeat[]
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
 
   // Prevents double-booking the same screen at the same start time
+  // Declares a model-level constraint or index: @@unique([screenId, startTime]).
   @@unique([screenId, startTime])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -279,33 +428,51 @@ model Showtime {
 // ======================================================
 //
 
+// Declares the Prisma enum ShowtimeSeatStatus and opens its configuration block.
 enum ShowtimeSeatStatus {
+  // Adds AVAILABLE as an allowed value in this Prisma enum.
   AVAILABLE
+  // Adds the next value or expression to the surrounding configuration.
   LOCKED // temporarily held (e.g. Redis lock mirrored here, or during checkout)
+  // Adds BOOKED as an allowed value in this Prisma enum.
   BOOKED
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model ShowtimeSeat and opens its configuration block.
 model ShowtimeSeat {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the showtimeId field with Prisma type String and its schema attributes.
   showtimeId String
+  // Declares the seatId field with Prisma type String and its schema attributes.
   seatId     String
 
+  // Declares the price field with Prisma type Float and its schema attributes.
   price  Float // price for this seat at this showtime (based on seatType tier)
+  // Declares the status field with Prisma type ShowtimeSeatStatus and its schema attributes.
   status ShowtimeSeatStatus @default(AVAILABLE)
 
   // Relations
+  // Declares the showtime field or option in the current structure.
   showtime    Showtime     @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+  // Declares the seat field or option in the current structure.
   seat        Seat         @relation(fields: [seatId], references: [id], onDelete: Cascade)
+  // Declares the bookingSeat field or option in the current structure.
   bookingSeat BookingSeat?
 
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
 
   // One row per seat per showtime — this is the row you lock/update
   // when a customer selects a seat for that specific showtime.
+  // Declares a model-level constraint or index: @@unique([showtimeId, seatId]).
   @@unique([showtimeId, seatId])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -316,35 +483,57 @@ model ShowtimeSeat {
 // ======================================================
 //
 
+// Declares the Prisma enum BookingStatus and opens its configuration block.
 enum BookingStatus {
+  // Adds the next value or expression to the surrounding configuration.
   PENDING // created, awaiting payment / confirmation
+  // Adds the next value or expression to the surrounding configuration.
   CONFIRMED // payment succeeded, seats are locked in
+  // Adds the next value or expression to the surrounding configuration.
   CANCELLED // user or system cancelled
+  // Adds the next value or expression to the surrounding configuration.
   EXPIRED // PENDING booking that timed out (seat lock released)
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model Booking and opens its configuration block.
 model Booking {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the userId field with Prisma type String and its schema attributes.
   userId     String
+  // Declares the showtimeId field with Prisma type String and its schema attributes.
   showtimeId String
 
+  // Declares the status field with Prisma type BookingStatus and its schema attributes.
   status      BookingStatus @default(PENDING)
+  // Declares the totalAmount field with Prisma type Float and its schema attributes.
   totalAmount Float
 
   // Relations
+  // Declares the user field or option in the current structure.
   user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Declares the showtime field or option in the current structure.
   showtime     Showtime      @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+  // Declares the bookingSeats field or option in the current structure.
   bookingSeats BookingSeat[]
-  payment      Payment? 
+  // Declares the payment field or option in the current structure.
+  payment      Payment?
 
+  // Declares the expiresAt field with Prisma type DateTime and its schema attributes.
   expiresAt DateTime
   // Timestamps
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt DateTime @updatedAt
 
+  // Declares a model-level constraint or index: @@index([userId]).
   @@index([userId])
+  // Declares a model-level constraint or index: @@index([showtimeId]).
   @@index([showtimeId])
+// Closes the current block, expression, or collection.
 }
 
 //
@@ -358,39 +547,66 @@ model Booking {
 // ======================================================
 //
 
+// Declares the Prisma model BookingSeat and opens its configuration block.
 model BookingSeat {
+  // Declares the id field with Prisma type String and its schema attributes.
   id String @id @default(cuid())
 
+  // Declares the bookingId field with Prisma type String and its schema attributes.
   bookingId      String
+  // Declares the showtimeSeatId field with Prisma type String and its schema attributes.
   showtimeSeatId String @unique
+  // Declares the seatId field with Prisma type String and its schema attributes.
   seatId         String
 
   // Relations
+  // Declares the booking field or option in the current structure.
   booking      Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  // Declares the showtimeSeat field or option in the current structure.
   showtimeSeat ShowtimeSeat @relation(fields: [showtimeSeatId], references: [id], onDelete: Cascade)
+  // Declares the seat field or option in the current structure.
   seat         Seat         @relation(fields: [seatId], references: [id])
 
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt DateTime @default(now())
+// Closes the current block, expression, or collection.
 }
 
 
+// Declares the Prisma enum PaymentStatus and opens its configuration block.
 enum PaymentStatus {
+  // Adds CREATED as an allowed value in this Prisma enum.
   CREATED
+  // Adds PAID as an allowed value in this Prisma enum.
   PAID
+  // Adds FAILED as an allowed value in this Prisma enum.
   FAILED
+  // Adds REFUNDED as an allowed value in this Prisma enum.
   REFUNDED
+// Closes the current block, expression, or collection.
 }
 
+// Declares the Prisma model Payment and opens its configuration block.
 model Payment {
+  // Declares the id field with Prisma type String and its schema attributes.
   id                String        @id @default(cuid())
+  // Declares the bookingId field with Prisma type String and its schema attributes.
   bookingId         String        @unique
+  // Declares the razorpayOrderId field with Prisma type String and its schema attributes.
   razorpayOrderId   String        @unique
+  // Declares the razorpayPaymentId field with Prisma type String and its schema attributes.
   razorpayPaymentId String?
+  // Declares the status field with Prisma type PaymentStatus and its schema attributes.
   status            PaymentStatus @default(CREATED)
+  // Declares the amount field with Prisma type Float and its schema attributes.
   amount            Float
 
+  // Declares the booking field or option in the current structure.
   booking           Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 
+  // Declares the createdAt field with Prisma type DateTime and its schema attributes.
   createdAt         DateTime      @default(now())
+  // Declares the updatedAt field with Prisma type DateTime and its schema attributes.
   updatedAt         DateTime      @updatedAt
+// Closes the current block, expression, or collection.
 }

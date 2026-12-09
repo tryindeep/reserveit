@@ -1,607 +1,1126 @@
+/* Begins the style rule for this selector. */
 .movie-browser-page .reserveit-nav-shell {
+  /* Sets the max-width style property for this rule. */
   max-width: 1440px;
+  /* Sets the padding style property for this rule. */
   padding: 14px clamp(18px, 4vw, 56px) 0;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .reserveit-nav {
+  /* Sets the height style property for this rule. */
   height: 58px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 12px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-carousel {
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the isolation style property for this rule. */
   isolation: isolate;
+  /* Sets the min-height style property for this rule. */
   min-height: 412px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 16px;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the background style property for this rule. */
   background: var(--theme-panel);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-backdrop {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the z-index style property for this rule. */
   z-index: -2;
+  /* Sets the inset style property for this rule. */
   inset: -18px;
+  /* Sets the background-position style property for this rule. */
   background-position: center 38%;
+  /* Sets the background-size style property for this rule. */
   background-size: cover;
+  /* Sets the filter style property for this rule. */
   filter: blur(12px) saturate(0.8);
+  /* Sets the opacity style property for this rule. */
   opacity: 0.48;
+  /* Sets the transform style property for this rule. */
   transform: scale(1.06);
+  /* Sets the animation style property for this rule. */
   animation: featured-backdrop-in 0.8s ease both;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-carousel::after {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the z-index style property for this rule. */
   z-index: -1;
+  /* Sets the inset style property for this rule. */
   inset: 0;
+  /* Sets the background style property for this rule. */
   background:
+    /* Continues the current style declaration or selector. */
     linear-gradient(
+      /* Continues the current style declaration or selector. */
       90deg,
+      /* Continues the current style declaration or selector. */
       color-mix(in srgb, var(--theme-panel) 96%, transparent) 0%,
+      /* Continues the current style declaration or selector. */
       color-mix(in srgb, var(--theme-panel) 88%, transparent) 48%,
+      /* Continues the current style declaration or selector. */
       color-mix(in srgb, var(--theme-panel) 30%, transparent) 100%
+    /* Continues the current style declaration or selector. */
     ),
+    /* Continues the current style declaration or selector. */
     linear-gradient(
+      /* Continues the current style declaration or selector. */
       0deg,
+      /* Continues the current style declaration or selector. */
       color-mix(in srgb, var(--theme-panel) 90%, transparent),
+      /* Continues the current style declaration or selector. */
       transparent 76%
+    /* Continues the current style declaration or selector. */
     );
+  /* Sets the content style property for this rule. */
   content: "";
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-content {
+  /* Sets the width style property for this rule. */
   width: min(590px, 56%);
+  /* Sets the margin-left style property for this rule. */
   margin-left: clamp(32px, 15.8vw, 230px);
+  /* Sets the padding style property for this rule. */
   padding: 46px 0 54px;
+  /* Sets the animation style property for this rule. */
   animation: featured-copy-in 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-eyebrow {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 9px;
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     600 10px/1.3 "Poppins",
+    /* Continues the current style declaration or selector. */
     monospace;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: 0.14em;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-eyebrow i {
+  /* Sets the width style property for this rule. */
   width: 7px;
+  /* Sets the height style property for this rule. */
   height: 7px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: var(--theme-accent);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 0 12px color-mix(in srgb, var(--theme-accent) 70%, transparent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-content h1 {
+  /* Sets the max-width style property for this rule. */
   max-width: 600px;
+  /* Sets the margin style property for this rule. */
   margin: 20px 0 10px;
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     600 clamp(32px, 4vw, 52px)/1.04 "Poppins",
+    /* Continues the current style declaration or selector. */
     Georgia, serif;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -0.035em;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-meta {
+  /* Sets the margin style property for this rule. */
   margin: 0;
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 15px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 650;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-description {
+  /* Sets the max-width style property for this rule. */
   max-width: 500px;
+  /* Sets the margin style property for this rule. */
   margin: 15px 0 23px;
+  /* Sets the color style property for this rule. */
   color: color-mix(in srgb, var(--theme-ink) 82%, transparent);
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.65;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-book-button {
+  /* Sets the min-height style property for this rule. */
   min-height: 46px;
+  /* Sets the padding style property for this rule. */
   padding: 0 18px;
+  /* Sets the display style property for this rule. */
   display: inline-flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 23px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 10px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-deep);
+  /* Sets the color style property for this rule. */
   color: var(--theme-deep-ink);
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     transform 0.2s ease,
+    /* Continues the current style declaration or selector. */
     box-shadow 0.2s ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-book-button:hover {
+  /* Sets the transform style property for this rule. */
   transform: translateY(-2px);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 9px 22px color-mix(in srgb, var(--theme-deep) 24%, transparent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-carousel {
+  /* Sets the top style property for this rule. */
   top: 50%;
+  /* Sets the right style property for this rule. */
   right: clamp(46px, 15vw, 220px);
+  /* Sets the width style property for this rule. */
   width: clamp(190px, 19vw, 250px);
+  /* Sets the transform style property for this rule. */
   transform: translateY(-48%);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-card {
+  /* Sets the border style property for this rule. */
   border: 1px solid color-mix(in srgb, var(--theme-panel) 45%, transparent);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 14px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-deep);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 20px 38px #10171435;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-card img {
+  /* Sets the filter style property for this rule. */
   filter: saturate(0.9);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-shade {
+  /* Sets the background style property for this rule. */
   background: linear-gradient(180deg, #10191608 38%, #101916e8 100%);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-copy > span {
+  /* Sets the color style property for this rule. */
   color: var(--theme-highlight);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-arrow {
+  /* Sets the color style property for this rule. */
   color: white;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-controls {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the right style property for this rule. */
   right: clamp(20px, 4vw, 58px);
+  /* Sets the bottom style property for this rule. */
   bottom: 17px;
+  /* Sets the left style property for this rule. */
   left: clamp(20px, 4vw, 58px);
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the justify-content style property for this rule. */
   justify-content: space-between;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-arrow {
+  /* Sets the width style property for this rule. */
   width: 34px;
+  /* Sets the height style property for this rule. */
   height: 34px;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the place-items style property for this rule. */
   place-items: center;
+  /* Sets the border style property for this rule. */
   border: 1px solid color-mix(in srgb, var(--theme-ink) 20%, transparent);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: color-mix(in srgb, var(--theme-panel) 82%, transparent);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     transform 0.2s ease,
+    /* Continues the current style declaration or selector. */
     background 0.2s ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-arrow:hover {
+  /* Sets the transform style property for this rule. */
   transform: scale(1.08);
+  /* Sets the background style property for this rule. */
   background: var(--theme-panel);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-arrow span {
+  /* Sets the margin-top style property for this rule. */
   margin-top: -3px;
+  /* Sets the font-size style property for this rule. */
   font-size: 25px;
+  /* Sets the line-height style property for this rule. */
   line-height: 1;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-dots {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the left style property for this rule. */
   left: 50%;
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 7px;
+  /* Sets the transform style property for this rule. */
   transform: translateX(-50%);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-dots button {
+  /* Sets the width style property for this rule. */
   width: 7px;
+  /* Sets the height style property for this rule. */
   height: 7px;
+  /* Sets the padding style property for this rule. */
   padding: 0;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 50%;
+  /* Sets the background style property for this rule. */
   background: color-mix(in srgb, var(--theme-ink) 25%, transparent);
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     width 0.2s ease,
+    /* Continues the current style declaration or selector. */
     border-radius 0.2s ease,
+    /* Continues the current style declaration or selector. */
     background 0.2s ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .featured-dots button.active {
+  /* Sets the width style property for this rule. */
   width: 22px;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 6px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-accent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-section {
+  /* Sets the max-width style property for this rule. */
   max-width: 1200px;
+  /* Sets the padding style property for this rule. */
   padding: 48px 24px 76px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-heading {
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-heading h1 {
+  /* Sets the margin style property for this rule. */
   margin: 8px 0 0;
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the font style property for this rule. */
   font:
+    /* Continues the current style declaration or selector. */
     750 clamp(26px, 3vw, 34px)/1.1 "Poppins",
+    /* Continues the current style declaration or selector. */
     sans-serif;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -0.045em;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-search {
+  /* Sets the width style property for this rule. */
   width: min(330px, 42%);
+  /* Sets the height style property for this rule. */
   height: 42px;
+  /* Sets the padding style property for this rule. */
   padding: 0 13px;
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--theme-line);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 24px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-panel);
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-search:focus-within {
+  /* Sets the border-color style property for this rule. */
   border-color: var(--theme-accent);
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 15%, transparent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-search input {
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .movie-filter-bar,
+/* Begins the style rule for this selector. */
 .movie-language-filters {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 8px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-filter-bar {
+  /* Sets the margin-top style property for this rule. */
   margin-top: 22px;
+  /* Sets the overflow-x style property for this rule. */
   overflow-x: auto;
+  /* Sets the scrollbar-width style property for this rule. */
   scrollbar-width: none;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-filter-bar::-webkit-scrollbar {
+  /* Sets the display style property for this rule. */
   display: none;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-filter-bar button {
+  /* Sets the min-height style property for this rule. */
   min-height: 38px;
+  /* Sets the padding style property for this rule. */
   padding: 0 15px;
+  /* Sets the flex style property for this rule. */
   flex: 0 0 auto;
+  /* Sets the border style property for this rule. */
   border: 0;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 999px;
+  /* Sets the background style property for this rule. */
   background: transparent;
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+  /* Sets the cursor style property for this rule. */
   cursor: pointer;
+  /* Sets the font-size style property for this rule. */
   font-size: 12px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     background 0.18s ease,
+    /* Continues the current style declaration or selector. */
     color 0.18s ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-filter-bar button:hover {
+  /* Sets the background style property for this rule. */
   background: var(--theme-alt);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-filter-bar button.active {
+  /* Sets the background style property for this rule. */
   background: var(--theme-soft);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-filter-divider {
+  /* Sets the width style property for this rule. */
   width: 1px;
+  /* Sets the height style property for this rule. */
   height: 21px;
+  /* Sets the margin style property for this rule. */
   margin: 0 4px;
+  /* Sets the flex style property for this rule. */
   flex: 0 0 auto;
+  /* Sets the background style property for this rule. */
   background: var(--theme-line);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-language-filters {
+  /* Sets the flex style property for this rule. */
   flex: 0 0 auto;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-meta-line {
+  /* Sets the margin style property for this rule. */
   margin: 20px 0 15px;
+  /* Sets the padding style property for this rule. */
   padding: 10px 0;
+  /* Sets the border-color style property for this rule. */
   border-color: var(--theme-line);
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-grid {
+  /* Sets the grid-template-columns style property for this rule. */
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* Sets the gap style property for this rule. */
   gap: 19px 14px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-card {
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the border style property for this rule. */
   border: 1px solid var(--theme-line);
+  /* Sets the border-radius style property for this rule. */
   border-radius: 13px;
+  /* Sets the background style property for this rule. */
   background: var(--theme-panel);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     transform 0.22s ease,
+    /* Continues the current style declaration or selector. */
     border-color 0.22s ease,
+    /* Continues the current style declaration or selector. */
     box-shadow 0.22s ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-card:hover {
+  /* Sets the transform style property for this rule. */
   transform: translateY(-4px);
+  /* Sets the border-color style property for this rule. */
   border-color: color-mix(in srgb, var(--theme-accent) 50%, var(--theme-line));
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 0 12px 25px color-mix(in srgb, var(--theme-ink) 12%, transparent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-poster {
+  /* Sets the aspect-ratio style property for this rule. */
   aspect-ratio: 0.69;
+  /* Sets the background style property for this rule. */
   background: var(--theme-alt);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-poster img {
+  /* Sets the filter style property for this rule. */
   filter: saturate(0.88);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-card-copy {
+  /* Sets the min-height style property for this rule. */
   min-height: 70px;
+  /* Sets the padding style property for this rule. */
   padding: 11px 11px 12px;
+  /* Sets the align-items style property for this rule. */
   align-items: flex-start;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-card-copy h3 {
+  /* Sets the display style property for this rule. */
   display: -webkit-box;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+  /* Sets the font-family style property for this rule. */
   font-family: "Poppins", sans-serif;
+  /* Sets the font-size style property for this rule. */
   font-size: 13px;
+  /* Sets the font-weight style property for this rule. */
   font-weight: 600;
+  /* Sets the line-height style property for this rule. */
   line-height: 1.35;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: -0.015em;
+  /* Sets the -webkit-box-orient style property for this rule. */
   -webkit-box-orient: vertical;
+  /* Sets the -webkit-line-clamp style property for this rule. */
   -webkit-line-clamp: 2;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-card-copy p {
+  /* Sets the color style property for this rule. */
   color: var(--theme-muted);
+  /* Sets the font-size style property for this rule. */
   font-size: 9px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .film-card-arrow {
+  /* Sets the flex style property for this rule. */
   flex: 0 0 auto;
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .landing-error button {
+  /* Sets the min-height style property for this rule. */
   min-height: 36px;
+  /* Sets the padding style property for this rule. */
   padding: 0 10px;
+  /* Sets the border style property for this rule. */
   border: 0;
+  /* Sets the border-radius style property for this rule. */
   border-radius: 6px;
+  /* Sets the background style property for this rule. */
   background: transparent;
+  /* Sets the color style property for this rule. */
   color: var(--theme-accent);
+  /* Sets the font-weight style property for this rule. */
   font-weight: 700;
+  /* Sets the transition style property for this rule. */
   transition:
+    /* Continues the current style declaration or selector. */
     background 0.18s ease,
+    /* Continues the current style declaration or selector. */
     color 0.18s ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .movie-browser-page .landing-error button:hover {
+  /* Sets the background style property for this rule. */
   background: color-mix(in srgb, var(--theme-accent) 12%, transparent);
+  /* Sets the color style property for this rule. */
   color: var(--theme-ink);
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes featured-backdrop-in {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: scale(1.1);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 0.48;
+    /* Sets the transform style property for this rule. */
     transform: scale(1.06);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes featured-copy-in {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(12px);
+  /* Closes the current style rule or grouping. */
   }
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 1050px) {
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-content {
+    /* Sets the margin-left style property for this rule. */
     margin-left: 9vw;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-carousel {
+    /* Sets the right style property for this rule. */
     right: 9vw;
+    /* Sets the width style property for this rule. */
     width: 205px;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 720px) {
+  /* Begins the style rule for this selector. */
   .featured-carousel {
+    /* Sets the min-height style property for this rule. */
     min-height: 390px;
+    /* Sets the margin-top style property for this rule. */
     margin-top: 10px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-content {
+    /* Sets the width style property for this rule. */
     width: 62%;
+    /* Sets the margin-left style property for this rule. */
     margin-left: 23px;
+    /* Sets the padding style property for this rule. */
     padding: 30px 0 56px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-content h1 {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 15px;
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(25px, 6vw, 36px);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-meta {
+    /* Sets the font-size style property for this rule. */
     font-size: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-description {
+    /* Sets the display style property for this rule. */
     display: -webkit-box;
+    /* Sets the overflow style property for this rule. */
     overflow: hidden;
+    /* Sets the font-size style property for this rule. */
     font-size: 11px;
+    /* Sets the -webkit-box-orient style property for this rule. */
     -webkit-box-orient: vertical;
+    /* Sets the -webkit-line-clamp style property for this rule. */
     -webkit-line-clamp: 4;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-carousel {
+    /* Sets the top style property for this rule. */
     top: auto;
+    /* Sets the right style property for this rule. */
     right: 25px;
+    /* Sets the bottom style property for this rule. */
     bottom: 53px;
+    /* Sets the width style property for this rule. */
     width: 118px;
+    /* Sets the transform style property for this rule. */
     transform: none;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-card {
+    /* Sets the border-radius style property for this rule. */
     border-radius: 9px;
+    /* Sets the box-shadow style property for this rule. */
     box-shadow: 0 10px 22px #10171435;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-copy {
+    /* Sets the right style property for this rule. */
     right: 8px;
+    /* Sets the bottom style property for this rule. */
     bottom: 9px;
+    /* Sets the left style property for this rule. */
     left: 8px;
+    /* Sets the gap style property for this rule. */
     gap: 4px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .hero-movie-copy > span,
+  /* Begins the style rule for this selector. */
   .hero-movie-copy small {
+    /* Sets the font-size style property for this rule. */
     font-size: 6px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-copy strong {
+    /* Sets the font-size style property for this rule. */
     font-size: 13px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-arrow {
+    /* Sets the top style property for this rule. */
     top: 7px;
+    /* Sets the right style property for this rule. */
     right: 8px;
+    /* Sets the font-size style property for this rule. */
     font-size: 16px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-controls {
+    /* Sets the right style property for this rule. */
     right: 15px;
+    /* Sets the bottom style property for this rule. */
     bottom: 10px;
+    /* Sets the left style property for this rule. */
     left: 15px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-arrow {
+    /* Sets the width style property for this rule. */
     width: 29px;
+    /* Sets the height style property for this rule. */
     height: 29px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-section {
+    /* Sets the padding style property for this rule. */
     padding: 37px 18px 56px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-heading {
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-search {
+    /* Sets the width style property for this rule. */
     width: min(46%, 245px);
+    /* Sets the margin-top style property for this rule. */
     margin-top: 1px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-filter-bar {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 18px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Sets the gap style property for this rule. */
     gap: 14px 10px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-card-copy {
+    /* Sets the min-height style property for this rule. */
     min-height: 65px;
+    /* Sets the padding style property for this rule. */
     padding: 9px 8px;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 480px) {
+  /* Begins the style rule for this selector. */
   .movie-browser-page .reserveit-nav-shell {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 12px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-carousel {
+    /* Sets the min-height style property for this rule. */
     min-height: 355px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-content {
+    /* Sets the width style property for this rule. */
     width: 64%;
+    /* Sets the margin-left style property for this rule. */
     margin-left: 18px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-content h1 {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(23px, 6.5vw, 30px);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-description {
+    /* Sets the -webkit-line-clamp style property for this rule. */
     -webkit-line-clamp: 3;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-book-button {
+    /* Sets the min-height style property for this rule. */
     min-height: 39px;
+    /* Sets the padding style property for this rule. */
     padding: 0 12px;
+    /* Sets the gap style property for this rule. */
     gap: 12px;
+    /* Sets the font-size style property for this rule. */
     font-size: 10px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .hero-movie-carousel {
+    /* Sets the right style property for this rule. */
     right: 18px;
+    /* Sets the bottom style property for this rule. */
     bottom: 48px;
+    /* Sets the width style property for this rule. */
     width: 93px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-section {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 14px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 14px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-heading {
+    /* Sets the display style property for this rule. */
     display: grid;
+    /* Sets the gap style property for this rule. */
     gap: 14px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-search {
+    /* Sets the width style property for this rule. */
     width: 100%;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (prefers-reduced-motion: reduce) {
+  /* Continues the current style declaration or selector. */
   .featured-backdrop,
+  /* Begins the style rule for this selector. */
   .featured-content {
+    /* Sets the animation style property for this rule. */
     animation: none;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .featured-book-button,
+  /* Continues the current style declaration or selector. */
   .featured-arrow,
+  /* Continues the current style declaration or selector. */
   .featured-dots button,
+  /* Continues the current style declaration or selector. */
   .movie-filter-bar button,
+  /* Begins the style rule for this selector. */
   .movie-browser-page .film-card {
+    /* Sets the transition style property for this rule. */
     transition: none;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }

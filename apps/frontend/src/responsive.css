@@ -1,644 +1,1170 @@
 /* Final layout pass for phones and tablets. Keep page-level rules together so
    later visual theme changes do not reintroduce horizontal overflow. */
+/* Continues the current style declaration or selector. */
 img,
+/* Continues the current style declaration or selector. */
 svg,
+/* Begins the style rule for this selector. */
 video {
+  /* Sets the max-width style property for this rule. */
   max-width: 100%;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 body {
+  /* Sets the overflow-x style property for this rule. */
   overflow-x: hidden;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .app-shell,
+/* Continues the current style declaration or selector. */
 .landing-page,
+/* Continues the current style declaration or selector. */
 .how-page,
+/* Continues the current style declaration or selector. */
 .auth-page,
+/* Begins the style rule for this selector. */
 .account-page-shell {
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the min-width style property for this rule. */
   min-width: 0;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .page,
+/* Continues the current style declaration or selector. */
 .landing-page main,
+/* Begins the style rule for this selector. */
 .how-page main {
+  /* Sets the min-width style property for this rule. */
   min-width: 0;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .movie-card,
+/* Continues the current style declaration or selector. */
 .film-card,
+/* Continues the current style declaration or selector. */
 .dashboard-card,
+/* Continues the current style declaration or selector. */
 .booking-layout > *,
+/* Continues the current style declaration or selector. */
 .detail-page main > *,
+/* Begins the style rule for this selector. */
 .account-page > * {
+  /* Sets the min-width style property for this rule. */
   min-width: 0;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .film-card-copy h3,
+/* Continues the current style declaration or selector. */
 .theatre-showtime-heading b,
+/* Continues the current style declaration or selector. */
 .screening-summary b,
+/* Continues the current style declaration or selector. */
 .booking-history-item,
+/* Begins the style rule for this selector. */
 .confirmation-screening span {
+  /* Sets the overflow-wrap style property for this rule. */
   overflow-wrap: anywhere;
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 900px) {
+  /* Continues the current style declaration or selector. */
   .site-header,
+  /* Begins the style rule for this selector. */
   .page {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 24px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 24px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 6vw;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 6vw;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-ticket {
+    /* Sets the right style property for this rule. */
     right: 6vw;
+    /* Sets the width style property for this rule. */
     width: 220px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-grid,
+  /* Begins the style rule for this selector. */
   .movie-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .detail-hero {
+    /* Sets the padding style property for this rule. */
     padding: 34px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .theatre-showtimes {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .account-page-heading .title {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(42px, 7vw, 60px);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 640px) {
+  /* Continues the current style declaration or selector. */
   .page,
+  /* Begins the style rule for this selector. */
   .site-header {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 18px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 18px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .page {
+    /* Sets the padding-top style property for this rule. */
     padding-top: 26px;
+    /* Sets the padding-bottom style property for this rule. */
     padding-bottom: 48px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .title {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(34px, 10vw, 46px);
+    /* Sets the letter-spacing style property for this rule. */
     letter-spacing: -1px;
+    /* Sets the overflow-wrap style property for this rule. */
     overflow-wrap: anywhere;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .subtitle {
+    /* Sets the font-size style property for this rule. */
     font-size: 13px;
+    /* Sets the line-height style property for this rule. */
     line-height: 1.65;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero {
+    /* Sets the min-height style property for this rule. */
     min-height: 620px;
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+    /* Sets the padding style property for this rule. */
     padding: 105px 22px 220px;
+    /* Sets the background-position style property for this rule. */
     background-position: 62% center;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero h1 {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(45px, 13vw, 64px);
+    /* Sets the line-height style property for this rule. */
     line-height: 0.98;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-index {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 28px;
+    /* Sets the font-size style property for this rule. */
     font-size: 9px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-intro {
+    /* Sets the max-width style property for this rule. */
     max-width: 34ch;
+    /* Sets the font-size style property for this rule. */
     font-size: 14px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-actions {
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+    /* Sets the flex-direction style property for this rule. */
     flex-direction: column;
+    /* Sets the gap style property for this rule. */
     gap: 15px;
+    /* Sets the margin-top style property for this rule. */
     margin-top: 24px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-proof {
+    /* Sets the gap style property for this rule. */
     gap: 10px 16px;
+    /* Sets the margin-top style property for this rule. */
     margin-top: 30px;
+    /* Sets the font-size style property for this rule. */
     font-size: 8px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .featured-ticket {
+    /* Sets the right style property for this rule. */
     right: 26px;
+    /* Sets the bottom style property for this rule. */
     bottom: 28px;
+    /* Sets the width style property for this rule. */
     width: min(205px, 62vw);
+    /* Sets the padding style property for this rule. */
     padding: 13px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-section {
+    /* Sets the padding style property for this rule. */
     padding: 54px 18px 62px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-heading {
+    /* Sets the display style property for this rule. */
     display: grid;
+    /* Sets the gap style property for this rule. */
     gap: 18px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-heading h1 {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(36px, 10vw, 48px);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-search {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the margin style property for this rule. */
     margin: 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-meta-line {
+    /* Sets the margin-top style property for this rule. */
     margin-top: 28px;
+    /* Sets the font-size style property for this rule. */
     font-size: 8px;
+    /* Sets the letter-spacing style property for this rule. */
     letter-spacing: 0.08em;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-grid,
+  /* Begins the style rule for this selector. */
   .movie-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Sets the gap style property for this rule. */
     gap: 22px 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-card-copy {
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+    /* Sets the gap style property for this rule. */
     gap: 5px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-card-copy h3 {
+    /* Sets the font-size style property for this rule. */
     font-size: 12px;
+    /* Sets the line-height style property for this rule. */
     line-height: 1.35;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-card-copy p {
+    /* Sets the font-size style property for this rule. */
     font-size: 9px;
+    /* Sets the line-height style property for this rule. */
     line-height: 1.4;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .night-plan {
+    /* Sets the padding style property for this rule. */
     padding: 52px 20px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .night-steps {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: 1fr;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-footer {
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+    /* Sets the flex-direction style property for this rule. */
     flex-direction: column;
+    /* Sets the padding style property for this rule. */
     padding: 24px 20px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .detail-hero {
+    /* Sets the min-height style property for this rule. */
     min-height: 0;
+    /* Sets the padding style property for this rule. */
     padding: 25px 20px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .detail-hero .title {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(38px, 11vw, 54px);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .facts {
+    /* Sets the flex-wrap style property for this rule. */
     flex-wrap: wrap;
+    /* Sets the gap style property for this rule. */
     gap: 8px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .detail-copy {
+    /* Sets the font-size style property for this rule. */
     font-size: 13px;
+    /* Sets the line-height style property for this rule. */
     line-height: 1.65;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .showtime-panel {
+    /* Sets the padding style property for this rule. */
     padding: 22px 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .showtime-panel h2 {
+    /* Sets the font-size style property for this rule. */
     font-size: 26px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .theatre-showtime-group {
+    /* Sets the padding style property for this rule. */
     padding: 15px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .time-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .time {
+    /* Sets the min-width style property for this rule. */
     min-width: 0;
+    /* Sets the padding style property for this rule. */
     padding: 12px 10px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .detail-page .time span,
+  /* Begins the style rule for this selector. */
   .detail-page .time small {
+    /* Sets the overflow-wrap style property for this rule. */
     overflow-wrap: anywhere;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .screening-summary {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: 1fr;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .seats-page .screening-summary > div,
+  /* Begins the style rule for this selector. */
   .seats-page .screening-summary > div:nth-child(3) {
+    /* Sets the grid-column style property for this rule. */
     grid-column: auto;
+    /* Sets the padding style property for this rule. */
     padding: 10px 0 0;
+    /* Sets the border-top style property for this rule. */
     border-top: 1px solid #d8ded4;
+    /* Sets the border-left style property for this rule. */
     border-left: 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .screening-summary > div:first-child {
+    /* Sets the padding-top style property for this rule. */
     padding-top: 0;
+    /* Sets the border-top style property for this rule. */
     border-top: 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .booking-layout {
+    /* Sets the gap style property for this rule. */
     gap: 18px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .booking-layout > section {
+    /* Sets the padding style property for this rule. */
     padding: 18px 12px 22px;
+    /* Sets the overflow-x style property for this rule. */
     overflow-x: auto;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .seat-map {
+    /* Sets the width style property for this rule. */
     width: max-content;
+    /* Sets the max-width style property for this rule. */
     max-width: none;
+    /* Sets the min-width style property for this rule. */
     min-width: 100%;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .seat-row {
+    /* Sets the flex-wrap style property for this rule. */
     flex-wrap: nowrap;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .seat-prices {
+    /* Sets the flex-wrap style property for this rule. */
     flex-wrap: wrap;
+    /* Sets the gap style property for this rule. */
     gap: 8px 14px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .summary-card {
+    /* Sets the padding style property for this rule. */
     padding: 20px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .confirmation {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the margin style property for this rule. */
     margin: 0;
+    /* Sets the gap style property for this rule. */
     gap: 10px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .confirmation-card {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the padding-right style property for this rule. */
     padding-right: 16px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 16px;
+    /* Sets the overflow-wrap style property for this rule. */
     overflow-wrap: anywhere;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .confirmation-screening {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the margin-top style property for this rule. */
     margin-top: 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .account-page-shell .account-page {
+    /* Sets the padding style property for this rule. */
     padding: 28px 18px 48px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .account-page-heading {
+    /* Sets the gap style property for this rule. */
     gap: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .account-page-heading .title {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(36px, 10vw, 49px);
+    /* Sets the line-height style property for this rule. */
     line-height: 1;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .account-index {
+    /* Sets the flex style property for this rule. */
     flex: 0 0 auto;
+    /* Sets the padding-top style property for this rule. */
     padding-top: 8px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .account-card,
+  /* Continues the current style declaration or selector. */
   .account-section-heading,
+  /* Begins the style rule for this selector. */
   .booking-history-item {
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+    /* Sets the flex-direction style property for this rule. */
     flex-direction: column;
+    /* Sets the gap style property for this rule. */
     gap: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .account-card .btn {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the text-align style property for this rule. */
     text-align: center;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .booking-history-meta {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the flex-wrap style property for this rule. */
     flex-wrap: wrap;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .dashboard-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .dashboard-card {
+    /* Sets the padding style property for this rule. */
     padding: 18px 15px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .admin-form,
+  /* Begins the style rule for this selector. */
   .screen-form {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .admin-form .full {
+    /* Sets the grid-column style property for this rule. */
     grid-column: auto;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .admin-form input,
+  /* Continues the current style declaration or selector. */
   .admin-form textarea,
+  /* Continues the current style declaration or selector. */
   .admin-form select,
+  /* Begins the style rule for this selector. */
   .admin-form .btn {
+    /* Sets the width style property for this rule. */
     width: 100%;
+    /* Sets the min-width style property for this rule. */
     min-width: 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .admin-list article {
+    /* Sets the min-width style property for this rule. */
     min-width: 0;
+    /* Sets the overflow-wrap style property for this rule. */
     overflow-wrap: anywhere;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-hero {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+    /* Sets the gap style property for this rule. */
     gap: 28px;
+    /* Sets the padding style property for this rule. */
     padding: 52px 20px 58px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-hero h1 {
+    /* Sets the font-size style property for this rule. */
     font-size: clamp(48px, 14vw, 65px);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-route-card {
+    /* Sets the width style property for this rule. */
     width: min(92%, 390px);
+    /* Sets the padding style property for this rule. */
     padding: 20px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-section-heading {
+    /* Sets the align-items style property for this rule. */
     align-items: flex-start;
+    /* Sets the flex-direction style property for this rule. */
     flex-direction: column;
+    /* Sets the gap style property for this rule. */
     gap: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-checkout-list article {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+    /* Sets the gap style property for this rule. */
     gap: 8px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-seat-note {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+    /* Sets the gap style property for this rule. */
     gap: 16px;
+    /* Sets the padding style property for this rule. */
     padding: 45px 22px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-seat-note > a {
+    /* Sets the justify-self style property for this rule. */
     justify-self: start;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .auth-page {
+    /* Sets the padding style property for this rule. */
     padding: 0;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .auth-form {
+    /* Sets the padding style property for this rule. */
     padding: 24px 20px 30px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .auth-tabs {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .auth-tabs button {
+    /* Sets the min-width style property for this rule. */
     min-width: 0;
+    /* Sets the padding-right style property for this rule. */
     padding-right: 3px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 3px;
+    /* Sets the font-size style property for this rule. */
     font-size: 12px;
+    /* Sets the min-height style property for this rule. */
     min-height: 42px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-search input {
+    /* Sets the min-height style property for this rule. */
     min-height: 44px;
+    /* Sets the font-size style property for this rule. */
     font-size: 16px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-card-copy h3 {
+    /* Sets the font-size style property for this rule. */
     font-size: 13px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-card-copy p {
+    /* Sets the font-size style property for this rule. */
     font-size: 11px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .landing-primary,
+  /* Continues the current style declaration or selector. */
   .how-primary,
+  /* Continues the current style declaration or selector. */
   .btn,
+  /* Continues the current style declaration or selector. */
   .auth-submit,
+  /* Begins the style rule for this selector. */
   .nav-cta {
+    /* Sets the min-height style property for this rule. */
     min-height: 46px;
+    /* Sets the font-size style property for this rule. */
     font-size: 13px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .nav-menu-toggle {
+    /* Sets the width style property for this rule. */
     width: 44px;
+    /* Sets the height style property for this rule. */
     height: 44px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav .logout-button {
+    /* Sets the min-height style property for this rule. */
     min-height: 44px;
+    /* Sets the font-size style property for this rule. */
     font-size: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .time {
+    /* Sets the min-height style property for this rule. */
     min-height: 48px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .seats-page .seat {
+    /* Sets the width style property for this rule. */
     width: 32px;
+    /* Sets the height style property for this rule. */
     height: 32px;
+    /* Sets the font-size style property for this rule. */
     font-size: 10px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .admin-form label {
+    /* Sets the font-size style property for this rule. */
     font-size: 12px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .admin-form input,
+  /* Continues the current style declaration or selector. */
   .admin-form textarea,
+  /* Begins the style rule for this selector. */
   .admin-form select {
+    /* Sets the min-height style property for this rule. */
     min-height: 44px;
+    /* Sets the font-size style property for this rule. */
     font-size: 16px;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 380px) {
+  /* Continues the current style declaration or selector. */
   .page,
+  /* Begins the style rule for this selector. */
   .site-header {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 14px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 14px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .film-section {
+    /* Sets the padding-right style property for this rule. */
     padding-right: 14px;
+    /* Sets the padding-left style property for this rule. */
     padding-left: 14px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-grid,
+  /* Begins the style rule for this selector. */
   .movie-grid {
+    /* Sets the gap style property for this rule. */
     gap: 18px 9px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav .brand {
+    /* Sets the font-size style property for this rule. */
     font-size: 15px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav .nav-actions {
+    /* Sets the gap style property for this rule. */
     gap: 7px;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .detail-page .time-grid {
+    /* Sets the grid-template-columns style property for this rule. */
     grid-template-columns: minmax(0, 1fr);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes responsive-enter {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(12px);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes mobile-menu-enter {
+  /* Begins the style rule for this selector. */
   from {
+    /* Sets the opacity style property for this rule. */
     opacity: 0;
+    /* Sets the transform style property for this rule. */
     transform: translateY(-6px) scale(0.98);
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   to {
+    /* Sets the opacity style property for this rule. */
     opacity: 1;
+    /* Sets the transform style property for this rule. */
     transform: translateY(0) scale(1);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* Begins the style rule for this selector. */
   .landing-hero-inner > * {
+    /* Sets the animation style property for this rule. */
     animation: responsive-enter 0.48s both;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero-inner > *:nth-child(2) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.05s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero-inner > *:nth-child(3) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.1s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero-inner > *:nth-child(4) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.15s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .landing-hero-inner > *:nth-child(5) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.2s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-card,
+  /* Continues the current style declaration or selector. */
   .theatre-showtime-group,
+  /* Continues the current style declaration or selector. */
   .dashboard-grid > .dashboard-card,
+  /* Continues the current style declaration or selector. */
   .account-page .account-section,
+  /* Continues the current style declaration or selector. */
   .how-detail-v2 .how-step,
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-setup-grid article {
+    /* Sets the animation style property for this rule. */
     animation: responsive-enter 0.42s both;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-card:nth-child(2),
+  /* Continues the current style declaration or selector. */
   .theatre-showtime-group:nth-child(2),
+  /* Continues the current style declaration or selector. */
   .dashboard-grid > .dashboard-card:nth-child(2),
+  /* Continues the current style declaration or selector. */
   .how-detail-v2 .how-step:nth-child(2),
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-setup-grid article:nth-child(2) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.07s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-card:nth-child(3),
+  /* Continues the current style declaration or selector. */
   .dashboard-grid > .dashboard-card:nth-child(3),
+  /* Continues the current style declaration or selector. */
   .how-detail-v2 .how-step:nth-child(3),
+  /* Begins the style rule for this selector. */
   .how-detail-v2 .how-setup-grid article:nth-child(3) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.14s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav-shell.menu-open .reserveit-nav .nav-links {
+    /* Sets the transform-origin style property for this rule. */
     transform-origin: top center;
+    /* Sets the animation style property for this rule. */
     animation: mobile-menu-enter 0.2s ease-out both;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a {
+    /* Sets the animation style property for this rule. */
     animation: responsive-enter 0.22s both;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a:nth-child(2) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.03s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Begins the style rule for this selector. */
   .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a:nth-child(3) {
+    /* Sets the animation-delay style property for this rule. */
     animation-delay: 0.06s;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-card,
+  /* Continues the current style declaration or selector. */
   .detail-page .time,
+  /* Continues the current style declaration or selector. */
   .landing-primary,
+  /* Continues the current style declaration or selector. */
   .how-primary,
+  /* Continues the current style declaration or selector. */
   .btn,
+  /* Begins the style rule for this selector. */
   .nav-cta {
+    /* Sets the transition style property for this rule. */
     transition:
+      /* Continues the current style declaration or selector. */
       transform 0.2s cubic-bezier(0.2, 0.75, 0.25, 1),
+      /* Continues the current style declaration or selector. */
       box-shadow 0.2s ease,
+      /* Continues the current style declaration or selector. */
       background-color 0.2s ease;
+  /* Closes the current style rule or grouping. */
   }
 
+  /* Continues the current style declaration or selector. */
   .film-card:active,
+  /* Continues the current style declaration or selector. */
   .detail-page .time:active,
+  /* Continues the current style declaration or selector. */
   .landing-primary:active,
+  /* Continues the current style declaration or selector. */
   .how-primary:active,
+  /* Continues the current style declaration or selector. */
   .btn:active,
+  /* Begins the style rule for this selector. */
   .nav-cta:active {
+    /* Sets the transform style property for this rule. */
     transform: scale(0.98);
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (prefers-reduced-motion: reduce) {
+  /* Continues the current style declaration or selector. */
   .landing-hero-inner > *,
+  /* Continues the current style declaration or selector. */
   .film-card,
+  /* Continues the current style declaration or selector. */
   .theatre-showtime-group,
+  /* Continues the current style declaration or selector. */
   .dashboard-grid > .dashboard-card,
+  /* Continues the current style declaration or selector. */
   .account-page .account-section,
+  /* Continues the current style declaration or selector. */
   .how-detail-v2 .how-step,
+  /* Continues the current style declaration or selector. */
   .how-detail-v2 .how-setup-grid article,
+  /* Continues the current style declaration or selector. */
   .reserveit-nav-shell.menu-open .reserveit-nav .nav-links,
+  /* Continues the current style declaration or selector. */
   .reserveit-nav-shell.menu-open .reserveit-nav .nav-links a,
+  /* Continues the current style declaration or selector. */
   .detail-page .time,
+  /* Continues the current style declaration or selector. */
   .landing-primary,
+  /* Continues the current style declaration or selector. */
   .how-primary,
+  /* Continues the current style declaration or selector. */
   .btn,
+  /* Begins the style rule for this selector. */
   .nav-cta {
+    /* Sets the animation style property for this rule. */
     animation: none !important;
+    /* Sets the transition style property for this rule. */
     transition: none !important;
+  /* Closes the current style rule or grouping. */
   }
+/* Closes the current style rule or grouping. */
 }

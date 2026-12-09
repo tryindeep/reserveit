@@ -1,94 +1,174 @@
+/* Begins the style rule for this selector. */
 .hero-movie-carousel {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the z-index style property for this rule. */
   z-index: 1;
+  /* Sets the top style property for this rule. */
   top: 50%;
+  /* Sets the right style property for this rule. */
   right: clamp(48px, 9vw, 150px);
+  /* Sets the width style property for this rule. */
   width: clamp(205px, 20vw, 280px);
+  /* Sets the transform style property for this rule. */
   transform: translateY(-43%);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-card {
+  /* Sets the position style property for this rule. */
   position: relative;
+  /* Sets the display style property for this rule. */
   display: block;
+  /* Sets the overflow style property for this rule. */
   overflow: hidden;
+  /* Sets the aspect-ratio style property for this rule. */
   aspect-ratio: 0.76;
+  /* Sets the color style property for this rule. */
   color: #f6f3e9;
+  /* Sets the background style property for this rule. */
   background: #24332b;
+  /* Sets the box-shadow style property for this rule. */
   box-shadow: 13px 14px 0 #c6f36a;
+  /* Sets the animation style property for this rule. */
   animation: hero-movie-arrive 520ms cubic-bezier(.2,.75,.25,1) both;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .hero-movie-card img,
+/* Begins the style rule for this selector. */
 .hero-movie-shade {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the inset style property for this rule. */
   inset: 0;
+  /* Sets the width style property for this rule. */
   width: 100%;
+  /* Sets the height style property for this rule. */
   height: 100%;
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-card img {
+  /* Sets the object-fit style property for this rule. */
   object-fit: cover;
+  /* Sets the transition style property for this rule. */
   transition: transform 450ms ease;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .hero-movie-card:hover img { transform: scale(1.04); }
 
+/* Begins the style rule for this selector. */
 .hero-movie-shade {
+  /* Sets the background style property for this rule. */
   background: linear-gradient(180deg, #10191608 38%, #101916e8 100%);
+/* Closes the current style rule or grouping. */
 }
 
+/* Begins the style rule for this selector. */
 .hero-movie-copy {
+  /* Sets the position style property for this rule. */
   position: absolute;
+  /* Sets the right style property for this rule. */
   right: 18px;
+  /* Sets the bottom style property for this rule. */
   bottom: 19px;
+  /* Sets the left style property for this rule. */
   left: 18px;
+  /* Sets the display style property for this rule. */
   display: grid;
+  /* Sets the gap style property for this rule. */
   gap: 8px;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .hero-movie-copy > span,
+/* Continues the current style declaration or selector. */
 .hero-movie-copy small,
+/* Begins the style rule for this selector. */
 .hero-movie-count {
+  /* Sets the font style property for this rule. */
   font: 500 9px/1.4 "Poppins", sans-serif;
+  /* Sets the letter-spacing style property for this rule. */
   letter-spacing: .1em;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .hero-movie-copy > span { color: #c6f36a; }
+/* Continues the current style declaration or selector. */
 .hero-movie-copy strong { font: 400 clamp(20px, 2vw, 27px)/1.04 "Poppins", sans-serif; }
+/* Continues the current style declaration or selector. */
 .hero-movie-copy small { color: #d0d5cd; letter-spacing: .03em; }
+/* Continues the current style declaration or selector. */
 .hero-movie-arrow { position: absolute; top: 14px; right: 15px; font-size: 24px; }
 
+/* Begins the style rule for this selector. */
 .hero-movie-count {
+  /* Sets the display style property for this rule. */
   display: flex;
+  /* Sets the align-items style property for this rule. */
   align-items: center;
+  /* Sets the gap style property for this rule. */
   gap: 10px;
+  /* Sets the margin-top style property for this rule. */
   margin-top: 22px;
+  /* Sets the color style property for this rule. */
   color: #d0d5cd;
+/* Closes the current style rule or grouping. */
 }
 
+/* Continues the current style declaration or selector. */
 .hero-movie-count i { width: 32px; height: 1px; background: #c6f36a; }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @keyframes hero-movie-arrive {
+  /* Continues the current style declaration or selector. */
   from { opacity: 0; transform: translateX(46px); }
+  /* Continues the current style declaration or selector. */
   to { opacity: 1; transform: translateX(0); }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 900px) {
+  /* Continues the current style declaration or selector. */
   .hero-movie-carousel { right: 7vw; width: 205px; }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (max-width: 640px) {
+  /* Continues the current style declaration or selector. */
   .hero-movie-carousel { top: auto; right: 34px; bottom: 36px; width: 128px; transform: none; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-card { box-shadow: 7px 8px 0 #c6f36a; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-copy { right: 10px; bottom: 11px; left: 10px; gap: 5px; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-copy > span, .hero-movie-copy small { font-size: 7px; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-copy strong { font-size: 16px; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-arrow { top: 8px; right: 9px; font-size: 18px; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-count { gap: 6px; margin-top: 12px; font-size: 8px; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-count i { width: 20px; }
+/* Closes the current style rule or grouping. */
 }
 
+/* Applies this stylesheet grouping or conditional rule. */
 @media (prefers-reduced-motion: reduce) {
+  /* Continues the current style declaration or selector. */
   .hero-movie-card { animation: none; }
+  /* Continues the current style declaration or selector. */
   .hero-movie-card img { transition: none; }
+/* Closes the current style rule or grouping. */
 }
