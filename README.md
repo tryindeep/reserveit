@@ -35,8 +35,7 @@ packages/
   eslint-config/           Shared lint configuration
   typescript-config/       Shared TypeScript configuration
 tools/                     Repository tooling
-reservit-api-routes.md     Detailed API route reference
-reservit-system-design.md  System-design notes
+docs/                      Architecture and interview guides
 ```
 
 ## Prerequisites
@@ -248,7 +247,7 @@ All application endpoints are mounted beneath `/api/v1`.
 | Payments                  | `/payments`      | Razorpay orders and payment confirmation    |
 | Webhooks                  | `/webhooks`      | Razorpay webhook receiver                   |
 
-For endpoint payloads, authentication requirements, and examples, see [reservit-api-routes.md](./reservit-api-routes.md). Design decisions and the data model are described in [reservit-system-design.md](./reservit-system-design.md).
+For the architecture, data model, and design decisions, see the [project and architecture guide](./docs/README.md). Interview preparation is covered in the [senior engineer Q&A](./docs/INTERVIEW_QA.md) and [practice workbook](./docs/INTERVIEW_PRACTICE.md). For exact endpoint payloads and middleware, inspect the routers and validators in `apps/backend/routes/` and `apps/backend/validators/`.
 
 ## Data model
 
@@ -339,9 +338,9 @@ Committed database migrations are under [packages/db/prisma/migrations](./packag
 
 ## Further documentation
 
-- [API route reference](./reservit-api-routes.md)
-- [System design](./reservit-system-design.md)
-- [Complete project and interview guide](./Reserveit_Complete_Project_and_Interview_Guide.docx)
+- [Project and architecture guide](./docs/README.md)
+- [Senior engineer interview Q&A](./docs/INTERVIEW_QA.md)
+- [Project interview practice workbook](./docs/INTERVIEW_PRACTICE.md)
 
 ## License
 
